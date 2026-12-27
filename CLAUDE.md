@@ -5,6 +5,8 @@
 就労継続支援A型の所長になる経営シミュレーション。1か月=4週(4ターン)。
 遊ぶのは `agata.html` の1ファイルだけ。**編集するのは `src/` の3つ**(`head.html` 骨組みと見た目 / `logic.js` 計算と物語 / `view.js` 絵と画面)で、`python3 build.py` でつなぐ。`agata.html` を直接直すと、次のビルドで消える。絵も音もコードで作っていて、外から読むのは書体(Google Fonts)だけ。
 
+公開: GitHub Pages(`main` の一番上)。`index.html` は `agata.html` へ送るだけの入口。`main` にプッシュすると公開ページも変わる。
+
 品質の記録: `QUALITY_CRITERIA.md` 基準 / `ISSUES.md` 問題と残課題・提案 / `PLAYTEST_LOG.md` テストプレイ / `CHANGELOG.md` 変更 / `BALANCE_REPORT.md` 釣り合いの根拠。直したらここも更新する。前の版は `baseline/`、撮影は `screenshots/`。
 
 ## 決まりごと
