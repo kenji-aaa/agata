@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>A型作業所しみゅれーたー</title>
+<meta name="claude:search" content="就労継続支援A型の事業所を運営する、1ページの経営シミュレーションゲーム。赤字の作業所の四人目の所長になって、いろんな特性のある仲間と1年で立て直す物語つき。1か月4週で仕事・研修・面談を割りふる。スコアの加点や就職で報酬が入り、設備・職員・制度を増やしていく。黄色い背景に、見下ろした作業所の部屋と小さな人たちが動くポップな見た目。福祉、育成、マネジメント、management sim。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffcb2e;--y2:#ffe48f;--ink:#2d2350;--sub:#655b86;--pa:#fff;--c:#f2464b;--t:#0b8579;--tl:#c9f3ec;--li:#efe9fb;--h:'RocknRoll One','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;--m:'Yusei Magic','RocknRoll One','Hiragino Maru Gothic ProN',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.5 'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+button{font:inherit;font-weight:700;font-size:15px;line-height:1.2;color:inherit;background:var(--pa);border:0;border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h2,h3,p{margin:0}h2{font:400 22px/1.2 var(--h)}h3{font:400 17px/1.3 var(--h)}small{font-size:13px;color:var(--sub)}
+.go{background:var(--c);color:#fff;font:400 18px/1.2 var(--h);box-shadow:0 4px 0 #b3262f}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b3262f}.tq{background:var(--t);color:#fff}
+header{display:flex;align-items:center;gap:8px 22px;padding:8px 16px;flex-wrap:wrap}
+#date{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--h)}#date ol{display:flex;gap:4px;margin:0;padding:0;list-style:none}#date li{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px/1 'Zen Maru Gothic',sans-serif}#date li.on{background:var(--ink);color:#fff}#date li.ok{background:none;box-shadow:inset 0 0 0 2.5px var(--c);color:var(--c);transform:rotate(-12deg)}
+.kp{display:grid;grid-template-columns:max-content 1fr;column-gap:8px;align-items:baseline}.kp b{font:400 26px/1 var(--h)}.kp em{grid-column:1/-1;font:700 13px/1.2 'Zen Maru Gothic',sans-serif;color:#5d4a00}.kp span{font-weight:700;font-size:13px}.kp .mi{color:#a3161f}
+header .r{margin-left:auto;display:flex;gap:6px}header .r button{padding:8px 12px;font-size:13px}
+main{display:grid;grid-template:minmax(0,1fr)/minmax(0,1.45fr) minmax(380px,1fr);min-height:0}
+#st{position:relative;overflow:hidden;background:var(--y);transition:background .6s}#st[data-wx=rain]{background:#86c5ea}#st[data-wx=snow]{background:#bfe0f5}#st[data-wx=cloud]{background:#ffdc78}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#say{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 10px;max-width:620px;margin:auto;text-align:left;font-weight:700;font-size:15px;line-height:1.35;min-height:60px;box-shadow:0 4px 0 rgba(45,35,80,.18)}#say img{width:44px;height:44px;flex:none}#say i{margin-left:auto;font:400 15px/1 var(--h);color:var(--c);flex:none}
+#gl{position:absolute;left:14px;top:8px;z-index:1;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);min-height:44px;padding:5px 14px 5px 6px;border-radius:22px;text-align:left;box-shadow:0 3px 0 rgba(45,35,80,.18)}#gl[hidden]{display:none}#gl b{background:var(--ink);color:#fff;border-radius:16px;padding:7px 11px;font:400 14px/1 var(--h);flex:none}#gl span{line-height:1.25}#gl i{font:400 17px/1 var(--h);color:var(--c);flex:none}#gl i.ok{color:var(--t)}
+#log{position:absolute;left:14px;top:60px;display:grid;gap:5px;justify-items:start;margin:0;padding:0;list-style:none;pointer-events:none;max-width:min(430px,86%)}#log li{background:var(--ink);color:#fff;border-radius:12px;padding:5px 12px;font-weight:700;font-size:14px;line-height:1.35}#log .ok{background:var(--t)}#log .ng{background:#b3262f}
+#wk{position:absolute;inset:auto 0 34%;text-align:center;font:400 44px/1 var(--h);color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;pointer-events:none}
+#wk small{display:block;font:700 14px/1 'Zen Maru Gothic',sans-serif;color:#fff;-webkit-text-stroke:5px var(--ink);margin-top:10px}
+#pn{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);background:#fff;border-radius:26px 0 0 0;min-height:0;overflow:hidden}
+nav{display:flex;background:var(--ink)}nav button{flex:1;background:none;color:#fff;border-radius:0;font:400 16px/1.1 var(--h);padding:12px 4px;min-height:50px}nav button[aria-selected=true]{background:#fff;color:var(--ink);border-radius:18px 18px 0 0}nav sup{background:var(--c);color:#fff;border-radius:9px;font:700 13px/18px 'Zen Maru Gothic',sans-serif;padding:0 6px;margin-left:4px;vertical-align:2px}
+#tb{overflow-y:auto;padding:14px 16px 20px;overscroll-behavior:contain}#tb>*+*{margin-top:12px}
+#ba{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 16px 14px;border-top:2px solid var(--li)}#ba .go{min-height:54px;font-size:20px}#ba button:first-child{background:var(--y)}#pon{display:block;color:#5d4a00;margin-top:2px;font-weight:700}
+.rw{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;padding:8px 0;border-radius:0;border-bottom:2px solid var(--li);font-weight:500}.rw img{width:54px;height:54px;display:block}.rw:hover{background:#fffaf0}.rw strong{font:400 17px/1.2 var(--h)}.rw small{display:block;line-height:1.35}
+.to{border-radius:10px;padding:6px 9px;font-weight:700;font-size:13px;line-height:1.25;background:var(--li);text-align:center;max-width:112px}.to.job{background:var(--y)}.to.ken{background:var(--tl)}.to.shu{background:var(--c);color:#fff}.to.rest{background:#d9e8ff}
+.br{display:grid;grid-template-columns:auto minmax(0,1fr) 26px;gap:7px;align-items:center;font-size:13px;font-weight:700;line-height:1.5}.br u{height:9px;border-radius:9px;background:var(--li);position:relative;text-decoration:none;overflow:hidden}.br u i,.br u s{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--t)}.br .lo i{background:var(--c)}.br u s{width:3px;background:var(--ink);border-radius:0}
+.wd .br{grid-template-columns:5em minmax(0,1fr) 26px}.bd:focus-visible,#tb:focus-visible{outline:none}
+.ch{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:700;font-size:13px;background:var(--li);margin:0 4px 4px 0}.ch.p{background:var(--y2)}.ch.x{background:#ffd9d9;color:#8d1620}.ch.v{background:var(--tl);color:#064f48}
+.nt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.nt>*{position:relative;border-radius:3px;padding:14px 14px 12px;text-align:left;font-weight:500;display:grid;gap:5px;align-content:start;background:#fff07d;box-shadow:0 3px 6px rgba(45,35,80,.16)}.nt>:nth-child(4n+2){background:#ffc4d3}.nt>:nth-child(4n+3){background:#b5e9ff}.nt>:nth-child(4n+4){background:#d3f3a4}.nt strong{font:400 19px/1.25 var(--m)}.nt b{font:400 22px/1 var(--h)}.nt .go{font-size:16px;margin-top:4px}
+.nt small{color:#4a4070}.nt .su b{font:700 14px/1.4 'Zen Maru Gothic',sans-serif}.nt .su em{font-style:normal;color:#a3161f;font-weight:700}.nt .br u{background:rgba(45,35,80,.14);height:12px}.nt .br u i+i{background:rgba(11,133,121,.35);z-index:0}.nt .br{grid-template-columns:minmax(0,1fr) auto}.nt .im{display:flex}.nt .im img{width:34px;height:34px;margin-right:-6px}
+.gp{margin-top:2px}.gp .ch{padding:1px 6px;margin:0 6px 0 0;font-size:12px}.po{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}.po .sg button{padding:8px 11px;font-size:13px}
+.sg{display:flex;gap:6px;flex-wrap:wrap}.sg button{background:var(--li);padding:8px 14px;font-size:14px}.sg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:2px solid var(--li)}.it strong{font:400 17px/1.3 var(--h)}.it button{grid-row:1/3;grid-column:2;background:var(--y);min-width:92px}.it .dn{grid-row:1/3;grid-column:2;color:var(--t);font:400 16px/1 var(--h);transform:rotate(-8deg);border:3px solid;border-radius:50%;width:58px;height:58px;display:grid;place-items:center}
+.big{font:400 54px/1 var(--h)}.sc{display:grid;grid-template-columns:auto minmax(0,1fr) 54px;gap:4px 10px;align-items:center;font-weight:700;font-size:14px}.sc u{height:14px;border-radius:7px;background:var(--li);position:relative;overflow:hidden}.sc u i{position:absolute;inset:0 auto 0 0;background:var(--t);border-radius:7px}.sc u i.n{background:var(--c)}.sc b{font:400 18px/1 var(--h);text-align:right}.sc small{grid-column:1/-1;margin:-2px 0 6px;font-weight:500}
+dialog{border:0;border-radius:26px;padding:0;color:var(--ink);background:#fff;width:min(560px,calc(100vw - 24px));max-height:min(88vh,860px);overflow:hidden;overscroll-behavior:contain}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog::backdrop{background:rgba(45,35,80,.55)}
+.bd{padding:20px 20px 12px;overflow-y:auto;display:grid;gap:12px;align-content:start}.ft{display:flex;gap:10px;padding:12px 20px 18px;flex-wrap:wrap}.ft button{flex:1 1 72px;padding:10px 8px;background:var(--li)}.ft .go{background:var(--c)}.ft .tq{flex:2 1 120px}.ft button small{display:block;color:inherit;opacity:.85;font-family:'Zen Maru Gothic',sans-serif;font-weight:500;margin-top:3px}
+.hd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}.hd img{width:84px;height:84px}.rl{background:var(--li);font-size:13px;padding:8px 12px}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.op button{background:var(--li);text-align:left;font-size:14px}.op button small{display:block;font-weight:500}.op button[aria-pressed=true]{background:var(--ink);color:#fff}.op button[aria-pressed=true] small{color:#d9d2f3}
+.stp{display:flex;align-items:center;gap:10px}.stp button{width:48px;background:var(--li);font-size:20px}.stp b{font:400 22px/1 var(--h)}
+.fes{background:var(--y);text-align:center;justify-items:center}.fes img{width:150px;height:150px}.fes h2{font-size:30px}.fes b{font:400 30px/1 var(--h);color:#a3161f}
+.mo{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6em;gap:7px 8px;align-items:center;font-weight:700;font-size:14px}.mo u{height:16px;position:relative}.mo u i{position:absolute;inset:0 auto 0 0;background:var(--t);border-radius:4px;min-width:3px}.mo u i.n{background:var(--c)}.mo b{white-space:nowrap;text-align:right;font:400 15px/1 var(--h)}
+#ti{position:absolute;inset:0;display:none;justify-items:center;align-content:space-between;padding:clamp(18px,4vh,44px) 16px clamp(16px,4vh,40px);text-align:center;pointer-events:none}#ti>*{pointer-events:auto}#ti h1{margin:0;font:400 clamp(46px,12.4vw,96px)/1.02 var(--h);color:#fff;-webkit-text-stroke:clamp(9px,1.7vw,16px) var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}#ti h1 span{display:block;font-size:.8em;color:#ffe14d}
+#ti div{display:grid;gap:12px;justify-items:center}p,small{text-wrap:pretty}#ti p{text-wrap:balance;background:#fff;border-radius:16px;padding:10px 18px;font-weight:700;max-width:560px}#ti .bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}#ti .go{font-size:24px;padding:14px 38px}
+.ti header,.ti #pn,.ti #say,.ti #log{display:none}.ti #ti{display:grid}.ti main{grid-row:2;grid-template:minmax(0,1fr)/minmax(0,1fr)}.ti #st{background:var(--y)}
+nav small{color:inherit;display:block;font-size:13px;margin-top:2px;font-family:'Zen Maru Gothic',sans-serif}nav button:disabled{opacity:.6;padding:6px 4px}
+.qt{font:400 17px/1.4 var(--m);background:var(--y2);border-radius:14px;padding:8px 14px}.gb{font:400 22px/1.3 var(--h);color:#a3161f}.dy{margin:0;padding:0;list-style:none;display:grid;gap:4px}.mo.ex{grid-template-columns:9em minmax(0,1fr) 5.5em}
+#ep{background:none;overflow:visible;width:min(860px,calc(100vw - 20px));max-height:none;margin:auto auto max(14px,3vh)}#ep[open]{display:block}#ep::backdrop{background:rgba(45,35,80,.42)}
+#ep .ca{display:flex;justify-content:space-between;height:clamp(170px,30vh,250px);padding:0 4%;margin-bottom:-6px}#ep .ca img{height:100%;transition:filter .2s,transform .2s;transform-origin:50% 100%}#ep .ca img[hidden]{display:block;visibility:hidden}#ep .dm{filter:brightness(.8) saturate(.6);transform:scale(.9)}#ep .po{animation:po .22s ease-out}@keyframes po{from{translate:0 14px}}
+#ep .tx{position:relative;background:#fff;border:4px solid var(--ink);border-radius:26px;padding:26px 24px 14px;min-height:176px;display:grid;grid-template-rows:1fr auto auto;gap:8px}#eN{position:absolute;top:-21px;left:18px;background:var(--ink);color:#fff;border-radius:16px;padding:9px 16px;font:400 19px/1 var(--h)}#eN.s1{left:auto;right:18px}#eN[hidden]{display:none}#eN small{color:#ffe48f;margin-left:8px;font-family:'Zen Maru Gothic',sans-serif}
+#eT{font-size:20px;font-weight:700;line-height:1.6}#eT.na{color:var(--sub);text-align:center;align-self:center}#eC{display:grid;gap:8px}#eC button{background:var(--y);font:400 18px/1.3 var(--h);min-height:52px}#ep .bn{display:flex;justify-content:space-between}#eS{background:none;color:var(--sub);padding:8px 4px}#ep .bn .go{min-width:130px}#ep [hidden]{visibility:hidden}
+#ep.cap{margin:auto}#ep .cd{background:var(--y);border:5px solid var(--ink);border-radius:30px;padding:34px 24px 28px;display:grid;gap:12px;justify-items:center;text-align:center;transform:rotate(-1.5deg)}.cd span{font-weight:700}.cd b{font:400 26px/1 var(--h);color:#a3161f}.cd h2{font-size:clamp(34px,7vw,60px);line-height:1.15;color:#fff;-webkit-text-stroke:clamp(8px,1.3vw,12px) var(--ink);paint-order:stroke fill;text-wrap:balance}.cd .go{min-width:180px;margin-top:10px}
+#co{position:fixed;inset:0;pointer-events:none;z-index:9}#co>i{position:absolute;border-radius:18px;box-shadow:0 0 0 4px #ffe14d,0 0 0 200vmax rgba(45,35,80,.5)}#co.li>i{box-shadow:0 0 0 4px #ffe14d,0 0 0 200vmax rgba(45,35,80,.12)}#co>i::after{content:'';position:absolute;inset:-4px;border-radius:22px;border:4px solid #ffe14d;animation:pu 1.1s ease-out infinite}@keyframes pu{to{inset:-18px;border-radius:34px;opacity:0}}
+.bb{position:absolute;pointer-events:auto;background:#fff;border-radius:18px;padding:9px 10px;width:min(370px,calc(100vw - 16px));display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.4}.bb img{width:48px;height:48px}.bb button{background:var(--li);padding:6px 10px;font-size:13px}.bb::before{content:'';position:absolute;left:var(--ax);width:18px;height:18px;background:#fff;rotate:45deg}.bb.d::before{top:-7px}.bb.u::before{bottom:-7px}.cg #say{visibility:hidden}.kp[hidden]{display:none}
+@media(max-width:899px){main{grid-template:minmax(200px,38vh) minmax(0,1fr)/minmax(0,1fr)}#pn{border-radius:0}#say{bottom:6px;left:8px;right:8px;min-height:52px;font-size:14px;padding:5px 9px}#say img{width:38px;height:38px}header{padding:8px 12px;gap:6px 14px}header .r button{padding:8px 9px}.kp b{font-size:21px}#date{font-size:17px}#date li{width:24px;height:24px}#log li{font-size:13px}#gl{left:8px;top:6px;font-size:14px;max-width:calc(100% - 16px)}#log{left:8px;top:54px}#eT{font-size:18px}#ep .tx{padding:24px 16px 12px;min-height:190px}#ep .ca{height:clamp(150px,24vh,210px)}#wk{font-size:34px}}
+@media(max-width:560px){header .r{position:absolute;right:8px;top:6px}header{display:grid;grid-template-columns:auto 1fr}#date{grid-column:1/-1;min-height:40px}.nt{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nt>*{padding:11px 10px}.nt strong{font-size:17px}.kp em{font-size:13px}.mo{grid-template-columns:7.6em minmax(0,1fr) 6em;font-size:13px}#tb{padding:12px 12px 18px}#ba{padding:8px 12px 12px}.to{max-width:92px}.bd{padding:16px 16px 10px}.ft{padding:10px 16px 16px}}
+@media(max-height:720px){#sh .qt{order:9}#sh .hd{grid-template-columns:56px minmax(0,1fr)}#sh .hd img{width:56px;height:56px}#sh .bd{gap:8px}}
+/* 背の低い縦画面では部屋を少し小さく、横向きのスマホでは左右に分ける */
+@media(max-width:899px) and (max-height:720px) and (orientation:portrait){main{grid-template-rows:minmax(150px,30vh) minmax(0,1fr)}}
+@media(max-width:899px) and (max-height:520px) and (orientation:landscape){body:not(.ti) main{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1.15fr)}#pn{border-radius:20px 0 0 0}header{padding:4px 12px}nav button{min-height:42px;padding:7px 4px;font-size:15px}#ba{padding:6px 12px 8px}#ba .go{min-height:46px;font-size:18px}#ep .ca{height:clamp(90px,34vh,150px)}#ep .tx{min-height:150px;padding:20px 16px 8px}#ep .cd{padding:16px 20px;gap:6px}.cd h2{font-size:34px}dialog{max-height:94vh}#log li:nth-child(n+3){display:none}}
+</style></head><body class="ti">
+<header><div id="date"></div><div class="kp" id="mny"></div><div class="kp" id="scr"></div><div class="r"><button id="snd" data-a="snd">音 オン</button><button id="mnu" data-a="menu">メニュー</button></div></header>
+<main><section id="st" aria-label="作業所の様子"><canvas id="cv" role="img" aria-label="見下ろした作業所の部屋。メンバーが働いている"></canvas><button id="gl" data-a="goal" hidden></button><ul id="log" aria-live="polite"></ul><div id="wk" hidden></div><button id="say" data-a="hint"></button>
+<div id="ti"><h1>A型作業所<span>しみゅれーたー</span></h1><div><p>赤字の作業所に、四人目の所長。<br>いろんな仲間と、1年で立て直そう。</p><div class="bt"><button class="go" id="new" data-a="new">はじめる</button><button id="con" data-a="con" hidden>つづきから</button></div></div></div></section>
+<section id="pn" aria-label="所長の机"><nav role="tablist" id="nv"></nav><div id="tb" role="tabpanel" tabindex="-1"></div><div id="ba"><button id="aut" data-a="auto">おまかせ配置<small id="pon"></small></button><button class="go" id="run" data-a="run">今週をはじめる</button></div></section></main>
+<dialog id="sh" aria-label="くわしい情報"></dialog><dialog id="dg" aria-label="お知らせ"></dialog><dialog id="ep" aria-label="会話"></dialog>
+<div id="co" hidden><i></i><div class="bb" role="status"></div></div>
+<script id="logic">
+/* ---------- 数字: 令和6年度改定のスコア表と単位数(20人以下) ---------- */
+const HP=[[7,90],[6,80],[5,65],[4.5,55],[4,40],[3,30],[2,20],[0,5]],
+ BAND=[[170,791,727,93,90],[150,733,671,87,84],[130,701,641,80,77],[105,666,608,73,70],[80,533,486,65,62],[60,419,382,57,54],[-99,325,296,50,47]], // 点,基本7.5:1,基本10:1,就職の加算7.5:1,同10:1
+ PROD={'+++':60,'-++':50,'--+':40,'+-+':40,'-+-':20,'++-':20,'+--':-10,'---':-20},AVGW=9.1451;
+const SK=['てさき','パソコン','コミュ','たいりょく'];
+/* ---------- 仕事 ---------- a=主な力 b=補助の力 g=ランクの範囲 eq=必要な設備 */
+const K={
+ box:{n:'箱折り・シール貼り',a:0,b:3,g:[1,2],sp:'tb',by:['おかし屋さん','文具メーカー']},
+ parts:{n:'部品の組み立て',a:0,b:3,g:[1,3],sp:'tb',by:['町工場','おもちゃメーカー']},
+ check:{n:'検品・箱づめ',a:3,b:0,g:[1,3],sp:'tb',by:['通販の倉庫','くつ下工場']},
+ clean:{n:'ビルの清掃',a:3,b:2,g:[1,3],sp:'fl',by:['駅前ビル','図書館']},
+ data:{n:'データ入力',a:1,b:0,g:[1,3],sp:'pc',by:['会計事務所','市役所']},
+ call:{n:'電話の受付',a:2,b:1,g:[1,4],sp:'pc',by:['歯医者さん','旅行会社']},
+ web:{n:'ホームページ更新',a:1,b:2,g:[2,4],sp:'pc',eq:'pc',by:['商店街','工務店']},
+ sub:{n:'動画の字幕づくり',a:1,b:0,g:[2,4],sp:'pc',eq:'pc',by:['動画チーム','大学']},
+ pan:{n:'パンづくり',a:0,b:3,g:[2,4],sp:'ov',eq:'oven',by:['保育園','朝市']},
+ cafe:{n:'カフェの運営',a:2,b:3,g:[2,4],sp:'cf',eq:'cafe',by:['まちの人たち','コミュニティセンター']},
+ farm:{n:'野菜づくり',a:3,b:0,g:[1,3],sp:'fm',eq:'farm',by:['レストラン','給食センター']}};
+/* ---------- 手ごたえの調整 ---------- 難しさはここの数字だけで変えられる。根拠は BALANCE_REPORT.md */
+const BL={price:[0,.107,.126,.143,.16],nai:.07,naiCap:130,naiOver:.4,brand:1.5,brandCap:120, // 作業量1あたり万円 / 内職は週 naiCap をこえると単価が naiOver 倍
+ e0:.4,eKnee:50,eTail:190, // 成果: 力が eKnee をこえると伸びがゆるやか
+ train:3.4,jobPay:30,run:1.2,rent:12,wall:12,big:7,stl:3,upStep:50,upMax:400, // 研修の伸び / 就職の支援金 / 1人あたり運営費 / 家賃 / 増築1回の家賃 / 11人目からの追加費 / 就職の加算がつく人数の上限 / 時給の上乗せ
+ calmMet:60,calmNot:30,calmBack:.14,offAt:46,offDiv:80,moveAt:24,moveDiv:70,cBase:7.4,cBack:.13};
+const PRICE=BL.price,NAI=BL.nai;
+const KS={box:'箱折り',parts:'組み立て',check:'検品',clean:'清掃',data:'データ入力',call:'電話受付',web:'ホームページ',sub:'動画字幕',pan:'パン',cafe:'カフェ',farm:'野菜'};
+/* ---------- 人 ---------- */
+const PL={shuchu:['集中が深い','同じ仕事を続けるほど成果が伸びる'],teinei:['仕上げがていねい','てさきの仕事の成果 +20%'],suji:['数字に強い','パソコンの仕事の成果 +20%'],aisatsu:['あいさつ名人','コミュの仕事の成果 +20%'],chikara:['力もち','たいりょくの仕事の成果 +20%'],
+ kikubari:['気配り上手','同じ仕事の仲間の調子が上がる'],nomikomi:['のみこみが早い','研修で1.35倍伸びる'],idea:['アイデア豊富','新しい仕事の最初の週に成果 +30%'],mood:['ムードメーカー','みんなの安心が毎週少し上がる'],haya:['早起き','ほとんど休まない']};
+const ND={oto:['音に敏感','さわがしい場所(3人以上の仕事)で調子が下がる','booth'],tsukare:['疲れやすい','休む場所がないと、5時間以上で疲れが1.6倍','rest'],asa:['朝がゆっくり','朝いちばんの始業だと、休む日が増える','flex'],tenki:['天気に左右される','雨や雪の週に通勤すると、調子が下がる','home'],yotei:['予定の変化が苦手','先の予定が見えないまま仕事が変わると、調子が下がる','board'],
+ kuruma:['車いすユーザー','段差と合わない机で、成果 -25%','slope'],kikoe:['聞こえにくい','声だけの連絡だと、コミュの成果と研修の効果が下がる','cap'],mie:['見えにくい','文字や手もとが小さいままだと、成果 -25%','zoom'],kincho:['緊張しやすい','ひとりではじめる仕事は、成果 -35%','jc'],tsuin:['通院がある','まる1日の休みしか取れないと、週に1日へる','hourly'],nami:['調子に波がある','相談先がないと、調子が大きく上下する','psw'],komakai:['細かい作業が苦手','合う道具がないと、てさきの成果 -25%','jig']};
+const GO={jimu:['事務の仕事につく',1,66,2,45],seizo:['製造の仕事につく',0,66,3,45],butsuryu:['物流・清掃の仕事につく',3,66,0,42],sekkyaku:['接客の仕事につく',2,66,3,45],it:['ITの仕事につく',1,74,0,42]};
+const NM='佐藤 鈴木 高橋 田中 伊藤 渡辺 山本 中村 小林 加藤 吉田 山田 佐々木 山口 松本 井上 木村 林 斎藤 清水 山崎 森 池田 橋本 阿部 石川 前田 藤田 小川 岡田 長谷川 村上 近藤 石井 坂本 遠藤 青木 藤井 西村 福田 太田 三浦 岡本 松田 中島 原田 小野 田村 竹内 金子 和田 中山'.split(' ');
+/* ---------- ふやすもの ---------- [名前, 万円, 効果] */
+const EQ={board:['見える化ボード',15,'手順と予定がひと目でわかる'],plant:['観葉植物',8,'みんなの調子が毎週 +1'],jig:['作業の治具セット',20,'細かい作業を道具でささえる'],cap:['文字起こしモニター',25,'話した言葉がすぐ文字になる'],zoom:['拡大モニター',25,'手もとも画面も大きく見える'],booth:['静かなブース',45,'まわりの音をさえぎって集中できる'],slope:['スロープと昇降机',50,'だれでも通れて、机の高さも合う'],rest:['休憩室',55,'みんなの調子が毎週 +1.5'],farm:['畑',50,'野菜づくりの仕事が来る'],pc:['パソコンコーナー',60,'ITの仕事が来る。パソコンの成果 +10%'],mach:['作業マシン',70,'机でする仕事の成果 +15%'],van:['送迎車',90,'休む日が3割減る'],cafe:['カフェカウンター',110,'カフェの仕事が来る'],oven:['パン工房',130,'パンづくりの仕事が来る'],room1:['増築 定員15人へ',160,'部屋が広がる。家賃 +12万円/月'],room2:['増築 定員20人へ',240,'さらに広がる。家賃 +12万円/月'],gym:['体力づくりコーナー',180,'たいりょくの研修 +50%、みんなの調子 +1'],solar:['ソーラーパネル',220,'毎月の家賃と運営費が -10万円'],brand:['自社ブランドの棚',320,'内職の売り上げが1.5倍、受けられる量も増える']};
+const ST={shido:['職業指導員',25,'みんなの成果 +6%、研修 +15%'],shien:['生活支援員',25,'面談 +2回/週、みんなの調子 +1'],cook:['調理スタッフ',16,'みんなの調子 +2。食事提供体制加算がつく'],jc:['就労支援員',27,'就活が早く進み、就職後も長く続く'],eigyo:['営業担当',27,'仕事の募集 +2件、信用が少しずつ上がる'],psw:['精神保健福祉士',29,'面談 +2回/週、調子の波をささえる']};
+const SY={lic:['資格取得の応援',12,'研修の効果 +15%'],reg:['職員への登用制度',10,'みんなの安心が毎週 +0.5'],home:['在宅勤務',18,'天気に左右される人が安定する'],flex:['フレックスタイム',10,'朝がゆっくりな人が安定する'],short:['短時間勤務',8,'1日3時間を選べる'],shift:['時差出勤',8,'休む日が2割減る'],hourly:['時間単位の有給休暇',8,'通院しながら働ける'],sick:['傷病休暇',10,'長いお休みから早くもどれる']};
+const TK={t1:['職員の外部研修',12,'研修の効果 +10%'],t2:['実践報告の発表',10,'信用 +5'],t3:['先進事業所の見学',8,'みんなの安心 +5'],t4:['商談会への参加',15,'ランクの高い仕事が来やすい'],t5:['人事評価の制度',12,'職員がやめにくい'],t6:['ピアサポーターの配置',20,'面談 +1回/週'],t7:['第三者評価を受ける',25,'入所希望の人が増える'],t8:['ISOなどの認証',40,'仕事の単価 +5%']};
+const DO={ei:['営業まわり',2,'信用 +5、仕事の募集 +1件'],chi:['地域マルシェに出る',15,'地域連携 +10点(1年間)、信用 +5'],kou:['公開研修をひらく',10,'知識・能力 +10点(1年間)、全員の力 +2'],plan:['経営改善計画を出す',0,'出さないとスコア -50点'],up:['みんなの時給を上げる',0,'+50円。みんなの安心が毎週上がりやすくなり、入所を希望する人も増える'],dn:['時給の上乗せをへらす',0,'-50円。みんなの安心 -8']};
+
+let S=null;
+const rnd=()=>{S.r=(Math.imul(S.r,1664525)+1013904223)>>>0;return S.r/4294967296},ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)],cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const wph=()=>(S.wage+(S.up||0))/1e4; // 1時間の賃金(万円)
+const tn=()=>S.mi*4+S.w-1,mon=()=>(S.mi+3)%12+1,yr=()=>Math.floor(S.mi/12)+1,nk=k=>S.staff.filter(s=>s.k===k).length,has=i=>!!(S.eq[i]||S.sy[i]||S.tk[i]||nk(i)),met=u=>has(ND[u.n][2]),cnt=o=>Object.keys(o).length;
+const cap=()=>S.eq.room2?20:S.eq.room1?15:10,sup=()=>nk('shido')+nk('shien'),room=()=>Math.min(cap(),sup()*10)-S.users.length,here=()=>S.users.filter(u=>!u.off),jobOf=u=>u.act.t==='job'?S.jobs.find(j=>j.id===u.act.j):null,left=j=>j.due-tn()+1;
+const meetMax=()=>1+2*nk('shien')+2*nk('psw')+(S.tk.t6?1:0),jobMax=()=>3+(S.users.length>9)+(S.users.length>14)+nk('eigyo');
+
+const mkLook=()=>({sk:pick(['#ffd9b8','#ffcfa3','#f3bf92','#ffe2c9']),ha:ri(0,7),hc:pick(['#3a2b2a','#5b3a26','#2b2f45','#7a4a2b','#8d8a94','#4a3350']),cl:pick(['#ff7f6b','#4aa8ff','#9b7bff','#ffb52e','#3fc6a8','#ff8ec0','#6f87a8','#8fce4a']),ac:ri(0,5)});
+function mkStaff(k){return{id:S.nid++,k,nm:newName(),lk:mkLook(),pay:ST[k][1]}}
+const mkCast=c=>{const q=CAST[c],u=mkUser();return Object.assign(u,{c,nm:q.nm,age:q.age,s:[...q.s],p:q.p,n:q.n,g:{...q.g},lk:{...q.lk}})},mkCrew=c=>({id:S.nid++,c,k:CREW[c].k,nm:CREW[c].nm,lk:{...CREW[c].lk},pay:ST[CREW[c].k][1]});
+function newName(){const used=new Set([...S.users,...S.wait,...S.staff,...S.al.slice(-12).map(a=>a.u)].map(o=>o.nm));const f=NM.filter(n=>!used.has(n));return pick(f.length?f:NM)}
+function mkUser(avoid=[]){const b=ri(0,3),s=[0,1,2,3].map(i=>i===b?ri(42,56):ri(12,34)),n=pick(Object.keys(ND).filter(x=>!avoid.includes(x)));
+ let g;if(rnd()<.68){const f=Object.keys(GO).filter(k=>GO[k][1]===b);g={k:rnd()<.8&&f.length?pick(f):pick(Object.keys(GO))}}else g=rnd()<.5?{k:'time'}:{k:'pro',s:b};
+ const u={id:S.nid++,nm:newName(),age:ri(19,61),lk:mkLook(),s,p:pick(Object.keys(PL)),n,g,h:4,cond:ri(60,78),calm:ri(38,56),act:{t:'nai'},last:'',run:0,seen:{},sk:0,st:0,done:0,off:0,d:5,since:S.mi};if(n==='kuruma')u.lk.wc=1;return u}
+const goalText=u=>u.g.k==='time'?'1日6時間、元気に働く':u.g.k==='pro'?SK[u.g.s]+'の名人になる':GO[u.g.k][0];
+const needs=u=>u.g.k==='time'||u.g.k==='pro'?null:(q=>[[q[1],q[2]],[q[3],q[4]]])(GO[u.g.k]);
+const skillOk=u=>{const q=needs(u);return!!q&&q.every(([i,v])=>u.s[i]>=v)},ready=u=>skillOk(u)&&u.calm>=50&&u.cond>=45&&!u.off;
+
+/* plain=1 は物語なし(表紙の見本など) */
+function newGame(seed,plain){S={v:1,r:(seed??Date.now())>>>0,mi:0,w:1,money:220,trust:30,best:80,users:[],wait:[],staff:[],jobs:[],offers:[],eq:{},sy:{},tk:{},reg:0,know:0,plan:0,up:0,po:1,m0:220,hist:[],al:[],act:2,meet:0,nid:1,wage:1121,wx:'sun',ev:null,acc:null,red:0,rec:[],tot:{job:0,settle:0,goal:0,wage:0,um:0,jobs:0},visit:0,weak:0,tip:{}};if(!plain)S.q={log:[],f:{},gd:0,g3:0,me:null,end:null};
+ if(S.q){S.staff=['t','m'].map(mkCrew);S.users=['a','o','s','y','i'].map(mkCast);S.users[0].calm=56;startMonth(true);return S}
+ S.staff=['shido','shien'].map(mkStaff);const av=[];for(let i=0;i<5;i++){const u=mkUser(av);av.push(u.n);S.users.push(u)}const f=S.users[0],q0=pick(['jimu','seizo','butsuryu','sekkyaku']),q=GO[q0];f.g={k:q0};f.s=f.s.map(v=>Math.min(v,34));f.s[q[1]]=60;f.s[q[3]]=41;f.calm=56;S.wait=[mkUser(av)];startMonth(true);return S}
+/* 保存データの点検。足りない項目(前の版の保存)は補い、使えないものは false */
+function fixSave(s){if(!s||s.v!==1||!Number.isFinite(s.money)||!Number.isFinite(s.mi)||!(s.w>=1&&s.w<=4)||!['users','wait','staff','jobs','offers','al','hist','rec'].every(k=>Array.isArray(s[k]))||!['eq','sy','tk','acc','tot'].every(k=>s[k]&&typeof s[k]==='object'))return false;
+ if(!s.users.every(u=>u&&u.lk&&u.act&&Array.isArray(u.s)&&PL[u.p]&&ND[u.n]))return false;s.m0??=s.money;s.up??=0;s.po??=1;s.users.forEach(u=>{if(u.done)u.dn??=s.mi});return true}
+const acc0=()=>({inc:0,wage:0,hours:0,pd:0,done:0,miss:0});
+function startMonth(first){S.acc=acc0();if(S.q)S.q.gd=S.q.g3=0;S.act=2;S.meet=meetMax();S.wx=weather();
+ if(!first){const n=1+(rnd()<.35)+(S.visit?1:0)+(S.tk.t7&&rnd()<.5?1:0)+(rnd()<(S.up||0)/400?1:0);S.visit=0;for(let i=0;i<n&&S.wait.length<4;i++)S.wait.push(mkUser(S.wait.map(u=>u.n)))}
+ S.offers=[];const n=3+(S.users.length>7)+(S.users.length>12)+2*nk('eigyo');for(let i=0;i<n;i++)S.offers.push(mkJob());
+ if(S.q&&first)S.offers=[{id:S.nid++,k:'box',g:1,by:'丸山和菓子店',max:3,wk:3,need:105,pay:11.5,done:0},...S.offers.filter(o=>o.k!=='box').slice(0,2)];if(S.q&&S.mi===8)S.offers.unshift({id:S.nid++,k:'box',g:3,by:'丸山和菓子店',max:4,wk:3,need:220,pay:36,done:0})}
+function weather(){const m=mon(),p=rnd();if([12,1,2].includes(m)&&p<.25)return'snow';return p<({6:.6,7:.4,9:.45}[m]||.2)?'rain':p<.6?'sun':'cloud'}
+function mkJob(boost=0){const ks=Object.keys(K).filter(k=>(!K[k].eq||S.eq[K[k].eq])),dup=S.offers.map(o=>o.k),k=pick(ks.filter(x=>!dup.includes(x)).length?ks.filter(x=>!dup.includes(x)):ks),q=K[k];
+ let g=1+(rnd()*100<S.trust*1.1)+(rnd()*100<S.trust-35)+(rnd()*100<S.trust-62)+(S.tk.t4&&rnd()<.4?1:0)+boost;g=cl(g,q.g[0],q.g[1]);const mx=ri(2,S.users.length>9?5:4),wk=ri(2,4),need=Math.round(mx*wk*19*(.62+rnd()*.3)*(1+.08*(g-1))/5)*5,pay=Math.round(need*PRICE[g]*idx()*(.95+rnd()*.12)*(S.tk.t8?1.05:1)*10)/10;
+ return{id:S.nid++,k,g,by:pick(q.by),max:mx,wk,need,pay,done:0}}
+function take(id){const i=S.offers.findIndex(o=>o.id===id);if(i<0||S.jobs.length>=jobMax())return false;const j=S.offers.splice(i,1)[0];j.due=tn()+j.wk-1;S.jobs.push(j);return true}
+
+/* ---------- 成果の計算 ---------- */
+function eff(u,k){const q=K[k]||{a:0,b:3,sp:'tb'},s=u.s,m=met(u);const x=s[q.a]*.7+s[q.b]*.3;let e=(BL.e0+Math.min(x,BL.eKnee)/60+Math.max(0,x-BL.eKnee)/BL.eTail)*(.7+.4*u.cond/100)*(1+Math.min(.24,.06*nk('shido')));
+ if(q.sp==='tb'&&S.eq.mach)e*=1.15;if(q.a===1&&S.eq.pc)e*=1.1;if(m)e*=1.1;
+ if(u.p==='shuchu'&&u.last===k)e*=1+Math.min(.24,.08*u.run);if(q.a===['teinei','suji','aisatsu','chikara'].indexOf(u.p))e*=1.2;if(u.p==='idea'&&u.last!==k)e*=1.3;
+ if(!m){if(u.n==='kuruma')e*=.75;if(u.n==='kikoe'&&q.a===2)e*=.65;if(u.n==='mie'&&q.a<2)e*=.75;if(u.n==='komakai'&&q.a===0)e*=.75;if(u.n==='kincho'&&!u.seen[k])e*=.65}
+ return e*(S.weak?.8:1)}
+const missP=u=>{let m=Math.max(0,(60-u.cond)/16)+(u.calm<35?.6:.12);if(u.n==='asa'&&!met(u))m+=.8;if(u.n==='tsuin')m+=met(u)?.15:1;if(u.p==='haya')m*=.3;if(S.sy.shift)m*=.8;if(S.eq.van)m*=.7;return Math.min(4,m)};
+const expP=(u,k)=>(5-missP(u))*u.h*eff(u,k),crew=j=>S.users.filter(u=>!u.off&&u.act.t==='job'&&u.act.j===j.id),fore=j=>j.done+left(j)*crew(j).reduce((a,u)=>a+expP(u,j.k),0);
+const fit=(u,k)=>{const e=eff(u,k);return e>=1.25?'◎':e>=.95?'○':e>=.7?'△':'×'};
+const trainMul=u=>(1+.15*nk('shido')+(S.sy.lic?.15:0)+(S.tk.t1?.1:0))*(u.p==='nomikomi'?1.35:1)*(u.n==='kikoe'&&!met(u)?.6:1);
+const trainTo=u=>{const q=needs(u);if(q){const d=q.map(([i,v])=>[v-u.s[i],i]).sort((a,b)=>b[0]-a[0]);if(d[0][0]>0)return d[0][1]}return u.g.k==='pro'?u.g.s:u.g.k==='time'?3:u.s.indexOf(Math.max(...u.s))};
+/* 疲れ: 時間が長いほど下がる。体力・安心・環境でやわらぐ */
+function dCond(u,h,rest,d=5){const s=u.s,m=met(u);let c=BL.cBase-h*(2.9-s[3]/90)*(u.n==='tsukare'&&!m&&h>=5?1.6:1)+(u.calm-50)/20+(60-u.cond)*BL.cBack+Math.min(2,nk('shien'))+(nk('cook')?2:0)+(S.eq.plant?1:0)+(S.eq.rest?1.5:0);if(rest)c+=S.eq.rest?14:10;if(S.eq.gym)c+=1;return c>0?c*Math.min(1,Math.max(.08,(104-u.cond)/34)):c} // 調子が良いほど上がりにくい
+
+function runWeek(){const L=[],big=[],pop=[],A=S.acc,W=wph(),wet=S.wx!=='sun'&&S.wx!=='cloud',moodN=here().filter(u=>u.p==='mood').length,cr={};let naiSum=0;
+ here().forEach(u=>{const k=u.act.t==='job'?u.act.j:u.act.t;(cr[k]=cr[k]||[]).push(u)});
+ for(const u of[...S.users]){u.up=[0,0,0,0];u.d=0;if(u.off){if(!--u.off){u.cond=62;u.calm=Math.max(u.calm,45);u.act={t:'nai'};L.push([u.id,`${u.nm}さんが元気にもどってきました`])}continue}
+  const t=u.act.t,j=jobOf(u),m=met(u),mp=missP(u),d=cl(5-Math.floor(mp+rnd()),1,5),h=t==='rest'?u.h/2:u.h,hr=d*h;u.d=d;A.hours+=hr;A.pd+=d;A.wage+=hr*W;A.miss+=5-d;
+  const grow=(i,v)=>{const g=v*(1-u.s[i]/112)*d/5;u.s[i]=cl(u.s[i]+g,0,99);u.up[i]+=g};let c=dCond(u,h,t==='rest'),q=0;
+  if(j||t==='nai'){const k=j?j.k:'nai',p=hr*eff(u,k);if(j){j.done+=p;grow(K[k].a,1.15);grow(K[k].b,.5);pop.push([u.id,'+'+Math.round(p)])}else{naiSum+=p;grow(0,.8);pop.push([u.id,'+'+Math.round(p)])}
+   if(!m&&u.n==='yotei'&&u.last&&u.last!==k)c-=9;if(!m&&u.n==='oto'&&j&&(cr[j.id]||[]).length>=3)c-=6;u.run=u.last===k?u.run+1:1;u.last=k;if(j)u.seen[k]=1;q+=eff(u,k)>=.95?1:-.3;
+   (cr[j?j.id:'nai']||[]).forEach(o=>{if(o!==u&&o.p==='kikubari')c+=1.5})}
+  if(t==='ken'){grow(u.act.s,BL.train*trainMul(u)*(S.eq.gym&&u.act.s===3?1.5:1));c+=1.5;q+=.8;pop.push([u.id,SK[u.act.s]+'↑'])}
+  if(t==='shu'){c+=1;const v=15+u.s[2]/8+(nk('jc')?14:0);u.sk+=v*d/5;pop.push([u.id,'就活']);if(u.sk>=100){const qn=needs(u),mg=Math.min(...qn.map(([i,v])=>u.s[i]-v)),p=.52+cl(mg,0,20)/80+u.calm/400+(nk('jc')?.1:0);
+    if(rnd()<p){S.users.splice(S.users.indexOf(u),1);S.al.push({u,f:u.g.k,mi:S.mi,st:0});S.tot.job++;S.money+=BL.jobPay;S.trust=cl(S.trust+4);S.users.forEach(o=>o.calm=cl(o.calm+3));big.push({t:'job',u});continue}
+    u.sk=55;c-=7;L.push([u.id,`${u.nm}さんの面接は、あと一歩。次は最後の面接から`])}}
+  if(!m){if(u.n==='tenki'&&wet)c-=9;if(u.n==='nami')c+=(rnd()-.5)*24}
+  u.cond=cl(u.cond+c);u.calm=cl(u.calm+q+(S.sy.reg?.5:0)+moodN*.4+(S.up||0)/250+(u.cond<35?-3:0)-(u.calm-(m?BL.calmMet:BL.calmNot))*BL.calmBack); // 安心は、困りごとに合う環境があるかどうかで落ち着く先が変わる
+  if(!u.done&&u.g.k==='time'){u.st=u.h>=6&&d>=4&&u.cond>=45&&t!=='rest'?u.st+1:Math.max(0,u.st-1);if(u.st>=4)goal(u,big)}
+  if(!u.done&&u.g.k==='pro'&&u.s[u.g.s]>=75)goal(u,big);
+  if(u.cond<=8||t!=='rest'&&rnd()<(BL.offAt-u.cond)/BL.offDiv){u.off=S.sy.sick?2:4;u.calm=cl(u.calm-6);u.act={t:'nai'};big.push({t:'off',u})}
+  else if(u.calm<=4||rnd()<(BL.moveAt-u.calm)/BL.moveDiv){S.users.splice(S.users.indexOf(u),1);S.trust=cl(S.trust-3);big.push({t:'move',u})}}
+ A.inc+=naiPay(naiSum);
+ for(const j of[...S.jobs]){const end=()=>{S.jobs.splice(S.jobs.indexOf(j),1);S.users.forEach(u=>{if(u.act.j===j.id)u.act={t:'nai'}})};
+  if(j.done>=j.need){A.inc+=j.pay+(j.done-j.need)*NAI*idx();A.done++;S.tot.jobs++;if(S.q&&j.g>=3)S.q.g3++;S.trust=cl(S.trust+(2+j.g*.7)*(1.1-S.trust/108));L.push([0,`「${K[j.k].n}」を納品。${yen(j.pay)}`,'ok']);end()}
+  else if(tn()>=j.due){const p=j.pay*j.done/j.need*.6;A.inc+=p;S.trust=cl(S.trust-7);crew(j).forEach(u=>u.calm=cl(u.calm-4));L.push([0,`「${K[j.k].n}」が納期に間に合わず、${yen(p)}だけに`,'ng']);end()}}
+ S.trust=cl(S.trust+nk('eigyo')*.6-.25);S.weak=0;S.meet=meetMax();S.users.forEach(u=>u.mt=0);let rep=null;
+ if(S.w===4){rep=closeMonth(big);S.mi++;S.w=1;if(mon()===4)S.staff.forEach(s=>s.pay=Math.round(s.pay*1.03*10)/10);if(mon()===10){S.wage+=S.mi<12?56:45;rep.wageUp=S.wage}startMonth()}else{S.w++;S.wx=weather();if(S.q&&tn()===1)S.wait.push(mkCast('n'))}
+ S.ev=!S.ev&&(!S.q||S.mi>0)&&rnd()<.42?mkEvent():null;
+ if(rep){const c=S.users.filter(u=>u.done&&!u.off&&S.mi-(u.dn??S.mi)>=6);if(c.length)S.ev={k:'tsugi',u:pick(c).id}} // 達成から半年: つぎの目標を話し合う
+ return{L,big,pop,rep}}
+function goal(u,big){u.done=1;u.dn=S.mi;S.money+=25;S.tot.goal++;u.calm=cl(u.calm+20);big.push({t:'goal',u})}
+/* 単価は最低賃金の上昇に合わせて見直される。内職は量が増えると単価が下がる(まちの内職には限りがある) */
+const idx=()=>S.wage/1121,naiCap=()=>BL.naiCap+(S.eq.brand?BL.brandCap:0),naiPay=P=>(Math.min(P,naiCap())+Math.max(0,P-naiCap())*BL.naiOver)*NAI*(S.eq.brand?BL.brand:1)*idx();
+const naiCrew=()=>here().filter(u=>u.act.t==='nai'),naiOf=u=>{const o=naiCrew().filter(x=>x!==u).reduce((a,x)=>a+expP(x,'nai'),0);return naiPay(o+expP(u,'nai'))-naiPay(o)};
+const yen=v=>{const a=Math.round(Math.abs(v)*10)/10;return(v<-.04?'-':'')+(a>=100?Math.round(a).toLocaleString():a)+'万円'};
+
+/* ---------- スコアと月末 ---------- */
+/* 今月の見込み(いまの割りふりのまま進んだとき) */
+function foreMonth(){let inc=S.acc.inc,wg=S.acc.wage,pd=S.acc.pd;const W=wph(),J=S.jobs.map(j=>({j,d:j.done,on:1})),U=here().map(u=>[u,u.act.t==='job'?J.find(x=>x.j.id===u.act.j):u.act.t==='nai'?'nai':null,5-missP(u)]);
+ for(let k=tn();k<=S.mi*4+3;k++){let P=0;for(const[u,g,d]of U){pd+=d;wg+=d*(u.act.t==='rest'?u.h/2:u.h)*W;if(g&&g.on)g.d+=expP(u,g.j.k);else if(g)P+=expP(u,'nai')}inc+=naiPay(P);
+  for(const x of J)if(x.on){if(x.d>=x.j.need*.99){inc+=x.j.pay+Math.max(0,x.d-x.j.need)*NAI*idx();x.on=0}else if(k>=x.j.due){inc+=x.j.pay*x.d/x.j.need*.6;x.on=0}}}return{inc,wg,pd}}
+function score(live=true){const A=S.acc,ah=A.pd?A.hours/A.pd:here().reduce((a,u)=>a+u.h,0)/Math.max(1,here().length),hp=HP.find(x=>ah>=x[0]-1e-6)[1];let h=S.hist.slice(-3);if(live){const f=foreMonth();h=[...S.hist,f.inc>=f.wg?'+':'-'].slice(-3)}while(h.length<3)h.unshift('-');const p8=n=>n>=5?15:n>=3?5:0;
+ const it=[hp,PROD[h.join('')],p8(cnt(S.sy)),p8(cnt(S.tk)),S.reg>S.mi?10:0,S.plan===2?-50:0,S.know>S.mi?10:0];return{it,ah,h,sum:it.reduce((a,b)=>a+b,0)}}
+function unit(sum){const b=BAND.find(x=>sum>=x[0]),r=sup()*7.5>=S.users.length?0:1;return{b,r,u:b[1+r],k:b[3+r]}}
+const rent=()=>BL.rent+S.users.length*BL.run+Math.max(0,S.users.length-10)*BL.big+(S.eq.room1?BL.wall:0)+(S.eq.room2?BL.wall:0)-(S.eq.solar?10:0);
+function books(inc,wage,pd,sc){const grace=S.mi<3&&sc.sum<80,un=unit(grace?80:sc.sum),stl=S.al.filter(a=>a.st===1&&a.until>=S.mi).length,ben=pd*un.u/1e3,add=pd*un.k*Math.min(stl,BL.stl)/1e3,meal=nk('cook')?pd*.03:0,pay=S.staff.reduce((a,s)=>a+s.pay,0),up=Math.max(0,sc.sum-S.best),bonus=up*2;
+ return{grace,un,stl,ben,add,meal,pay,up,bonus,net:inc-wage+ben+add+meal-pay-rent()+bonus}}
+const foreNet=(f=foreMonth(),sc=score())=>books(f.inc,f.wg,f.pd,sc).net;
+function closeMonth(big){const A=S.acc;S.hist.push(A.inc>=A.wage?'+':'-');
+ for(const a of S.al)if(a.st===0&&S.mi-a.mi>=6){const p=.42+a.u.calm/500+(nk('jc')?.2:0);if(rnd()<p){a.st=1;a.until=S.mi+11;S.tot.settle++;big.push({t:'settle',u:a.u})}else{a.st=2;const u=a.u;u.sk=0;u.act={t:'nai'};u.cond=62;u.calm=60;u.off=0;S.wait.push(u);big.push({t:'back',u})}}
+ const sc=score(false),B=books(A.inc,A.wage,A.pd,sc),{grace,un,ben,stl,add,meal,pay,up,bonus,net}=B,other=S.money-S.m0;if(up)S.best=sc.sum;S.money+=net;
+ let ask=0;if(S.plan===1){S.plan=2}if(!S.plan&&S.hist.length>=3&&S.hist.slice(-3).join('')==='---'){S.plan=1;ask=1}if(S.plan&&S.hist.slice(-1)[0]==='+')S.plan=0;
+ let aid=0;if(S.money<0&&!S.aid){S.aid=1;aid=100;S.money+=100}S.m0=S.money;S.red=S.money<0?S.red+1:0;S.tot.wage+=A.wage;S.tot.um+=S.users.length;const r={mi:S.mi,m:mon(),y:yr(),inc:A.inc,wage:A.wage,ben,add,meal,stl,pay,rent:rent(),bonus,up,net,other,money:S.money,sc,un,grace,done:A.done,avg:A.wage/Math.max(1,S.users.length),ask,aid,over:S.red>=3};
+ S.rec.push({s:sc.sum,m:Math.round(S.money),n:S.users.length});if(S.rec.length>36)S.rec.shift();
+ if(S.q){S.q.me={inc:A.inc,wg:A.wage,sc:sc.sum};r.g=goalOf();r.ok=S.q.gd;r.goal=goalCheck(1);r.ok=r.ok||!!r.goal;S.q.me=null}return r}
+
+/* ---------- できごと ---------- */
+const all=(f,v)=>S.users.forEach(u=>u[f]=cl(u[f]+v));
+const EV={
+ nesage:{ok:()=>S.jobs.length,mk:()=>({j:pick(S.jobs).id}),v:e=>{const j=S.jobs.find(x=>x.id===e.j);return j&&{t:'単価の相談',b:`${j.by}から「${K[j.k].n}を1割安くしてほしい」と連絡がありました。`,c:[['受け入れる','報酬 -10%、信用 +4',()=>{j.pay=Math.round(j.pay*9)/10;S.trust=cl(S.trust+4);return'関係は良くなりました'}],['原価を見せて話す','信用が高いほど通りやすい',()=>rnd()*100<45+S.trust*.5?'納得してもらえました。単価はそのままです':(j.pay=Math.round(j.pay*8.5)/10,'交渉は不調。15%下がりました')]]}}},
+ motto:{ok:()=>here().some(u=>u.cond>65&&u.h<7),mk:()=>({u:pick(here().filter(u=>u.cond>65&&u.h<7)).id}),v:e=>{const u=who(e);return u&&{u,t:'もう少し働きたい',b:`${u.nm}さん「最近、調子がいいんです。時間をのばせますか?」`,c:[['1時間のばす',`1日${u.h+1}時間に。安心 +8`,()=>{u.h++;u.calm=cl(u.calm+8);return u.nm+'さんは、うれしそうです'}],['いまのペースを守る','調子 +4',()=>{u.cond=cl(u.cond+4);return'まずは続けることを大切にします'}]]}}},
+ tsukareta:{ok:()=>here().some(u=>u.cond<50&&u.h>3),mk:()=>({u:pick(here().filter(u=>u.cond<50&&u.h>3)).id}),v:e=>{const u=who(e);return u&&{u,t:'少し疲れています',b:`${u.nm}さん「がんばりたいけど、最近ちょっとしんどくて」`,c:[['1時間へらす',`1日${u.h-1}時間に。調子 +8、安心 +5`,()=>{u.h=Math.max(S.sy.short?3:4,u.h-1);u.cond=cl(u.cond+8);u.calm=cl(u.calm+5);return'ほっとした表情になりました'}],['今週は休んでもらう','調子 +12。今週は仕事に入らない',()=>{u.cond=cl(u.cond+12);u.act={t:'rest'};return'ゆっくり休んでもらいます'}]]}}},
+ ikichigai:{ok:()=>here().length>3,mk:()=>{const a=pick(here());return{u:a.id,o:pick(here().filter(x=>x!==a)).id}},v:e=>{const u=who(e),o=S.users.find(x=>x.id===e.o);return u&&o&&{u,t:'ちょっとした行きちがい',b:`${u.nm}さんと${o.nm}さんの間で、言葉の受け取り方がずれたようです。`,c:[['間に入って話をきく','面談を1回つかう。2人の安心 +6',()=>{S.meet=Math.max(0,S.meet-1);[u,o].forEach(x=>x.calm=cl(x.calm+6));return'おたがいの気持ちがわかりました'}],['席をはなして様子を見る','2人の調子 -4',()=>{[u,o].forEach(x=>x.cond=cl(x.cond-4));return'少し時間をおくことにしました'}]]}}},
+ kengaku:{ok:()=>1,v:()=>({t:'支援学校から見学の相談',b:'「卒業後の進路に、見学させてもらえますか?」',c:[['よろこんで受ける','来月の入所希望 +1人、信用 +3、みんなの調子 -2',()=>{S.visit=1;S.trust=cl(S.trust+3);all('cond',-2);return'生徒さんは目をかがやかせていました'}],['いそがしいので、またの機会に','変化なし',()=>'ていねいにお断りしました']]})},
+ kowareta:{ok:()=>S.eq.mach||S.eq.pc||S.eq.oven,v:()=>({t:'機械が止まった',b:'朝から機械の調子が悪いようです。',c:[['すぐに修理をよぶ','8万円',()=>{S.money-=8;return'午前中に直りました'}],['手作業でしのぐ','今週の成果 -20%',()=>{S.weak=1;return'みんなで工夫して乗り切ります'}]]})},
+ sashiire:{ok:()=>1,v:()=>({t:'ご近所から差し入れ',b:`となりの${pick(['八百屋さん','お寺','おばあさん'])}が、${mon()>5&&mon()<10?'すいか':mon()>9?'みかん':'いちご'}をひと箱くれました。`,c:[['みんなでいただく','みんなの調子 +5、信用 +1',()=>{all('cond',5);S.trust=cl(S.trust+1);return'休憩時間がにぎやかになりました'}]]})},
+ shido:{ok:()=>S.mi>2,v:()=>({t:'運営指導のお知らせ',b:'市役所の担当者が、書類と職員の配置を確認に来ます。',c:[['書類をそろえて待つ','所長の予定を1つつかう',()=>{S.act=Math.max(0,S.act-1);S.trust=cl(S.trust+5);return'指摘なし。信用 +5'}],['ふだんのまま受ける','職員に余裕があれば問題なし',()=>sup()*7.5>=S.users.length?(S.trust=cl(S.trust+2),'大きな指摘はありませんでした。信用 +2'):(S.money-=12,'書類の不備で返還。12万円')]]})},
+ sasoi:{ok:()=>S.mi>3&&S.staff.some(s=>!s.c)&&rnd()<(S.tk.t5?.2:.7),mk:()=>({s:pick(S.staff.filter(s=>!s.c)).id}),v:e=>{const s=S.staff.find(x=>x.id===e.s);return s&&{s,t:'職員からの相談',b:`${ST[s.k][0]}の${s.nm}さん「ほかの事業所から誘われていて、迷っています」`,c:[['待遇を見直す','給料 +2万円/月',()=>{s.pay+=2;return'「ここで続けます」と言ってくれました'}],['気持ちよく送り出す',ST[s.k][0]+'が1人へる',()=>{S.staff.splice(S.staff.indexOf(s),1);all('calm',-3);return'お世話になりました'}]]}}},
+ matsuri:{ok:()=>[7,8,11,12].includes(mon()),v:()=>({t:mon()<9?'夏まつりに出店しませんか':'冬の市に出店しませんか',b:'商店街から、お店を出さないかと声がかかりました。',c:[['みんなで出る','5万円。調子 +6、安心 +4、信用 +4',()=>{S.money-=5;all('cond',6);all('calm',4);S.trust=cl(S.trust+4);return'完売! 大きな自信になりました'}],['今回は見送る','変化なし',()=>'来年の楽しみにとっておきます']]})},
+ tokkyu:{ok:()=>S.jobs.length<jobMax(),mk:()=>{const o=mkJob(1);o.wk=2;o.max=5;o.need=Math.round(o.need*.5/5)*5+20;o.pay=Math.round(o.need*PRICE[o.g]*idx()*13.5)/10;return{o}},v:e=>({t:'特急の仕事',b:`${e.o.by}から「2週間で${K[e.o.k].n}をお願いできませんか」。作業量${e.o.need}で${yen(e.o.pay)}と、割りのいい話です。`,c:[['引き受ける','納期は来週まで',()=>{const j=e.o;j.due=tn()+1;S.jobs.push(j);return'仕事の一覧に加えました'}],['今回はお断りする','変化なし',()=>'無理のない範囲で受けましょう']]})},
+ tanjobi:{ok:()=>here().length,mk:()=>({u:pick(here()).id}),v:e=>{const u=who(e);return u&&{u,t:`${u.nm}さんの誕生日`,b:'今日は特別な日です。どうお祝いしますか?',c:[['ケーキでお祝い','1万円。みんなの安心 +4',()=>{S.money-=1;all('calm',4);return'おめでとうございます!'}],['寄せ書きをおくる',u.nm+'さんの安心 +8',()=>{u.calm=cl(u.calm+8);return'宝物にしますと言ってくれました'}]]}}},
+ kaze:{ok:()=>[12,1,2].includes(mon()),v:()=>({t:'感染症が流行中',b:'近くの学校が学級閉鎖になりました。',c:[['消毒と早めの帰宅','今週の成果 -20%',()=>{S.weak=1;return'元気に乗り切れそうです'}],['いつもどおり進める','半分の確率で、みんなの調子 -10',()=>rnd()<.5?(all('cond',-10),'何人か体調をくずしました'):'だれもかからずにすみました']]})},
+ tsugi:{ok:()=>0,v:e=>{const u=who(e);if(!u||!u.done)return null;const b=u.s.indexOf(Math.max(...u.s)),w=[0,1,2,3].filter(i=>u.s[i]<70).sort((x,y)=>u.s[y]-u.s[x])[0],f=Object.keys(GO).filter(k=>GO[k][1]===b),k=f[u.id%f.length];return{u,t:'つぎの目標を話し合う',b:`${u.nm}さんが目標を達成して半年。支援計画の見直しで、これからのことを聞きました。`,c:[['外の仕事に挑戦したい',`目標「${GO[k][0]}」。就職をめざす`,()=>{u.g={k};u.done=0;u.sk=0;return`${u.nm}さんの新しい目標は「${GO[k][0]}」です`}],...(w!=null?[['ここで新しい力をつけたい',`目標「${SK[w]}の名人になる」`,()=>{u.g={k:'pro',s:w};u.done=0;return`${u.nm}さんの新しい目標は「${SK[w]}の名人になる」です`}]]:[]),['いまの働き方をつづけたい','安心 +10。1年後にまた話す',()=>{u.dn=S.mi+6;u.calm=cl(u.calm+10);return`${u.nm}さんは、いまの仕事が気に入っています`}]]}}},
+ sotsugyo:{ok:()=>S.al.some(a=>a.st<2),mk:()=>({a:pick(S.al.filter(a=>a.st<2)).u.id}),v:e=>{const a=S.al.find(x=>x.u.id===e.a);return a&&{u:a.u,t:'卒業生が遊びに来た',b:`就職した${a.u.nm}さんが、休みの日に顔を出してくれました。`,c:[['仕事の話をしてもらう','みんなの安心 +4、コミュ +1',()=>{all('calm',4);S.users.forEach(u=>u.s[2]=cl(u.s[2]+1));return'みんな真剣に聞いていました'}]]}}}};
+const who=e=>S.users.find(x=>x.id===e.u);
+function mkEvent(){const ks=Object.keys(EV).filter(k=>k!==S.lastEv&&EV[k].ok());if(!ks.length)return null;const k=pick(ks);S.lastEv=k;return{k,...(EV[k].mk?EV[k].mk():{})}}
+
+/* ---------- 所長の操作 ---------- */
+function meet(u){if(S.meet<1||u.mt||u.off)return false;S.meet--;u.mt=1;u.cond=cl(u.cond+7);u.calm=cl(u.calm+9);return true}
+function join(id){const i=S.wait.findIndex(u=>u.id===id);if(i<0||room()<1)return false;const u=S.wait.splice(i,1)[0];u.since=S.mi;S.users.push(u);return u}
+function buy(kind,id){const T={eq:EQ,sy:SY,tk:TK}[kind];if(!T||S[kind][id]||S.money<T[id][1])return false;if(id==='room2'&&!S.eq.room1)return false;if(kind!=='eq'){if(S.act<1)return false;S.act--}S.money-=T[id][1];S[kind][id]=1;if(id==='t2')S.trust=cl(S.trust+5);if(id==='t4')S.trust=cl(S.trust+3);if(id==='t3')all('calm',5);if(id==='t6')S.meet++;return true}
+function hire(k){if(S.money<10)return false;S.money-=10;const s=mkStaff(k);S.staff.push(s);if(k==='shien'||k==='psw')S.meet+=2;return s}
+function act(id){const d=DO[id];if(S.act<1||S.money<d[1])return false;if(id==='plan'&&!S.plan||id==='up'&&S.up>=BL.upMax||id==='dn'&&!S.up)return false;if(id==='chi'&&S.reg>S.mi+1||id==='kou'&&S.know>S.mi+1)return false;S.act--;S.money-=d[1];
+ if(id==='ei'){S.trust=cl(S.trust+5);S.offers.push(mkJob())}if(id==='chi'){S.reg=S.mi+12;S.trust=cl(S.trust+5)}if(id==='kou'){S.know=S.mi+12;S.users.forEach(u=>u.s=u.s.map(v=>cl(v+2)))}if(id==='plan')S.plan=3;if(id==='up'){S.up+=BL.upStep;S.users.forEach(u=>u.calm=cl(u.calm+4))}if(id==='dn'){S.up-=BL.upStep;S.users.forEach(u=>u.calm=cl(u.calm-8))}return true}
+/* 職員の異動: 本部のほかの事業所へ。物語の2人(南・武田)は動かない */
+function release(id){const s=S.staff.find(x=>x.id===id);if(!s||s.c||S.staff.length<2)return false;S.staff.splice(S.staff.indexOf(s),1);S.meet=Math.min(S.meet,meetMax());S.users.forEach(u=>u.calm=cl(u.calm-3));return s}
+const POL=[['仕事を優先','のこりの人は内職へ'],['バランス','内職と研修を半分ずつ'],['研修を優先','のこりの人は研修へ']];
+function auto(){const U=here(),free=new Set(U);U.forEach(u=>{if(u.cond<36){u.act={t:'rest'};free.delete(u)}else if(u.act.t==='shu'&&ready(u))free.delete(u)}); // 就活は、はじめる決断だけは所長がする
+ for(const j of[...S.jobs].sort((a,b)=>a.due-b.due||b.pay/b.need-a.pay/a.need)){let sum=0,c=0;while(c<j.max&&j.done+sum*left(j)<j.need*1.04){let b=null,bv=-1;for(const u of free){const o=S.jobs.filter(x=>x!==j).map(x=>eff(u,x.k)*x.pay/x.need),v=eff(u,j.k)-.25*Math.max(0,...o)*8;if(b===null||v>bv){b=u;bv=v}}if(!b)break;free.delete(b);b.act={t:'job',j:j.id};sum+=expP(b,j.k);c++}}
+ /* のこりの人: 仕事優先=全員内職 / バランス=半分ずつ / 研修優先=全員研修。体力を使う内職には、調子と成果の高い人から */
+ const mx=u=>u.done||skillOk(u);const F=[...free].sort((a,b)=>mx(b)-mx(a)||expP(b,'nai')*(b.cond+40)-expP(a,'nai')*(a.cond+40)),nN=Math.max(F.filter(mx).length,[F.length,Math.ceil(F.length/2),0][S.po??1]);F.forEach((u,i)=>u.act=i<nN?{t:'nai'}:{t:'ken',s:trainTo(u)});
+ for(const u of[...U].sort((a,b)=>a.cond+a.calm-b.cond-b.calm)){if(S.meet<1)break;if(u.cond<75||u.calm<60)meet(u)}}
+/* ---------- 登場人物 ---------- 記号で呼ぶ: m南 t武田 / k黒川 h早瀬 r丸山 / a朝倉 o大森 s白石 y三宅 i五十嵐 n野口 */
+const CAST={
+ a:{nm:'朝倉',age:24,s:[33,55,39,28],p:'suji',n:'asa',g:{k:'jimu'},lk:{sk:'#ffd9b8',ha:2,hc:'#3a2b2a',cl:'#4aa8ff',ac:0},q:['目覚まし、5個かけてます。5個とも、止めてます','10時の空気って、こんなに静かなんですね']},
+ o:{nm:'大森',age:58,s:[47,16,24,30],p:'teinei',n:'kuruma',g:{k:'pro',s:0},lk:{sk:'#f3bf92',ha:0,hc:'#8d8a94',cl:'#8fce4a',ac:0,wc:1},q:['角がずれてると、夜まで気になるんだ','手もとが近いってのは、いいもんだ']},
+ s:{nm:'白石',age:19,s:[30,50,14,22],p:'shuchu',n:'oto',g:{k:'it'},lk:{sk:'#ffe2c9',ha:6,hc:'#2b2f45',cl:'#9b7bff',ac:0},q:['『書くほうが、早いです』','『静かです。最高です』']},
+ y:{nm:'三宅',age:41,s:[30,24,46,34],p:'kikubari',n:'tsukare',g:{k:'time'},lk:{sk:'#ffd9b8',ha:4,hc:'#5b3a26',cl:'#ff8ec0',ac:0},q:['だいじょうぶです! 元気だけが取り柄なので!','休むのも、仕事のうちなんですって']},
+ i:{nm:'五十嵐',age:31,s:[26,30,48,40],p:'idea',n:'nami',g:{k:'sekkyaku'},lk:{sk:'#ffcfa3',ha:3,hc:'#7a4a2b',cl:'#ffb52e',ac:0},q:['作戦、あと11個のこってるっす','来週は、たぶんくもり。でも来るっす']},
+ n:{nm:'野口',age:36,s:[44,20,34,48],p:'aisatsu',n:'kikoe',g:{k:'seizo'},lk:{sk:'#ffcfa3',ha:5,hc:'#3a2b2a',cl:'#3fc6a8',ac:0},q:['え? もう一回お願いします! 声、大きいですか!','モニター見てると、雑談が3倍おもしろいです']}};
+const CREW={m:{nm:'南',k:'shien',lk:{sk:'#ffe2c9',ha:1,hc:'#5b3a26',cl:'#ff7f6b',ac:1}},t:{nm:'武田',k:'shido',lk:{sk:'#f3bf92',ha:0,hc:'#2b2f45',cl:'#6f87a8',ac:2}}};
+const NPC={k:{id:'npk',nm:'黒川',ro:'本部の部長',suit:1,lk:{sk:'#ffd9b8',ha:0,hc:'#8d8a94',cl:'#6f87a8',ac:1}},h:{id:'nph',nm:'早瀬',ro:'市役所',lk:{sk:'#ffe2c9',ha:7,hc:'#3a2b2a',cl:'#6f87a8',ac:0}},r:{id:'npr',nm:'丸山',ro:'商店街の会長',lk:{sk:'#ffcfa3',ha:0,hc:'#8d8a94',cl:'#c4572e',ac:2}}};
+const cu=c=>S.users.find(u=>u.c===c),gone=c=>S.al.find(a=>a.u.c===c&&a.st<2),up=(c,f,v)=>{const u=cu(c);if(u)u[f]=cl(u[f]+v)},w3=(c,...l)=>cu(c)?l:[];
+/* ---------- 今月のめあて ---------- n文 m目標 v今の値 e月末に判定 / to案内先 [タブ,小タブ,光らせる場所] / d達成のひとこと */
+const avgC=()=>{const h=here();return h.length?h.reduce((a,u)=>a+u.cond,0)/h.length:0};
+const near=()=>S.users.filter(needs).sort((a,b)=>lack(a)-lack(b))[0],lack=u=>needs(u).reduce((a,[i,v])=>a+Math.max(0,v-u.s[i]),0),tired=()=>here().sort((a,b)=>a.cond-b.cond)[0];
+const RV=()=>[score().sum>=120,S.tot.job>=2,S.money>=0];
+const G1=(n,m,v,to,d,x={})=>({n,m,v,to,d,...x});
+/* ---------- 1年の物語 ---------- 行=[だれ,せりふ,顔]  {c:[[選ぶ言葉,効果,返事の行],…]} */
+const CH=[
+{t:'四人目の所長',g:G1('仕事を1件、納品する',1,()=>S.tot.jobs,['jo',0,'#tb [data-a=take]','仕事を受けて、納期までに仕上げましょう'],['t','初納品だ。……悪くない']),s:()=>[
+ ['','4月1日。あなたは、小さな作業所の前に立っています。'],
+ ['k','前の所長は先月で辞めた。赤字つづきでな。はっきり言う。来年の3月までに立て直せなければ、そこは閉める。'],
+ ['k','見るのは3つ。スコア、就職した人数、それから資金だ。では、よろしく。'],
+ ['','電話が切れると、ドアがそっと開きました。'],
+ ['m','新しい所長さんですね。生活支援員の南です。……いまの電話、聞こえちゃいました。'],
+ ['t','職業指導員の武田だ。悪いけど、まだ信用はしてない。所長、もう四人目なんでね。'],
+ {c:[['よろしくお願いします',()=>{},[['t','……まあ、あいさつはできるみたいだな。']]],['3月までに、立て直しましょう',()=>{},[['t','口だけじゃないといいけどな。'],['m','ふふ。わたしは期待してます。','hap']]]]},
+ ['m','まずは、みんなに会ってください。'],
+ ['a','朝倉です。……朝が、弱くて。あ、でもパソコンなら少し。'],
+ ['o','大森だ。家具を作ってた。昔の話だよ。'],
+ ['s','……'],['','白石さんは、ノートを見せてくれました。『白石です。大きい音がにがてです』'],
+ ['y','三宅です! お茶いれますね。あ、その荷物も持ちます!','hap'],
+ ['i','五十嵐っす! おれ、ここを有名にする作戦が12個あるんで!','hap'],
+ ['m','この5人と、わたしたち2人。ここからです。']]},
+{t:'合わないのは、どっち',g:G1('困りごとに合うものを、1つそろえる',1,()=>S.users.filter(met).length,['fu','sy','#bflex','朝倉さんの「朝がゆっくり」には、これが合います。別の人のためのものでも大丈夫'],['m','まわりが変わると、人ってこんなに変わるんですね']),s:()=>[
+ ['m','1か月、おつかれさまでした。……お金、減りましたね。'],
+ ['t','所長。赤い札がついてるだろ。「朝がゆっくり」とか「音に敏感」とか。'],
+ ['m','困りごとの札です。その人が悪いんじゃなくて、まわりとかみ合っていないところ、なんです。'],
+ ['t','合うものが1つあるだけで、同じ人とは思えない仕事をする。おれは何度も見てきた。'],
+ ['m','「ふやす」を開けておきました。まずは、だれか1人のために。']]},
+{t:'市役所の人',g:G1('制度を2つそろえる',2,()=>cnt(S.sy),['fu','sy','#tb [data-a=buy]:not([disabled])','だれかの助けになるものから、そろえましょう'],['h','規程、読みました。……ちゃんと、働く人の顔がうかぶ規程でした']),s:()=>[
+ ['h','障害福祉課の早瀬です。スコアのご説明にうかがいました。'],
+ ['h','A型の事業所は、200点満点で評価されます。働く時間、仕事の黒字、制度、地域とのつながり。7月分から、その点数で報酬が変わります。'],
+ ['t','つまり通信簿か。'],['h','通信簿と言われると、わたしも胃が痛いです。','bad'],
+ ['m','すぐ手が届くのは制度ですね。3つそろえると5点、5つで15点です。今月は、まず2つ。'],
+ ['h','紙に書くだけの制度なら、点はついても、だれも助かりません。……すみません、余計なことを。'],
+ {c:[['いえ、同じ気持ちです',()=>S.trust=cl(S.trust+3),[['h','……よかった。また来ます。','hap']]],['肝にめいじます',()=>S.trust=cl(S.trust+2),[['h','そんなに固くならないでください。わたしが言うのもなんですけど。']]]]}]},
+{t:'角のそろった箱',g:G1('仕事の利益で、賃金の75%をまかなう',75,()=>{const f=S.q.me||foreMonth();return f.inc/Math.max(.1,f.wg)*100},['jo',0,'#tb [data-a=take]:not([disabled])','★と報酬の多い仕事に、◎の人を入れましょう'],['t','みんなの賃金を、みんなの仕事で払ったんだ。……これが見たかった'],{e:1,pc:1}),s:()=>[
+ ['r','和菓子屋の丸山だ。商店街の会長もやってる。箱はずっと、値段だけで選んできた。'],
+ ['r','ところが最近、角がぴたっとそろってる。だれが折ってるんだ?'],
+ ...w3('o',['o','……'],['t','大森さん、呼ばれてるぞ。'],['o','たかが箱だろ。'],['r','されど箱だ。菓子より先に、客が見る。']),
+ ['t','所長。みんなの賃金は、仕事の利益から払うきまりだ。給付金から回すもんじゃない。'],
+ ['t','いきなり全部とは言わない。今月は、賃金の75%だ。★の多い仕事に、向いてる人を組ませよう。']]},
+{t:'作戦7番',g:G1('地域マルシェに出る',1,()=>S.reg>0?1:0,['sc',0,'#dchi','ここから申しこみます'],['r','夕方にはぜんぶ売り切れだ。来年は、まん中の場所を空けておく']),s:()=>[
+ ...(cu('i')?[['i','所長! 作戦7番! マルシェに、おれたちの店を出す!','hap'],['m','1番から6番は?'],['i','却下されたっす。'],['r','場所なら空いてるぞ。毎年、はしっこがな。']]:[['r','マルシェをやるんだが、はしっこの場所が空いてる。出てみないか。']]),
+ ...w3('y',['y','はしっこ、日かげで涼しいですよ!','hap']),
+ ['m','地域に出て、終わったら報告を公開する。スコアの「地域連携」で10点になります。「スコア」のページの、所長の予定から申しこめます。'],
+ ...(cu('i')?[['i','店の名前は、おれが考えてもいいっすか。……いや、みんなで考えたいっす。']]:[])]},
+{t:'出ていく練習',g:G1('就職する人を、1人送り出す',1,()=>S.tot.job,['na',0,()=>'#u'+(near()||{}).id,'就職にいちばん近い人です。足りない力を研修でのばしましょう'],['m','さみしいですね。……でも、これがいちばん、うれしいさみしさです']),s:()=>[
+ ['m','ここは、ずっといていい場所です。でも、出ていける場所でもあるんです。'],
+ ...(cu('a')?[['a','所長。……就活、って。わたしが言ってもいい言葉ですか。'],{c:[['もちろん。いっしょに準備しましょう',()=>up('a','calm',8),[['a','……はい。あの、履歴書の空いてるところ、なんて書けば。'],['m','それも、いっしょに考えましょうね。']]],['いつ言ってくれるかと思ってました',()=>up('a','calm',8),[['a','えっ。……ばれてたんですか。','hap']]]]}]:gone('a')?[['','朝倉さんから、はがきが届きました。『3週目です。いまのところ、一度もおくれていません。ちょっと、じまんです』']]:[]),
+ ['t','就活に出るには、目標の仕事に必要な力と、「安心」が50いる。足りない力は研修だ。'],
+ ['m','だれが近いかは、メンバーのシートの、たての線を見てください。']]},
+{t:'立ったままの1時間',g:G1('スコア80点にとどく',80,()=>S.q.me?S.q.me.sc:score().sum,['sc',0,()=>'#tb .sc','棒の短いところが、のばせるところです'],['k','80点。……そうか。いや、近くまで来たので電話しただけだ'],{e:1}),s:()=>[
+ ['k','近くまで来たので、寄っただけだ。'],['','黒川部長は、みんなの仕事を1時間、立ったまま見ていました。'],
+ ...w3('y',['y','お茶、どうぞ! あの、いすもありますよ。'],['k','……結構。']),
+ ['k','3月の審査で見る条件を伝えておく。スコア120点。就職2人。資金が赤字でないこと。以上だ。'],
+ ['','車の音が遠ざかってから、武田さんが湯のみを持ち上げました。'],['t','結構って言ってたのに、ぜんぶ飲んでるぞ。'],
+ ['m','まずは80点。働く時間を少しのばすのも手ですが、元気な人だけにしてくださいね。']]},
+{t:'白石さんのノート',g:G1('取り組みを2つそろえる',2,()=>cnt(S.tk),['fu','tk','#tb [data-a=buy]:not([disabled])','所長の予定を1回つかって、そろえます'],['m','わたしたちも、まだまだ変われるんですね']),s:()=>[
+ ...(cu('s')?[['','白石さんが、ノートを差し出しました。いつもより、ずっと長い文です。'],['s','『前の学校では、しゃべらないと、いないことになりました。ここでは、書いたら返事がきます』'],
+ {c:[['となりに返事を書く',()=>up('s','calm',12),[['','少し迷って、「読ませてくれて、ありがとう」と書きました。'],['s','『所長の字、読みにくいです』'],['','白石さんは、笑っていました。']]],['声で「ありがとう」と伝える',()=>up('s','calm',12),[['s','……は、い。'],['','はじめて聞く、白石さんの声でした。']]]]}]:[['m','みんなの話を聞くたびに、思うんです。わたしたちの聞き方で、出てくる言葉が変わるって。']]),
+ ['m','所長。わたしたち職員も、もっと勉強しませんか。研修とか、ほかの事業所の見学とか。'],
+ ['t','「取り組み」ってやつだな。3つで5点、5つで15点。今月は、まず2つだな。……点の話だけじゃないけどな。']]},
+{t:'名前の入った箱',g:G1('★3つ以上の仕事を納品する',1,()=>S.q.g3||0,['jo',0,'#tb [data-a=take]:not([disabled])','丸山さんの箱は★3つ。力のある人をそろえて受けましょう'],['r','年末の客がな、箱を捨てられないって言うんだ。商売あがったりだよ']),s:()=>[
+ ['r','正月用の箱をたのみたい。それで、だ。作った人の名前を入れてくれんか。'],
+ ...(cu('o')?[['o','……看板は、もう下ろしたんだ。'],...w3('y',['y','じゃあ、新しい看板、作りましょうよ!','hap']),{c:[['大森さんの名前で出したいです',()=>up('o','calm',12),[['o','……字は、おれが彫る。人には任せられん。'],['t','やる気じゃないか。','hap']]],['決めるのは、大森さんです',()=>up('o','calm',12),[['','大森さんは、長いこと箱を見ていました。'],['o','……小さく、な。底のほうに。']]]]}]:[['t','名前が入るってのは、責任が入るってことだ。いいじゃないか。']]),
+ ['t','こういう仕事は★が多い。力のある人をそろえて、きっちり納めよう。']]},
+{t:'雪の朝',g:G1('月末に、みんなの調子を平均70以上に',70,()=>avgC(),['na',0,()=>'#u'+(tired()||{}).id,'いま、いちばん疲れている人です。面談や、ゆったり過ごす週を'],['m','だれも、ひとりで無理をしなかった。それがいちばんの成績です'],{e:1}),s:()=>[
+ ['','雪で電車が止まりました。10時になっても、来られたのは3人だけ。'],['t','今日は、閉めるか。'],
+ ['','そのとき、武田さんの電話が鳴りだしました。1通、また1通。'],
+ ...w3('s',['s','『家から入力、できます』']),...w3('n',['n','こっちもいけます! 声、大きすぎませんか! 電話でも!','hap']),
+ ...(cu('i')?[['i','作戦名、なし。みんな勝手にやってるだけっす。']]:[['','だれも、休むとは言っていませんでした。']]),
+ ['t','……頼んでもいないのに、だ。'],['m','所長、泣いてます?'],
+ {c:[['雪がまぶしくて',()=>all('calm',4),[['m','そうですね。まぶしいですね。','hap']]],['泣いてます',()=>all('calm',4),[['t','……おれは、花粉だ。'],['m','1月ですけどね。','hap']]]]},
+ ['m','寒い月は体調をくずしやすいです。今月は、元気でいることをめあてにしましょう。']]},
+{t:'取り消し',g:G1('スコア120点にとどく',120,()=>S.q.me?S.q.me.sc:score().sum,['sc',0,()=>'#tb .sc','棒の短いところが、のばせるところです'],['t','120点。……あとは、いつもどおりの3月を見せるだけだ'],{e:1}),s:()=>[
+ ['k','3月の審査には、わたしも行く。数字は、うそをつかんからな。'],['','電話を置くと、武田さんが、ほうきを持ったまま立っていました。'],
+ ['t','所長。最初の日に、おれが言ったこと、おぼえてるか。'],
+ {c:[['「信用してない」ですね',()=>{},[['t','よくおぼえてるな。……あれ、取り消しとく。']]],['なんでしたっけ',()=>{},[['t','うそつけ。……まあいい。あれ、取り消しとく。']]]]},
+ ['m','ほうき、さかさまですよ、武田さん。','hap'],['m','審査まで、あと2か月。足りないところから、うめていきましょう。']]},
+{t:'審査の日',g:G1('審査の条件を3つそろえる',3,()=>RV().filter(Boolean).length,['sc',0,()=>'#tb .sc','最後のひとおし。棒の短いところを見ましょう'],['m',''],{e:1,fin:1}),s:()=>[
+ ['m','今月の終わりに、審査があります。'],['m','スコア120点、就職2人、資金が赤字でないこと。いまの状態は、上の「めあて」を押すと見られます。'],
+ ...w3('o',['o','所長。結果がどうでも、箱は明日も折るからな。']),['t','いつもどおり行こう。それが、いちばん強い。']]}];
+const avW=()=>{const f=S.q.me||foreMonth();return f.wg/Math.max(1,S.users.length)},Y=()=>Math.max(2,yr());
+const FREE=[()=>G1('仕事の利益を、賃金より多くする',100,CH[3].g.v,CH[3].g.to,['t','黒字だ。いい月だったな'],{e:1,pc:1}),
+ ()=>G1('就職して6か月続いた人を、'+(Y()-1)*2+'人に',(Y()-1)*2,()=>S.tot.settle,CH[5].g.to,['m','働きはじめることと、働きつづけること。どちらも、ひとりではできませんね']),
+ ()=>G1('★3つ以上の仕事を2件納品する',2,()=>S.q.g3||0,CH[8].g.to,['r','あんたのところの名前、よその商店街でも聞くよ']),
+ ()=>G1(`平均賃金を、月${10+Y()}万円に`,10+Y(),avW,['sc',0,'#dup','時給を上げるか、元気な人の時間をのばすと、とどきます'],['h','全国の平均より、ずっと高いです。……市の資料に、のせてもいいですか'],{e:1}),
+ ()=>G1('月末に、みんなの調子を平均75以上に',75,()=>avgC(),CH[9].g.to,['m','みんな、いい顔をしています'],{e:1}),
+ ()=>G1('困りごとに合うものを、全員分そろえる',100,()=>S.users.length?S.users.filter(met).length/S.users.length*100:0,['fu','eq','#tb .ch.v','「助けになる」の札が目じるしです'],['m','だれが来ても、だいじょうぶ。そんな場所になってきました'],{pc:1}),
+ ()=>G1(`スコア${Math.min(170,120+Y()*10)}点にとどく`,Math.min(170,120+Y()*10),CH[10].g.v,CH[10].g.to,['h','市の研修会で、お話ししてもらえませんか'],{e:1})];
+const AID=10; // めあて達成の応援金(万円)
+const goalOf=()=>S.q?S.mi<12?CH[S.mi].g:FREE[S.mi%FREE.length]():null;
+/* めあての判定。end=月末。達成したら15万円 */
+function goalCheck(end){const g=goalOf();if(!g||S.q.gd||g.fin||(g.e&&!end)||g.v()<g.m-1e-6)return null;S.q.gd=1;S.money+=AID;all('calm',3);diary(`めあて達成「${g.n}」`);return g}
+const diary=t=>{if(S.q)S.q.log.push([S.mi,t])};
+const isOpen=t=>!S.q||S.q.f.skip||(t==='fu'?S.mi>0:t==='sc'?S.mi>1:true);
+/* ---------- ひとりひとりの話 ---------- 1週に1つまで。上から順に、条件が合ったもの */
+const EP=[
+{id:'n0',if:()=>tn()===1&&S.wait.some(u=>u.c==='n'),s:()=>[['t','……1週間、もったな。'],['m','前の所長は、3日目に頭をかかえてましたからね。'],['m','所長、見学の人が来ています。野口さん。耳が聞こえにくいそうです。'],['n','こんにちは! 野口です! ……あの、いまの声、大きすぎました?','hap']]},
+{id:'a1',if:()=>tn()>=2&&cu('a')&&!met(cu('a')),s:()=>[['','朝倉さんが、3日つづけておくれてきました。'],['a','すみません。……目覚まし、5個かけてるんです。前の会社も、これでだめで。','bad'],{c:[['何時なら、楽に来られますか',()=>up('a','calm',10),[['a','……10時、なら。……そんなこと、はじめて聞かれました。']]],['来てくれるだけで、うれしいです',()=>up('a','calm',7),[['a','……ありがとうございます。でも、ほんとは、ちゃんと来たいんです。']]]]},['m','フレックスタイムという制度があります。人を時間に合わせるんじゃなくて、時間のほうを、人に合わせるんです。']]},
+{id:'o1',if:()=>tn()>=3&&cu('o')&&!met(cu('o')),s:()=>[['','休み時間。大森さんが、折った箱をじっと見ていました。'],['o','角が、0.5ミリずれてる。'],['t','納品には問題ない。'],['o','おれが、気になるんだよ。'],['','机が高くて、大森さんの腕は、肩より上がっていました。'],['t','所長、見たか。腕が落ちたんじゃない。机のほうが、合ってないんだ。']]},
+{id:'a2',if:()=>cu('a')&&met(cu('a')),s:()=>[['a','10時に来ていいって、規則に書いてある……。ほんとに書いてある。'],['m','朝倉さん、今週は1日もおくれてませんね。'],['a','目覚まし、1個にしました。','hap']]},
+{id:'o2',if:()=>cu('o')&&met(cu('o')),s:()=>[['','机がすっと下がって、大森さんのひじの高さで止まりました。'],['t','どうだ。'],['o','……近いな。手もとが。'],['','その日、大森さんの箱は、角がぜんぶ、ぴたりと合っていました。']]},
+{id:'s2',if:()=>cu('s')&&met(cu('s')),s:()=>[['','静かなブースから、手を動かす音が、ずっとつづいています。'],['','3時間後。白石さんが、ノートを持ってきました。'],['s','『できました。直したほうがいいところも、18か所見つけました』'],['t','……18か所?']]},
+{id:'y2',if:()=>cu('y')&&met(cu('y')),s:()=>[['','休憩室のソファで、三宅さんが眠っていました。'],['m','ここに来てから、昼寝したの、はじめてなんですって。'],['y','す、すみません! いま起きます!'],{c:[['あと10分、寝ていてください',()=>up('y','cond',12),[['y','……じゃあ、10分だけ。ほんとに、10分だけですよ。','zz']]],['お茶、わたしがいれますね',()=>up('y','calm',12),[['y','……お茶、いれてもらったの、何年ぶりだろう。','hap']]]]}]},
+{id:'n2',if:()=>cu('n')&&met(cu('n')),s:()=>[['','モニターに、みんなの話した言葉が流れていきます。'],['n','あ、いま武田さん、おれのことほめました?','hap'],['t','……文字にするな。文字に。'],['','モニターには「もじにするな もじに」と出ていました。']]},
+{id:'i2',if:()=>cu('i')&&met(cu('i')),s:()=>[['','相談員さんと話すようになってから、五十嵐さんの手帳に、天気予報みたいな印がならびはじめました。'],['i','今週は晴れ、来週はたぶん、くもりっす。だから作戦会議は再来週で。'],['m','くもりの日の予定が書いてあるの、いいですね。'],['i','くもりでも、来ていいんすよね。ここ。','hap']]},
+{id:'s1',if:()=>S.mi>=1&&S.w>=2&&cu('s')&&!met(cu('s')),s:()=>[['','電話が鳴るたび、白石さんの手が止まります。'],['s','『音が、ぜんぶ同じ大きさで聞こえます。人の声も、時計も』'],['t','……時計なんて、鳴ってるのも気づかなかった。'],['m','静かなブースがあれば、ずいぶん楽になるはずです。']]},
+{id:'y1',if:()=>S.mi>=1&&S.w>=3&&cu('y')&&!met(cu('y')),s:()=>[['','昼休み。三宅さんだけが、まだ動いています。'],['y','これも片づけちゃいますね! だいじょうぶです、元気だけが取り柄なので!','hap'],['m','三宅さんの「だいじょうぶ」は、3回つづいたら気をつけてください。'],['','今日は、もう5回目でした。'],{c:[['いっしょに休みませんか',()=>up('y','cond',12),[['y','……じゃあ、5分だけ。所長がさみしそうなので。']]],['三宅さん、助かってます',()=>up('y','calm',9),[['y','ほんとですか! ……あれ。なんか、目が。']]]]}]},
+{id:'i1',if:()=>S.mi>=2&&S.w>=2&&cu('i')&&!met(cu('i')),s:()=>[['i','所長、作戦1番から聞いてください! 1番、空に字を書く!','hap'],['','40分後。'],['i','……あれ。なんか、急に電池切れたっす。','bad'],['','それから3日、五十嵐さんは電話に出ませんでした。'],['m','来ましたよ。玄関で、10分くらい立ってました。'],{c:[['作戦5番のつづき、聞かせてください',()=>up('i','calm',11),[['i','……5番まで、おぼえててくれたんすか。','hap']]],['来てくれて、よかった',()=>up('i','calm',8),[['i','……っす。']]]]}]},
+{id:'n1',if:()=>S.mi>=2&&S.w>=3&&cu('n')&&!met(cu('n')),s:()=>[['','朝礼のあと、野口さんだけが、ちがう部屋へ歩いていきました。'],['n','え、今日こっちじゃないんですか! あはは、また聞きまちがえた!','hap'],['','笑い声が、少しだけ、大きすぎました。'],['m','聞き返すのって、3回目からつらいんです。伝え方のほうを、変えたいですね。']]},
+{id:'t1',if:()=>S.mi>=3&&S.w>=3,s:()=>[['','かたづけの時間。武田さんが、電球をひとつ外していました。'],['t','ここの明かり、ちょっと強いだろ。'],['t','前の工場でな。「遅い」って言って、若いのを1人、辞めさせたことがある。'],['t','あとで知ったんだ。あいつ、照明がまぶしかっただけだって。……それだけのことを、おれは聞かなかった。'],{c:[['いま、聞いてるじゃないですか',()=>S.trust=cl(S.trust+3),[['t','……電球、そっち持っててくれ。']]],['その人に、会えるといいですね',()=>S.trust=cl(S.trust+3),[['t','ああ。……ここに来たら、いちばん暗い席を用意してやるさ。']]]]}]},
+{id:'m1',if:()=>S.mi>=7&&S.w>=2,s:()=>[['','いちばん最後に鍵を閉めるのは、いつも南さんです。'],['m','所長が3人かわるあいだ、毎日わたしが閉めてました。'],['m','でも、閉めるだけの人には、なりたくなくて。朝もわたしが、開けることにしたんです。'],['m','……なので所長。3月が来ても、4月の朝も、開けますよ。わたし。','hap']]}];
+/* 物語のない人のひとこと: 入所のとき / 困りごとが助けられたとき */
+const JQ={oto:'にぎやかなのは、好きなんです。近くじゃなければ',tsukare:'午前中だけなら、無敵です',asa:'夜は強いんですけどね。夜は',tenki:'天気予報より、頭痛のほうが当たります',yotei:'明日の予定、今日のうちに聞いてもいいですか',kuruma:'3センチの段差でも、わたしには山なんです',kikoe:'聞き返すの、3回目からは笑ってごまかしてました',mie:'近づけば見えます。鼻がつくくらい',kincho:'はじめての日は、だいたい記憶がないです',tsuin:'木曜は病院です。毎週です',nami:'いい日と悪い日、両方わたしです',komakai:'ネジは、落とす専門です'};
+const MQ={oto:'時計の音まで聞こえます。……いい意味で',tsukare:'休める場所があると、かえって休まなくてすむんですね',asa:'電車、座れました',tenki:'雨の日は、家から「おはようございます」って打ちました',yotei:'次が見えるって、こんなに楽なんですね',kuruma:'入口で止まらずに入れたの、久しぶりです',kikoe:'雑談に、ちゃんと間に合いました',mie:'鼻、つかなくなりました',kincho:'となりに人がいると、手がふるえないです',tsuin:'病院のあと、2時間だけ来ました。来てよかったです',nami:'悪い日が来るのが、前よりこわくないです',komakai:'この道具を考えた人に会いたいです'};
+/* 就職・目標達成のとき */
+const BYE={a:()=>S.q.f.a2?[['a','目覚まし、また2個にふやしました。……おくれたくない場所が、できたので。','hap']]:[['a','今日は、目覚ましが鳴る前に起きました。……いってきます。','hap']],s:[['s','『面接、筆談でいいと言われました』'],['s','……いって、きます。']],i:[['i','作戦13番っす。おれが、ほかの店を有名にする。','hap'],['m','12番までは、わたしたちが引きつぎますね。']],n:[['n','朝礼、文字で出してくれるそうです。おれの声は、工場ならちょうどいいって!','hap']],o:[['t','名人だな、大森さん。'],['o','名人って言うな。職人と言え。','hap']],y:[['y','6時間、働けました。とちゅうで、ちゃんと休んだので。','hap']]};
+/* ---------- 審査の結果 ---------- */
+/* 2年目以降の3月: 1年目に届かなかったときだけ */
+function again(r){const n=[r.sc.sum>=120,S.tot.job>=2,S.money>=0].filter(Boolean).length;if(n>=2){S.q.end=n;return[['k','去年、1年待つと言った。'],['k',`スコア、${r.sc.sum}点。就職、${S.tot.job}人。資金、${yen(S.money)}。`],['k','……待って、よかった。閉所は、なしだ。'],['t','長い試験だったな、所長。','hap']]}return[['k','……まだ、足りない。'],['k','だが、ここの顔ぶれは、去年より明るい。もう1年だ。'],['m','来年こそ、ですね。']]}
+function ending(r){const v=[r.sc.sum>=120,S.tot.job>=2,S.money>=0],n=v.filter(Boolean).length;S.q.end=n;return[
+ ['','3月31日。黒川部長が、机に書類をならべました。'],['k',`スコア、${r.sc.sum}点。就職、${S.tot.job}人。資金、${yen(S.money)}。`],
+ ...(n===3?[['k','……3つとも、そろっている。合格だ。'],['','部長は、かばんから封筒を出しかけて、またしまいました。'],['k','閉所の書類だ。もう、いらん。']]:n===2?[['k','ひとつ、足りない。'],['','だれも、なにも言いませんでした。'],['k','……だが、1年前は、ひとつもなかった。残りは来年の宿題とする。閉所は、とりやめだ。']]:[['k','約束の条件には、届いていない。'],...(cu('s')?[['','そのとき、いちばん後ろで、いすの鳴る音がしました。'],['s','あの。……つづけたい、です。'],['','みんなが、ふり返りました。']]:[['m','部長。もう少しだけ、時間をください。'],['','みんなが、うしろに立っていました。']]),['k','……あと1年だ。1年、待つ。']]),
+ ...(gone('a')?[['a','間に合った! ……今日、休みをとって来ました。はじめての有給です。','hap']]:[]),
+ ...(cu('o')?[['r','祝いの菓子だ。箱は、ここのだぞ。'],['','箱の底に、小さく「大森」とありました。']]:[['r','祝いの菓子だ。箱は、もちろん、ここのだぞ。']]),
+ ['t','四人目。……いや、所長。'],['m','五人目は、当分いりませんね。','hap'],['','4月の朝。いつもの時間に、南さんが鍵を開けました。']]}
+</script>
+<script>
+/* ---------- 人の絵 ---------- */
+const $=i=>document.getElementById(i),INK='#2d2350',D=10;
+const mix=(h,f)=>{if(h.length<5)h='#'+[...h.slice(1)].map(c=>c+c).join('');const n=parseInt(h.slice(1),16),t=f<0?0:255,p=Math.abs(f);return'#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*(1-p)+t*p).toString(16).padStart(2,'0')).join('')};
+const el=(c,x,y,a,b,f,s)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);if(f){c.fillStyle=f;c.fill()}if(s)c.stroke()},rr=(c,x,y,w,h,r,f,s)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();if(s)c.stroke()};
+/* 足もとが(0,0)。高さはおよそ50 */
+function man(c,L,o={}){const t=o.t||0,b=Math.sin(t)*(o.go?1.6:.7),ba=o.back,w=o.go?Math.sin(t*1.3)*4:0,up=o.sit&&!L.wc?-5:L.wc?-6:0;c.save();c.lineWidth=1.4;c.strokeStyle=INK;c.lineJoin='round';
+ el(c,0,0,13,5,'rgba(45,35,80,.2)');
+ if(L.wc){c.lineWidth=2.6;c.strokeStyle='#4c5b8f';el(c,-11.5,-9,3.6,9.5,'#cfd8f7',1);el(c,11.5,-9,3.6,9.5,'#cfd8f7',1);c.lineWidth=1.4;c.strokeStyle=INK;rr(c,-9,-14,18,9,3,'#4c5b8f',1)}
+ if(!o.sit||L.wc){rr(c,-7,-11+up+Math.max(0,w)*.6,6,11,3,'#4d5a8a',1);rr(c,1,-11+up+Math.max(0,-w)*.6,6,11,3,'#4d5a8a',1)}
+ c.translate(0,up+b);
+ const cl=o.suit?'#39406b':L.cl,arm=o.work?Math.sin(t*2)*3:0;
+ el(c,-10,-16+arm+(o.cheer?-12:0),3.6,3.6,L.sk,1);el(c,10,-16-arm+(o.cheer?-12:0),3.6,3.6,L.sk,1);
+ c.beginPath();c.moveTo(-6,-27);c.quadraticCurveTo(-11,-22,-9.5,-9);c.lineTo(9.5,-9);c.quadraticCurveTo(11,-22,6,-27);c.closePath();c.fillStyle=cl;c.fill();c.stroke();
+ if(o.staff){rr(c,-2.5,-19,5,6,1,'#fff',1)}else if(o.suit){c.fillStyle='#fff';c.beginPath();c.moveTo(-3.5,-26);c.lineTo(0,-18);c.lineTo(3.5,-26);c.fill();c.fillStyle='#f2464b';c.fillRect(-1,-25,2,7)}else if(!ba)rr(c,-5.5,-20,11,10,3,'rgba(255,255,255,.72)');
+ const H=L.hc,h=L.ha;c.translate(0,-37);
+ if(h===2||h===6){rr(c,-13,-6,26,h===2?21:15,8,H,1)}if(h===4)el(c,0,-14.5,5.5,5.5,H,1);if(h===5)for(const[x,y]of[[-10,-6],[-5,-11],[2,-12.5],[8,-9],[11,-3],[-12,1]])el(c,x,y,5.6,5.6,H,1);if(h===7){c.save();c.translate(ba?0:10,-4);c.rotate(ba?0:-.5);rr(c,-3.5,0,7,20,4,H,1);c.restore()}
+ el(c,0,0,12.6,12,L.sk,1);
+ if(ba){el(c,0,-.8,12.8,12.2,H,1)}else{
+  c.fillStyle=H;c.beginPath();
+  if(h===3){c.moveTo(-12.8,0);for(let i=0;i<=6;i++){c.lineTo(-13+i*4.3,-13-(i%2?0:4)+Math.abs(i-3)*1.4);c.lineTo(-10.6+i*4,-6-(3-Math.abs(i-3)))}c.lineTo(12.8,0);c.quadraticCurveTo(9,-6,0,-6.5);c.quadraticCurveTo(-9,-6,-12.8,0)}
+  else{c.arc(0,-.5,13,Math.PI*.98,Math.PI*2.02);if(h===1||h===6)c.quadraticCurveTo(9,-4,7,-4),c.lineTo(-7,-4),c.quadraticCurveTo(-9,-4,-13,0);else if(h===0||h===4)c.quadraticCurveTo(8,-8,-3,-8),c.quadraticCurveTo(-9,-7,-13,0);else c.quadraticCurveTo(7,-9,0,-7),c.quadraticCurveTo(-7,-9,-13,0)}
+  c.closePath();c.fill();c.stroke();
+  const bl=(t*.16+(L.cl.charCodeAt(2)))%7<.12,f=o.face||'ok';c.fillStyle=INK;
+  if(f==='zz'||bl||f==='hap'){c.lineWidth=1.7;for(const x of[-5,5]){c.beginPath();c.arc(x,f==='hap'?2.8:1,2.2,f==='hap'?Math.PI:0,f==='hap'?0:Math.PI);c.stroke()}}else{el(c,-5,1.5,1.7,2.4,INK);el(c,5,1.5,1.7,2.4,INK);el(c,-4.4,.6,.6,.8,'#fff');el(c,5.6,.6,.6,.8,'#fff')}
+  el(c,-8.2,5.2,2.2,1.4,'rgba(255,110,120,.5)');el(c,8.2,5.2,2.2,1.4,'rgba(255,110,120,.5)');c.lineWidth=1.5;c.beginPath();if(f==='bad'){c.arc(0,8,2.2,Math.PI*1.1,Math.PI*1.9)}else if(f==='hap'){c.arc(0,4.6,3.4,0,Math.PI);c.closePath();c.fillStyle='#c4374b';c.fill()}else c.arc(0,4.4,2.6,.25,Math.PI-.25);c.stroke();
+  if(f==='bad'){c.fillStyle='#57b8f0';c.beginPath();c.moveTo(11,-8);c.quadraticCurveTo(15.5,-1,11,-1);c.quadraticCurveTo(7,-1,11,-8);c.fill()}
+  if(o.n==='mie'||L.ac===1){c.lineWidth=1.5;c.strokeStyle=INK;c.beginPath();c.roundRect(-9,-2,7.6,7,3);c.roundRect(1.4,-2,7.6,7,3);c.moveTo(-1.4,1);c.lineTo(1.4,1);c.stroke()}}
+ if(o.n==='oto'){c.lineWidth=2.6;c.strokeStyle='#f2464b';c.beginPath();c.arc(0,-1,13.6,Math.PI*1.03,Math.PI*1.97);c.stroke();c.lineWidth=1.2;c.strokeStyle=INK;rr(c,-15.6,-3,5,9,2.5,'#f2464b',1);rr(c,10.6,-3,5,9,2.5,'#f2464b',1)}
+ if(o.n==='kikoe'){el(c,12.4,1,2.6,3.2,'#19b7a6',1)}
+ if(o.hat==='cook'){rr(c,-8,-19,16,9,4,'#fff',1);rr(c,-7,-12,14,4,1,'#fff',1)}else if(L.ac===2&&!o.suit&&o.n!=='oto'){c.beginPath();c.arc(0,-4,12.8,Math.PI,0);c.closePath();c.fillStyle=mix(L.cl,-.18);c.fill();c.stroke();if(!ba)rr(c,-2,-5.4,17,3.4,1.7,mix(L.cl,-.3),1)}
+ c.restore()}
+const lookKey=(o,f)=>[o.id,f,...Object.values(o.lk),o.n,o.k,o.suit].join();
+const pc={};function face(o,f){f=f||mood(o);const k=lookKey(o,f);if(pc[k])return pc[k];const a=document.createElement('canvas');a.width=a.height=132;const c=a.getContext('2d');el(c,66,66,64,64,mix(o.lk.cl,.62));c.save();c.beginPath();c.arc(66,66,64,0,7);c.clip();c.translate(66,170);c.scale(2.8,2.8);man(c,{...o.lk,wc:0},{face:f,n:o.n,staff:!!o.k,suit:o.suit,hat:o.k==='cook'&&'cook',t:2});c.restore();return pc[k]=a.toDataURL()}
+const mood=u=>u.k?'ok':u.off?'zz':u.cond<46?'bad':u.cond>72?'hap':'ok';
+
+/* ---------- 部屋の絵 ---------- x→右下 y→左下 z→上 */
+const cv=$('cv'),cx=cv.getContext('2d'),TW=34,P=(x,y,z=0)=>[(x-y)*TW,(x+y)*TW/2-z*TW];
+const pg=(p,f,s)=>{cx.beginPath();p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath();cx.fillStyle=f;cx.fill();if(s){cx.strokeStyle=s;cx.lineWidth=1.2;cx.stroke()}};
+const fl=(x,y,w,d,f,z=0,s)=>pg([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],f,s);
+const bx=(x,y,z,w,d,h,f)=>{const e=mix(f,-.38);pg([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],mix(f,-.1),e);pg([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],mix(f,-.24),e);pg([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],mix(f,.12),e)};
+const wa=(s,a,b,z0,z1,f,l)=>pg(s?[P(a,0,z0),P(b,0,z0),P(b,0,z1),P(a,0,z1)]:[P(0,a,z0),P(0,b,z0),P(0,b,z1),P(0,a,z1)],f,l); // 壁に貼る s=1 奥右 s=0 奥左
+const TB=[[2,2.9],[5.1,2.9],[2,5.7],[5.1,5.7],[10.4,2.9],[10.4,5.7],[13.4,2.9],[13.4,5.7]],W=()=>S.eq.room2?16:S.eq.room1?13:10;
+const sky=()=>({sun:'#7fd3ff',cloud:'#cfe0ea',rain:'#8ba6bd',snow:'#dcebf7'})[S.wx],leaf=()=>{const m=mon();return m<3||m===12?'#e8f3fb':m<5?'#ffb7d2':m<9?'#6fcf5b':m<12?'#ff9a3d':'#6fcf5b'};
+function win(s,a,b){wa(s,a,b,1.1,2.4,sky(),INK);const m=(a+b)/2,q=s?P(m+.2,0,1.35):P(0,m+.2,1.35);cx.save();cx.beginPath();const c=s?[P(a,0,1.1),P(b,0,1.1),P(b,0,2.4),P(a,0,2.4)]:[P(0,a,1.1),P(0,b,1.1),P(0,b,2.4),P(0,a,2.4)];c.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.clip();el(cx,q[0]-8,q[1]+2,15,13,leaf());el(cx,q[0]+12,q[1]+6,13,11,mix(leaf(),-.12));cx.restore();wa(s,m-.03,m+.03,1.1,2.4,'#fff');wa(s,a,b,1,1.1,'#fff',INK)}
+const tx=(s,x,y,z=13,f=INK)=>{cx.font=`${z}px ${getComputedStyle(document.documentElement).getPropertyValue('--m')}`;cx.fillStyle=f;cx.textAlign='center';cx.fillText(s,x,y)};
+const wtx=(s,side,a,z,n,f)=>{const q=side?P(a,0,z):P(0,a,z);cx.save();cx.translate(...q);cx.transform(1,side?.5:-.5,0,1,0,0);tx(s,0,0,n,f);cx.restore()};
+function carton(x,y,z,k=1){bx(x,y,z,.5*k,.42*k,.32*k,'#dba35f');const a=P(x+.25*k,y,z+.32*k),b=P(x+.25*k,y+.42*k,z+.32*k);cx.strokeStyle='#fff1cf';cx.lineWidth=3*k;cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke()}
+const leafs=(x,y,z,s,f)=>{const q=P(x,y,z);for(const[a,b,r]of[[-7,-4,7],[7,-5,7],[0,-12,8],[0,-3,7]])el(cx,q[0]+a*s,q[1]+b*s,r*s,r*s*.9,f)};
+let PPL={},FX=[],RUN=null,now=0;
+function items(){const e=S.eq,w=W(),o=[],add=(d,f)=>o.push([d,f]);
+ TB.forEach(([x,y],i)=>{if(x>w-2)return;add(x+y+1.65,()=>{for(const[a,b]of[[.1,.1],[1.95,.1],[.1,.85],[1.95,.85]])bx(x+a,y+b,0,.14,.14,.6,'#8f7bd6');bx(x,y,.6,2.2,1.1,.1,['#fff','#ffe48f','#c9f3ec','#ffd3dc'][i%4]);carton(x+.15,y+.3,.7);if(i%2)carton(x+.75,y+.2,.7,.8);else{bx(x+.85,y+.35,.7,.35,.3,.06,'#f2464b');bx(x+.95,y+.5,.76,.2,.2,.1,'#ffcb2e')}if(e.jig){bx(x+1.5,y+.55,.7,.4,.3,.12,'#0fae9f');bx(x+1.62,y+.62,.82,.14,.14,.12,'#fff')}if(e.zoom&&i===0){bx(x+1.75,y+.15,.7,.08,.08,.7,'#6b7ab8');const q=P(x+1.6,y+.4,1.35);cx.lineWidth=3;cx.strokeStyle=INK;el(cx,q[0],q[1],9,6,'rgba(170,225,255,.85)',1)}});
+  for(const[a,b]of[[.5,-.45],[1.7,-.45],[.5,1.55],[1.7,1.55]])add(x+a+y+b-.02,()=>bx(x+a-.2,y+b-.2,0,.4,.4,.34,'#ff9d5c'))});
+ for(let i=0;i<4;i++){const x=6+i*.92;add(x+1,()=>{bx(x,.2,0,.9,.75,.62,'#f6efe2');if(e.pc||i<2){bx(x+.18,.25,.62,.55,.12,.5,e.pc?'#2d2350':'#c9c1b2');const q=[P(x+.23,.38,.68),P(x+.68,.38,.68),P(x+.68,.38,1.06),P(x+.23,.38,1.06)];pg(q,e.pc?['#5fe0d0','#ffcb2e','#ff8a8d','#8fc8ff'][i]:'#d8f3c6')}});add(x+.45+1.48,()=>bx(x+.25,1.3,0,.4,.4,.34,'#7a8cf0'))}
+ if(e.oven)add(7.3,()=>{bx(.08,5.5,0,.85,1.9,1.5,'#ff7f6b');bx(.08,5.7,1.5,.5,.5,.9,'#d9d2f3');const f=[[5.65,.3,.85],[6.6,.3,.85]];f.forEach(([y,z,q])=>pg([P(.94,y,z),P(.94,y+.7,z),P(.94,y+.7,q),P(.94,y,q)],Math.sin(now*3+y)>0?'#ffd75e':'#ffc23a',INK));const q=P(.5,6.7,1.55);for(let i=0;i<3;i++)el(cx,q[0]-12+i*11,q[1]-2+i*-3,7,5,'#e59a4a')});
+ if(e.cafe)for(let i=0;i<3;i++)add(9.2+4.2+i*.9+.45,()=>{bx(8.9,4.2+i*.9,0,.7,.9,.85,i%2?'#fff':'#f2464b');if(i===1){bx(9,5.2,.85,.4,.4,.45,'#5a4a7a')}else{const q=P(9.2,4.6+i*.9,.88);el(cx,q[0],q[1],5,3,'#fff');el(cx,q[0],q[1]-1,3.4,2,'#8a5a35')}if(i===2){bx(9.55,4.2,.85,.06,.06,1.25,'#8f7bd6');bx(9.55,6.8,.85,.06,.06,1.25,'#8f7bd6');for(let k=0;k<6;k++)pg([P(9.75,4.1+k*.46,1.95),P(9.75,4.56+k*.46,1.95),P(9.2,4.56+k*.46,2.35),P(9.2,4.1+k*.46,2.35)],k%2?'#fff':'#f2464b',INK)}});
+ if(e.booth)add(8.3+2.4+1.3,()=>{bx(8.3,2.2,0,.1,1.2,1.5,'#8f7bd6');bx(8.3,2.2,0,1.3,.1,1.5,'#a594e6');bx(8.55,2.4,0,.8,.5,.6,'#fff');const q=P(8.9,2.3,1.2);tx('しずか',q[0],q[1],12,'#fff')});
+ if(e.rest){add(14.4,()=>{bx(4.2,8.5,0,2.4,.8,.36,'#4aa8ff');bx(4.2,8.3,0,2.4,.22,.85,'#6db9ff')});add(16.9,()=>{bx(6.9,8.6,0,.5,.5,.4,'#fff');const q=P(7.15,8.85,.95);cx.fillStyle='rgba(255,226,120,.45)';el(cx,q[0],q[1],16,14,'rgba(255,240,160,.5)');el(cx,q[0],q[1],8,8,'#fff3b8')})}
+ if(e.mach)add(1.6+8.4+1.2,()=>{bx(1.6,8.4,0,1.5,.9,.9,'#19b7a6');bx(1.8,8.55,.9,.6,.5,.5,'#fff');const q=P(3.1,8.85,.6);for(let i=0;i<3;i++)el(cx,q[0]-6+i*7,q[1]+3-i*3.4,2.6,2.6,['#ffcb2e','#f2464b','#fff'][(i+(now*3|0))%3]);bx(2.55,8.6,.9+Math.abs(Math.sin(now*4))*.15,.35,.35,.35,'#ffcb2e')});
+ if(e.gym)add(8.3+8.3+1.4,()=>{fl(7.8,8.1,1.9,1.6,'#ff9ec0',.02,INK);const q=P(8.3,8.9,.3);el(cx,q[0],q[1],13,13,'#8fce4a');el(cx,q[0]-4,q[1]-4,4,3,'#c9f29b');bx(9,8.3,0,.2,.9,.5,'#5a6ab8');bx(8.95,8.3,.5,.3,.25,.5,'#5a6ab8')});
+ if(e.brand)add(4.6,()=>{bx(3.75,.08,0,1.5,.4,1.7,'#e8b26f');for(let z=0;z<3;z++)for(let i=0;i<4;i++)bx(3.85+i*.34,.3,.15+z*.52,.24,.2,.28,['#f2464b','#ffcb2e','#19b7a6','#8f7bd6'][(i+z)%4]);const q=P(4.5,.3,2.05);tx('自社ブランド',q[0],q[1],12)});
+ if(e.plant)for(const[x,y]of[[.45,.45],[9.5,9.5],[.45,4.6]])add(x+y+.2,()=>{bx(x-.2,y-.2,0,.4,.4,.35,'#fff');leafs(x,y,.6,1,'#4fbf67');leafs(x,y,.8,.6,'#7ddc84')});
+ if(e.cap)add(4.2,()=>{bx(3.35,.7,0,.12,.12,1,'#6b7ab8');bx(3.05,.72,1,.75,.08,.5,'#2d2350');const q=P(3.42,.8,1.14);tx('こんにちは',q[0],q[1],9,'#8dfbe8')});
+ add(.2+w+D,()=>{});return o}
+function outside(){const e=S.eq,w=W();fl(-1,-1,w+2.6,D+3.8,'#ffe9ad');fl(-1,D+.15,w+2.6,2.65,'#a7df83');
+ if(e.farm){fl(1,D+.55,3.6,1.8,'#a96f43',.02,'#7d4f2c');for(let r=0;r<3;r++)for(let i=0;i<6;i++)leafs(1.35+i*.58,D+.85+r*.55,.12,.42,r===1?'#ff8a4d':'#4fbf67')}else leafs(2,D+1.5,.3,1.1,leaf()==='#e8f3fb'?'#8fcf8a':leaf());
+ if(e.solar)for(let i=0;i<2;i++){const x=5.6+i*2.1;pg([P(x,D+.7,.9),P(x+1.8,D+.7,.9),P(x+1.8,D+2,.25),P(x,D+2,.25)],'#2f4fae',INK);cx.strokeStyle='#8fb4ff';cx.lineWidth=1;for(let k=1;k<4;k++){cx.beginPath();cx.moveTo(...P(x+k*.45,D+.7,.9));cx.lineTo(...P(x+k*.45,D+2,.25));cx.stroke()}}
+ leafs(w-1,D+1.6,.3,1.2,leaf()==='#e8f3fb'?'#8fcf8a':leaf())}
+function van(){const x=W()+.35;bx(x,3.6,.25,1.15,2.9,1.05,'#fff');bx(x,6.5,.25,1.15,.7,.6,'#fff');pg([P(x+1.15,3.9,.8),P(x+1.15,6.3,.8),P(x+1.15,6.3,1.18),P(x+1.15,3.9,1.18)],'#7fd3ff',INK);pg([P(x+1.15,3.6,.45),P(x+1.15,7.2,.45),P(x+1.15,7.2,.6),P(x+1.15,3.6,.6)],'#f2464b');for(const y of[4.3,6.5]){const q=P(x+1.16,y,.24);el(cx,q[0],q[1],7,9,INK);el(cx,q[0],q[1],3,4,'#fff')}}
+function shell(){const w=W(),e=S.eq;for(let i=0;i<w;i++)for(let k=0;k<D;k++)fl(i,k,1,1,(i+k)%2?'#f9dfb2':'#f4d29a');
+ wa(1,0,w,0,2.9,'#fffaf0',INK);wa(0,0,D,0,2.9,'#fff2d8',INK);wa(1,0,w,0,.75,'#7fdccf');wa(0,0,D,0,.75,'#63cabc');
+ wa(1,.7,3.1,1,2.45,'#fff',INK);wa(1,.7,3.1,.93,1.02,'#8f7bd6');wtx('きょうの研修',1,1.9,2.02,14);cx.strokeStyle='#f2464b';cx.lineWidth=2;cx.beginPath();cx.moveTo(...P(1.1,0,1.6));cx.lineTo(...P(2.2,0,1.6));cx.moveTo(...P(1.1,0,1.35));cx.lineTo(...P(2.6,0,1.35));cx.stroke();
+ if(!e.brand)win(1,3.7,5.3);win(1,6.8,8.6);for(let x=10.6;x<w-1;x+=3)win(1,x,x+1.7);win(0,3.5,5.1);
+ if(e.board){wa(0,.9,3,.95,2.5,'#ffcb2e',INK);['#fff','#ffc4d3','#b5e9ff','#fff','#d3f3a4','#fff'].forEach((c,i)=>wa(0,1.05+(i%3)*.65,1.55+(i%3)*.65,1.1+(i/3|0)*.68,1.65+(i/3|0)*.68,c,INK))}else{wa(0,1.5,2.4,1.3,2.2,'#fff',INK);wtx('予定',0,1.95,1.65,13)}
+ wa(0,8,9.3,0,2.2,'#f2464b',INK);wa(0,8.2,9.1,1.1,1.95,'#c8f0ff',INK);wtx('いりぐち',0,8.65,2.35,13);if(e.slope)pg([P(0,7.9,.02),P(1.1,7.9,.02),P(1.1,9.4,.02),P(0,9.4,.02)],'#7fd3ff',INK)}
+/* だれがどこにいるか */
+const SPOT={tb:()=>[[.5,-.45,0],[1.7,-.45,0],[.5,1.55,1],[1.7,1.55,1]].flatMap(([a,b,k])=>TB.filter(t=>t[0]<=W()-2).map(([x,y])=>[x+a,y+b,k,1])),pc:()=>[0,1,2,3].map(i=>[6.45+i*.92,1.5,1,1]),ken:()=>[[1.3,1.4,1],[2.3,1.4,1],[.8,2,1],[3.1,1.8,1],[1.8,2,1]],ov:()=>[[1.35,5.8,1],[1.35,6.6,1],[1.4,7.4,1]],cf:()=>[[8.45,4.7,0],[8.45,5.6,0],[8.45,6.5,0]],fm:()=>[[1.5,D+.45,0],[2.7,D+.45,0],[3.9,D+.45,0],[4.7,D+1.2,0]],fl:()=>[[4.7,4.9,0],[7.8,3.7,0],[1.2,4.9,0],[7.7,7.4,0],[4.5,7.9,0]],rest:()=>S.eq.rest?[[4.7,8.85,0,1],[5.5,8.85,0,1],[6.3,8.85,0,1]]:[[7.8,7.2,0],[8.4,7.6,0],[7.2,7.8,0]],shu:()=>[[1.2,8.3,0],[1.3,9.2,0],[2,8.8,0]]};
+function place(walk){const use={},all={};for(const u of here()){const j=jobOf(u),t=u.act.t,k=j?K[j.k].sp:t==='nai'?'tb':t;let a=all[k]=all[k]||SPOT[k](),i=use[k]=(use[k]??-1)+1,s=a[i];if(!s){const f=all.fl=all.fl||SPOT.fl();use.fl=(use.fl??-1)+1;s=f[use.fl]||[3+(u.id*1.7)%5,7.6+(u.id%3)*.6,0]}
+  const p=PPL[u.id]=PPL[u.id]||{x:walk?.4:s[0],y:walk?8.6:s[1]};Object.assign(p,{tx:s[0],ty:s[1],back:s[2],sit:s[3],u,wk:t!=='rest'&&t!=='shu',suit:t==='shu'})}
+ S.staff.forEach((s,i)=>{const p=PPL['s'+s.id]=PPL['s'+s.id]||{x:4.6,y:4.6};p.s=s;if(p.tx==null||Math.random()<.5){const c=s.k==='cook'?[[1.6,4.4],[1.9,7.6]]:[[4.6,2.5],[4.6,5],[1.3,3.9],[7.7,4.8],[4.6,7.5],[3.6,1.9],[7.7,6.4]];const q=c[(i*3+(Math.random()*c.length|0))%c.length];p.tx=q[0]+(i%2)*.35;p.ty=q[1]+(i%3)*.2}});
+ for(const k in PPL)if(PPL[k].u?!S.users.includes(PPL[k].u)||PPL[k].u.off:!S.staff.includes(PPL[k].s))delete PPL[k]}
+let VW=0,VH=0,VS=1,VX=0,VY=0;
+function fitv(){const r=cv.parentNode.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}VW=r.width;VH=r.height;const ti=document.body.classList.contains('ti'),w=W(),x0=-(D+.9)*TW,x1=(w+(S.eq.van?1.7:.6))*TW,y0=-3*TW,y1=(w+D+2.6)*TW/2,pt=ti?VH*.2:S.q?46:8,pb=ti?VH*.23:VW<900?58:74;VS=Math.min(VW/(x1-x0),(VH-pt-pb)/(y1-y0));if(ti)VS=Math.max(VS,VW/(x1-x0)*.98,VH*.5/(y1-y0));VX=VW/2-(x0+x1)/2*VS;VY=pt+(VH-pt-pb)/2-(y0+y1)/2*VS+(ti?VH*.045:0);cx.setTransform(d,0,0,d,0,0)}
+const PT=[...Array(46)].map((_,i)=>({x:(i*.618)%1,y:(i*.377)%1,s:.5+(i%5)*.13}));
+function draw(dt){if(!S)return;fitv();cx.clearRect(0,0,VW,VH);cx.save();cx.translate(VX,VY);cx.scale(VS,VS);cx.lineJoin='round';outside();if(S.eq.van)van();shell();const L=items(),sp=RUN?3.1:2.3;
+ for(const k in PPL){const p=PPL[k],dx=p.tx-p.x,dy=p.ty-p.y,ds=Math.hypot(dx,dy),mv=ds>.06;if(mv){const s=Math.min(1,dt*sp/ds*(ds>4?1.6:1));p.x+=dx*s;p.y+=dy*s}p.t=(p.t||p.x*9)+dt*(mv?10:RUN&&(p.wk||p.s)?7:2.6);
+  L.push([p.x+p.y,()=>{const q=P(p.x,p.y),o=p.u||p.s;cx.save();cx.translate(...q);const g=1.02;cx.scale(g,g);man(cx,o.lk,{t:p.t,go:mv,sit:!mv&&p.sit,back:mv?dy<-.1&&dx<.1:p.back,work:!mv&&p.wk&&RUN,face:p.u?mood(p.u):'ok',n:o.n,staff:!!p.s,suit:p.suit,hat:o.k==='cook'&&'cook',cheer:RUN&&RUN.cheer});cx.restore();
+   if(p.u&&!RUN&&!mv&&!document.body.classList.contains('ti')){const m=p.u.cond<46||p.u.calm<30?'!':ready(p.u)&&p.u.act.t!=='shu'?'★':'';if(m){const b=slow?0:Math.sin(now*4)*2;rr(cx,q[0]-9,q[1]-78+b,18,18,7,m==='!'?'#f2464b':'#ffcb2e',0);tx(m,q[0],q[1]-64+b,14,m==='!'?'#fff':INK)}}}])}
+ L.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
+ FX=FX.filter(f=>(f.t+=dt)<1.5);for(const f of FX){if(f.t<0)continue;const p=PPL[f.id];if(!p)continue;const q=P(p.x,p.y);cx.globalAlpha=Math.min(1,(1.5-f.t)*2.5);cx.lineWidth=5;cx.strokeStyle='#fff';cx.font=`17px ${getComputedStyle(document.documentElement).getPropertyValue('--h')}`;cx.textAlign='center';cx.strokeText(f.s,q[0],q[1]-58-f.t*20);cx.fillStyle=f.c;cx.fillText(f.s,q[0],q[1]-58-f.t*20);cx.globalAlpha=1}
+ cx.restore();const m=mon(),r=S.wx==='rain',s=S.wx==='snow',pe=!r&&!s&&(m===4||m===3&&S.w>2),lv=!r&&!s&&(m===10||m===11);if(r||s||pe||lv)for(const p of PT){p.y+=dt*(r?1.5:.09)*p.s;p.x+=dt*(r?-.08:Math.sin(now+p.s*30)*.02);if(p.y>1){p.y=-.03;p.x=(p.x+.37)%1}if(p.x<0)p.x+=1;const x=p.x*VW,y=p.y*VH;if(r){cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-3,y+15*p.s);cx.stroke()}else el(cx,x,y,s?3.4*p.s+1:4.5,s?3.4*p.s+1:3,s?'#fff':pe?'#ff9ec4':'#f07f2b')}}
+const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;let lt=0;
+function loop(t){requestAnimationFrame(loop);const dt=(t-lt)/1e3;if(dt<(slow?.5:.03)||document.hidden)return;lt=t;now+=Math.min(dt,.1);draw(Math.min(dt,.1)*(slow?9:1));coach()}
+/* ---------- 音 ---------- */
+let AC,snd=true;const tone=(f,t,d,v=.07,ty='triangle')=>{const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0008,a+d);o.connect(g).connect(AC.destination);o.start(a);o.stop(a+d+.05)};
+const SE={tap:[[660,0,.07]],ok:[[784,0,.1],[1047,.07,.16]],week:[[523,0,.12],[659,.12,.12],[784,.24,.2]],coin:[[988,0,.08],[1319,.08,.28]],ng:[[330,0,.16],[262,.15,.26]],fan:[[523,0,.14],[659,.13,.14],[784,.26,.14],[1047,.39,.5],[784,.39,.5],[1319,.52,.5]]};
+const se=k=>{if(!snd||window.TEST)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume();SE[k].forEach(n=>tone(...n))}catch(e){}};
+/* ---------- 保存 ---------- */
+const KEY='agata-sim-1';let SNAP=[],MSG=null,LOG=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,SNAP}))}catch(e){}},load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d&&fixSave(d.S)?{S:d.S,SNAP:(Array.isArray(d.SNAP)?d.SNAP:[]).filter(s=>{try{return fixSave(JSON.parse(s))}catch(e){return false}})}:null}catch(e){return null}};
+/* ---------- 表示 ---------- */
+let TAB='na',SUB='eq',UID=0,JID=0;const im=(o,f)=>`<img src="${face(o,f)}" alt="">`,n0=v=>Math.round(v);
+const bar=(l,v,o={})=>`<div class="br"><span>${l}</span><u class="${v<(o.lo||40)&&!o.k?'lo':''}"><i style="width:${v}%"></i>${o.g?`<s style="left:${o.g}%"></s>`:''}</u><span>${n0(v)}</span></div>`;
+const actName=u=>u.off?'お休み中':u.act.t==='job'?KS[jobOf(u)?.k]||'内職':{nai:'内職',ken:'研修<br>'+SK[u.act.s],rest:'ゆったり',shu:'就活'}[u.act.t];
+const prog=u=>{if(u.done)return 100;const q=needs(u);if(q)return Math.min(100,q.reduce((a,[i,v])=>a+Math.min(1,u.s[i]/v),0)/q.length*100);return u.g.k==='pro'?Math.min(100,u.s[u.g.s]/75*100):u.st*25};
+const trait=u=>`<span class="ch p">${PL[u.p][0]}</span><span class="ch ${met(u)?'v':'x'}">${ND[u.n][0]}</span>`,fixer=u=>{const i=ND[u.n][2];return EQ[i]?['eq',EQ[i][0]]:SY[i]?['sy',SY[i][0]]:['st',ST[i][0]]};
+const say1=(u,m=met(u))=>u.c?CAST[u.c].q[m?1:0]:(m?MQ:JQ)[u.n];
+const star=g=>'★'.repeat(g)+'☆'.repeat(4-g);
+function hint(){const js=S.jobs,ofu=isOpen('fu'),osc=isOpen('sc'),sf=S.staff[S.mi%Math.max(1,S.staff.length)]||per('m'),H=(t,f,o=sf)=>({t,f,o});
+ if(S.plan===1&&S.act>0)return H('経営改善計画を求められています。今月中に「スコア」から出しましょう',()=>tab('sc'));
+ if(!js.length&&S.offers.length)return H('まずは仕事を受けましょう。人数と納期を見て選びます',()=>tab('jo'));
+ if(S.wait.length&&room()>0)return H(`${S.wait[0].nm}さんが入所を希望しています`,()=>{tab('na');$('tb').scrollTop=0},S.wait[0]);
+ const r=S.users.find(u=>ready(u)&&u.act.t!=='shu');if(r)return H(`${r.nm}さんは力がつきました。就活をはじめられます`,()=>openU(r.id),r);
+ const lo=S.meet>0&&here().filter(u=>u.calm<30&&!u.mt).sort((a,b)=>a.calm-b.calm)[0];if(lo)return H(`${lo.nm}さんの安心が下がっています。面談で話をききましょう`,()=>openU(lo.id),lo);
+ const b=here().filter(u=>u.cond<46&&u.act.t!=='rest').sort((a,b)=>a.cond-b.cond)[0];if(b)return H(`${b.nm}さんの調子が下がっています。面談か、ゆったり過ごす週を`,()=>openU(b.id),b);
+ const j=js.find(j=>fore(j)<j.need*.97&&crew(j).length<j.max);if(j)return H(`「${K[j.k].n}」はこのままだと納期に間に合いません。人を足しましょう`,()=>openJ(j.id));
+ const fr=here().filter(u=>u.act.t==='nai'||u.act.t==='ken').length,of=js.length<jobMax()&&fr>=2&&(js.length<2||foreNet()<0)&&S.offers.find(o=>suit(o).ok);if(of)return H(`手のあいた人がいます。「${K[of.k].n}」も受けられそうです`,()=>tab('jo'));
+ const g=goalOf();if(g&&!S.q.gd&&S.w<3)return H(g.fin?'月末が審査です。いまの状態を見ておきましょう':`今月のめあては「${g.n}」です`,goalD);
+ const nd=ofu&&S.users.find(u=>!met(u)&&(x=>x[0]==='st'?S.money>60:S.money>(EQ[ND[u.n][2]]||SY[ND[u.n][2]])[1]+40)(fixer(u)));if(nd)return H(`${nd.nm}さんの「${ND[nd.n][0]}」は、${fixer(nd)[1]}でやわらぎます`,()=>{SUB=fixer(nd)[0];tab('fu')},nd);
+ if(ofu&&S.wait.length&&cap()>S.users.length&&room()<1)return H('職員が足りず、新しい人を迎えられません。メンバー10人につき1人が必要です',()=>{SUB='st';tab('fu')});
+ if(!osc)return H('仕事と研修を、バランスよく割りふりましょう。研修でのびた力は、ずっと残ります',()=>tab('na'));
+ const tips=['おまかせ配置を押すと、得意な仕事と研修に全員を割りふります','生産活動が黒字の月が続くと、スコアが大きく上がります','制度と取り組みは5つずつそろえると、15点になります','働く時間をのばすと点は上がりますが、疲れと賃金も増えます'];return H(tips[tn()%4],()=>tab(tn()%4>0?'sc':'na'))}
+function render(){if(!S||document.body.classList.contains('ti'))return;const k=document.activeElement?.id,sc=score(),un=unit(S.mi<3&&sc.sum<80?80:sc.sum),nx=BAND.filter(b=>b[0]>sc.sum).pop(),f=foreMonth(),fn=foreNet(f,sc);
+ $('date').innerHTML=`<span>${yr()}年目 ${mon()}月</span><ol aria-label="第${S.w}週">${[1,2,3,4].map(i=>`<li class="${i<S.w?'ok':i===S.w?'on':''}">${i<S.w?'済':i+'週'}</li>`).join('')}</ol>`;
+ $('mny').innerHTML=`<span>資金</span><b>${yen(S.money)}</b><em>収支の見込み <span class="${fn<0?'mi':''}">${fn>0?'+':''}${yen(fn)}</span></em>`;
+ $('scr').hidden=!isOpen('sc');$('scr').innerHTML=`<span>スコア</span><b>${sc.sum}点</b><em>${S.mi<3?`6月までは80点あつかい`:nx?`あと${nx[0]-sc.sum}点で報酬アップ`:'最高ランク'}</em>`;
+ $('st').dataset.wx=S.wx;const h=hint();$('say').innerHTML=`${im(h.o)}<span>${h.t}</span><i>見る</i>`;$('say').onclick=()=>{se('tap');h.f()};$('log').innerHTML=LOG.map(l=>`<li class="${l[2]||''}">${l[1]}</li>`).join('');
+ const g=goalOf();$('gl').hidden=!g;if(g)$('gl').innerHTML=`<b>めあて</b><span>${g.n}</span><i class="${S.q.gd?'ok':''}">${S.q.gd?'達成!':gnum(g)}</i>`;
+ const nw=S.wait.length&&room()>0?S.wait.length:0;$('nv').innerHTML=[['na','メンバー',nw],['jo','仕事',S.jobs.length<jobMax()?S.offers.length:0],['sc','スコア',S.plan===1?'!':0],['fu','ふやす',0]].map(([i,n,c])=>!isOpen(i)?`<button id="t-${i}" role="tab" aria-selected="false" disabled>${n}<small>${i==='fu'?5:6}月から</small></button>`:`<button id="t-${i}" role="tab" data-a="tab" data-v="${i}" aria-selected="${TAB===i}">${n}${c?`<sup>${c}</sup>`:''}</button>`).join('');
+ $('tb').innerHTML={na:vNa,jo:vJo,sc:()=>vSc(sc,un,f),fu:vFu}[TAB]();$('run').textContent=`第${S.w}週をはじめる`;$('pon').textContent=POL[S.po??1][0];$('run').disabled=$('aut').disabled=$('mnu').disabled=$('gl').disabled=!!RUN;coach();if(k&&$(k)&&document.activeElement!==$(k))$(k).focus({preventScroll:true})}
+/* 目標までの近さ。一覧で見えるように短く */
+function gap(u){if(u.off)return`あと${u.off}週お休み`;if(u.done)return'';if(u.g.k==='time')return`6時間で元気に働けた週 ${u.st}/4`;if(u.g.k==='pro')return`${SK[u.g.s]} あと${Math.ceil(75-u.s[u.g.s])}`;
+ const d=needs(u).filter(([i,v])=>u.s[i]<v).map(([i,v])=>SK[i]+' あと'+Math.ceil(v-u.s[i]));return d.length?d.join('、'):u.act.t==='shu'?`就活の進み ${n0(u.sk)}%`:u.calm<50?`力はOK。安心 あと${Math.ceil(50-u.calm)}`:u.cond<45?`力はOK。調子 あと${Math.ceil(45-u.cond)}`:'★ 就活をはじめられます'}
+function vNa(){const r=room(),w=S.wait.length?`<h3>入所したい方</h3>`+S.wait.map(u=>`<div class="it">${`<div class="hd" style="grid-template-columns:54px minmax(0,1fr)"><img src="${face(u)}" alt="" style="width:54px;height:54px"><div><strong>${u.nm}さん</strong> <small>${u.age}歳 ${goalText(u)}</small><div>${trait(u)}</div></div></div>`}<button id="j${u.id}" data-a="join" data-v="${u.id}" ${r<1?'disabled':''}>迎える</button></div>`).join('')+(r<1?`<p><small>${cap()<=S.users.length?'定員がいっぱいです。増築すると迎えられます。':'メンバー10人につき職員が1人必要です。「ふやす」で採用できます。'}</small></p>`:''):'';
+ return w+`<h3>メンバー ${S.users.length}人 / 定員${cap()}人　<small>面談 あと${S.meet}回</small></h3>${!S.q||S.mi>0||S.q.f.skip?`<div class="po"><small>おまかせの方針</small><div class="sg">${POL.map(([n],i)=>`<button id="p-${i}" data-a="pol" data-v="${i}" aria-pressed="${(S.po??1)===i}">${n}</button>`).join('')}</div></div>`:''}<div>`+S.users.map(u=>`<button class="rw" id="u${u.id}" data-a="u" data-v="${u.id}">${im(u)}<div><strong>${u.nm}さん</strong> <small style="display:inline">${u.done?'目標達成':goalText(u)}</small>${bar('調子',u.cond,{lo:46})}${bar('安心',u.calm)}<small class="gp">${met(u)?'':`<span class="ch x">必要: ${fixer(u)[1]}</span>`}${gap(u)}</small></div><span class="to ${u.off?'':u.act.t}">${actName(u)}</span></button>`).join('')+'</div>'}
+/* 募集の見きわめ: 向いている人(上から2人)と、手のあいた人をふくめた最短の週数 */
+function suit(j){const L=here().map(u=>[u,expP(u,j.k)]).sort((a,b)=>b[1]-a[1]),w=j.need/Math.max(1,L.slice(0,j.max).reduce((a,x)=>a+x[1],0)),k=Math.min(j.max,L.length);return{who:L.slice(0,2).map(([u])=>u.nm+fit(u,j.k)).join(' '),w,k,ok:w<=j.wk}}
+function vJo(){const f=j=>{const v=Math.min(100,fore(j)/j.need*100);return`<div class="br"><u><i style="width:${v}%;background:rgba(11,133,121,.35)"></i><i style="width:${Math.min(100,j.done/j.need*100)}%;background:var(--t)"></i></u><span>${n0(j.done)}/${j.need}</span></div><small>${v>=97?'このままで間に合います':'このままだと'+n0(v)+'%まで'}</small>`};
+ return`<h3>受けた仕事 ${S.jobs.length} / ${jobMax()}件</h3>`+(S.jobs.length?`<div class="nt">${S.jobs.map(j=>`<button id="o${j.id}" data-a="j" data-v="${j.id}"><strong>${K[j.k].n}</strong><small>${j.by} 納期まで${left(j)}週</small>${f(j)}<b>${yen(j.pay)}</b><span class="im">${crew(j).map(u=>im(u)).join('')||'<small>だれも入っていません</small>'}</span></button>`).join('')}</div>`:'<p>受けた仕事がありません。下の募集から選びましょう。</p>')+
+ `<h3>今月の募集</h3>`+(S.offers.length?`<div class="nt">${S.offers.map(j=>`<div><strong>${K[j.k].n}</strong><small>${j.by} ${star(j.g)}</small><b>${yen(j.pay)}</b><small>作業量${j.need} ${j.wk}週間 ${j.max}人まで<br>使う力 ${SK[K[j.k].a]}と${SK[K[j.k].b]}</small>${(x=>`<small class="su"><b>${x.who}</b><br>${x.ok?`いちばん向く${x.k}人なら 約${Math.max(1,Math.ceil(x.w))}週`:'<em>いまの力では納期に間に合いません</em>'}</small>`)(suit(j))}<button class="go" id="k${j.id}" data-a="take" data-v="${j.id}" ${S.jobs.length>=jobMax()?'disabled':''}>受ける</button></div>`).join('')}</div>`:'<p>今月の募集は終わりました。来月また届きます。</p>')+`<p><small>取引先からの信用 ${n0(S.trust)}/100。納期を守ると上がり、★の多い仕事が増えます。仕事のない人は、いつもの内職に入ります。内職の量には限りがあり、入る人がふえるほど1人分の売り上げは下がります。</small></p>`}
+const IT=[['労働時間',90,s=>`1日平均${s.ah.toFixed(1)}時間。4時間で40点、5時間で65点、7時間で90点`],['生産活動',60,s=>`仕事の利益が賃金以上なら黒字。直近3か月 ${s.h.map(x=>x==='+'?'黒':'赤').join('・')}`],['多様な働き方',15,()=>`制度 ${cnt(S.sy)}/8。3つで5点、5つで15点`],['支援力向上',15,()=>`取り組み ${cnt(S.tk)}/8。3つで5点、5つで15点`],['地域連携',10,()=>S.reg>S.mi?`あと${S.reg-S.mi}か月有効`:'地域マルシェに出ると10点'],['経営改善計画',0,()=>S.plan?'求められた計画を出さないと -50点':'赤字が3か月続くと、提出を求められます'],['知識・能力',10,()=>S.know>S.mi?`あと${S.know-S.mi}か月有効`:'公開研修をひらくと10点']];
+function vSc(s,un,f){return`<div style="display:flex;align-items:end;gap:14px;flex-wrap:wrap"><span class="big">${s.sum}点</span><span style="font-weight:700">今月の見込み。200点満点<br>1人1日 ${un.u}単位(約${(un.u*10).toLocaleString()}円)</span></div><div class="sc">${IT.map(([n,m,d],i)=>`<span>${n}</span><u><i class="${s.it[i]<0?'n':''}" style="width:${m?Math.max(s.it[i]<0?100:0,s.it[i]/m*100):s.it[i]<0?100:0}%"></i></u><b>${s.it[i]}</b><small>${d(s)}</small>`).join('')}</div>
+ <p>自己ベストは${S.best}点。月末に更新すると、<b>1点につき2万円</b>の加点報酬が入ります。</p><h3>所長の予定　<small>今月あと${S.act}回</small></h3><div>${Object.entries(DO).filter(([k])=>k==='plan'?S.plan===1||S.plan===2:k==='dn'?S.up>0:true).map(([k,d])=>{const on=k==='chi'&&S.reg>S.mi+1||k==='kou'&&S.know>S.mi+1||k==='up'&&S.up>=BL.upMax;return`<div class="it"><strong>${d[0]}</strong>${on?'<span class="dn">済</span>':`<button id="d${k}" data-a="do" data-v="${k}" ${S.act<1||S.money<d[1]?'disabled':''}>${d[1]?d[1]+'万円':{plan:'出す',up:'上げる',dn:'へらす'}[k]}</button>`}<small>${d[2]}${k==='up'?`<br>いま時給${(S.wage+S.up).toLocaleString()}円(最低賃金+${S.up}円)。上げると賃金は月に約${yen(here().reduce((a,u)=>a+u.h*18.5,0)*BL.upStep/1e4)}ふえます`:''}</small></div>`}).join('')}</div>
+ <h3>スコアと報酬</h3><div class="mo">${BAND.map(b=>`<span>${b[0]<0?'60点未満':b[0]+'点から'}</span><u><i style="width:${b[1+un.r]/8}%;${b===un.b?'background:var(--c)':''}"></i></u><b>${b[1+un.r]}単位</b>`).join('')}</div><p><small>職員1人あたりメンバー7.5人以下なら高いほうの単価になります(いまは${un.r?'10対1':'7.5対1'})。配点と単位数は令和6年度改定のもの(定員20人以下)、1単位10円で計算。本物の評価は年1回ですが、このゲームでは毎月です。</small></p>`}
+function vFu(){const T={eq:EQ,sy:SY,tk:TK}[SUB],hd={eq:'買ったものは部屋に置かれます。',st:'採用費は10万円。給料は毎月かかります。',sy:`働きやすくする制度。所長の予定を1回つかいます(今月あと${S.act}回)。`,tk:`支援の力をのばす取り組み。所長の予定を1回つかいます(今月あと${S.act}回)。`}[SUB];
+ const who=k=>S.users.filter(u=>ND[u.n][2]===k),w=k=>who(k).length?`<br><span class="ch v">${who(k).map(u=>u.nm+'さん').join('、')}の助けになる</span>`:'';
+ return`<div class="sg">${[['eq','設備'],['st','職員'],['sy','制度'],['tk','取り組み']].map(([i,n])=>`<button id="s-${i}" data-a="sub" data-v="${i}" aria-pressed="${SUB===i}">${n}</button>`).join('')}</div><p><small>${hd}</small></p><div>`+(SUB==='st'?S.staff.map(s=>`<div class="hd" style="grid-template-columns:44px minmax(0,1fr) auto;padding:4px 0"><img src="${face(s)}" alt="" style="width:44px;height:44px"><span><strong>${s.nm}さん</strong> <small>${ST[s.k][0]} 月${s.pay}万円</small></span>${s.c?'':`<button class="rl" id="rl${s.id}" data-a="rel" data-v="${s.id}">異動</button>`}</div>`).join('')+Object.entries(ST).map(([k,d])=>`<div class="it"><strong>${d[0]}を採用</strong><button id="h${k}" data-a="hire" data-v="${k}" ${S.money<10?'disabled':''}>月${d[1]}万円</button><small>${d[2]}${w(k)}</small></div>`).join(''):Object.entries(T).sort((a,b)=>(S[SUB][a[0]]?1:0)-(S[SUB][b[0]]?1:0)||a[1][1]-b[1][1]).map(([k,d])=>`<div class="it"><strong>${d[0]}</strong>${S[SUB][k]?'<span class="dn">済</span>':`<button id="b${k}" data-a="buy" data-v="${k}" ${S.money<d[1]||SUB!=='eq'&&S.act<1||k==='room2'&&!S.eq.room1?'disabled':''}>${d[1]}万円</button>`}<small>${d[2]}${S[SUB][k]?'':w(k)}</small></div>`).join(''))+'</div>'}
+function tab(t){TAB=t;$('tb').scrollTop=0;render()}
+/* ---------- 1人のシート・仕事のシート ---------- */
+function openU(id){UID=id;JID=0;drawS();if(!$('sh').open)$('sh').showModal()}
+function openJ(id){JID=id;UID=0;drawS();if(!$('sh').open)$('sh').showModal()}
+function drawS(){const k=document.activeElement?.id,top=$('sh').querySelector('.bd')?.scrollTop||0;$('sh').innerHTML=JID?shJ():shU();const b=$('sh').querySelector('.bd');if(b)b.scrollTop=top;if(k&&$(k))$(k).focus({preventScroll:true})}
+function shU(){const u=S.users.find(x=>x.id===UID);if(!u)return'';const q=needs(u),op=(a,v,t,s,on,dis)=>`<button id="a-${a}${v}" data-a="${a}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${t}<small>${s}</small></button>`,hs=S.sy.short?3:4,fx=fixer(u);
+ return`<div class="bd"><div class="hd">${im(u)}<div><h2>${u.nm}さん</h2><small>${u.age}歳 入所${S.mi-u.since+1}か月め</small><p><strong>めざすこと</strong> ${goalText(u)}${u.done?' <span class="ch v">達成</span>':''}</p></div></div>
+ <div><span class="ch p">${PL[u.p][0]}</span><small>${PL[u.p][1]}</small><br><span class="ch ${met(u)?'v':'x'}">${ND[u.n][0]}</span><small>${met(u)?`${fx[1]}のおかげで力を出せています(成果 +10%)`:`${ND[u.n][1]}。${fx[1]}でやわらぎます。ないままだと、安心も下がりやすくなります`}</small></div>
+ <p class="qt">「${say1(u)}」</p>
+ <div class="wd">${SK.map((n,i)=>{const g=q&&q.find(x=>x[0]===i);return bar(n,u.s[i],{k:1,g:g?g[1]:u.g.k==='pro'&&u.g.s===i?75:0})}).join('')}${bar('調子',u.cond,{lo:46})}${bar('安心',u.calm)}${q?`<small>たての線が、${GO[u.g.k][0].replace('につく','')}に必要な力です</small>`:''}</div>
+ ${u.off?`<p>体調をととのえるため、あと${u.off}週お休みします。</p>`:`<h3>今週やること</h3><div class="op">${S.jobs.map(j=>{const on=u.act.j===j.id&&u.act.t==='job',full=crew(j).length>=j.max&&!on;return op('sj',j.id,K[j.k].n,full?'定員いっぱい':`相性${fit(u,j.k)} 週に約${n0(expP(u,j.k))}`,on,full)}).join('')}${op('sa','nai','いつもの内職',`週に約${yen(naiOf(u))}`,u.act.t==='nai')}${SK.map((n,i)=>op('sk',i,'研修 '+n,`力 +${(BL.train*trainMul(u)*(S.eq.gym&&i===3?1.5:1)*(1-u.s[i]/112)).toFixed(1)}`,u.act.t==='ken'&&u.act.s===i)).join('')}${op('sa','rest','ゆったり過ごす','半日だけ。調子が大きく回復',u.act.t==='rest')}${q?op('sa','shu','就活',ready(u)?`進み具合 ${n0(u.sk)}%`:skillOk(u)?'安心50と調子45が必要':'必要な力がまだ足りません',u.act.t==='shu',!ready(u)):''}</div>
+ <div class="stp"><strong>1日に働く時間</strong><button id="hm" data-a="hr" data-v="-1" aria-label="1時間へらす" ${u.h<=hs?'disabled':''}>−</button><b>${u.h}時間</b><button id="hp" data-a="hr" data-v="1" aria-label="1時間ふやす" ${u.h>=7?'disabled':''}>+</button></div><p><small>このままだと調子は週に${(c=>(c>=0?'+':'')+c.toFixed(0))(dCond(u,u.act.t==='rest'?u.h/2:u.h,u.act.t==='rest'))}くらい変わります。${u.cond<60?'45を下回ると、体調をくずして長く休むことがあります':'疲れたら、ゆったり過ごす週や面談を'}</small></p>`}</div>
+ <div class="ft">${u.off?'':`<button class="tq" id="mt" data-a="meet" ${S.meet<1||u.mt?'disabled':''} style="background:var(--t)">${u.mt?'面談しました':'面談する'}<small>調子 +7、安心 +9。あと${S.meet}回</small></button>`}<button id="nx" data-a="next">つぎの人</button><button id="cl" data-a="close">とじる</button></div>`}
+function shJ(){const j=S.jobs.find(x=>x.id===JID);if(!j)return'';const c=crew(j),v=fore(j)/j.need*100;return`<div class="bd"><h2>${K[j.k].n}</h2><p>${j.by} ${star(j.g)}<br><strong>${yen(j.pay)}</strong> 納期まで${left(j)}週 作業量 ${n0(j.done)}/${j.need}</p><div class="br" style="grid-template-columns:auto minmax(0,1fr) 44px"><span>納期の見込み</span><u class="${v<97?'lo':''}"><i style="width:${Math.min(100,v)}%"></i></u><span>${n0(v)}%</span></div><h3>入る人 ${c.length}/${j.max}人</h3><div class="op">${here().sort((a,b)=>eff(b,j.k)-eff(a,j.k)).map(u=>{const on=c.includes(u);return`<button id="c${u.id}" data-a="cr" data-v="${u.id}" aria-pressed="${on}" ${!on&&c.length>=j.max?'disabled':''}>${u.nm}さん ${fit(u,j.k)}<small>${on?'この仕事':actName(u).replace('<br>',' ')} 調子${n0(u.cond)}</small></button>`}).join('')}</div></div><div class="ft"><button class="go" id="cl" data-a="close">決まり</button></div>`}
+/* ---------- お知らせ ---------- */
+let RES=null;const ask=(h,b,c='')=>new Promise(r=>{RES=r;$('dg').innerHTML=`<div class="bd ${c}">${h}</div><div class="ft">${b.map((x,i)=>`<button id="r${i}" data-a="res" data-v="${i}" class="${i===0?'go':''}">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</button>`).join('')}</div>`;if(!$('dg').open)$('dg').showModal()});
+$('dg').addEventListener('cancel',e=>e.preventDefault());$('dg').addEventListener('close',()=>{if(RES&&!$('dg').open)$('dg').showModal()}); // Escや戻る操作で閉じても、答えるまでは開き直す
+$('sh').addEventListener('close',()=>render());
+const WORD={jimu:'デスクに自分の名札があるんです',seizo:'自分の作った部品が、町を走っています',butsuryu:'ありがとうって、よく言われます',sekkyaku:'お客さんの名前、もう20人おぼえました',it:'はじめてのコード、本番にのりました'};
+async function bigNews(b){const u=b.u,N=u.nm+'さん';if(S.q){const t={job:'が就職',goal:'が目標を達成',settle:'、就職から6か月',back:'がもどってきた',move:'が別の事業所へ'}[b.t];if(t)diary(N+t)}if((b.t==='job'||b.t==='goal')&&u.c&&BYE[u.c])await scene(typeof BYE[u.c]==='function'?BYE[u.c]():BYE[u.c]);if(b.t==='job'){se('fan');confetti();await ask(`${im({...u,id:u.id+'s',suit:1},'hap')}<h2>${N}、<br>就職おめでとう!</h2><p>${GO[u.g.k][0].replace('仕事につく','仕事')}に決まりました。入所から${S.mi-u.since+1}か月。</p><b>+${BL.jobPay}万円</b><p>6か月続くと、就労移行支援体制加算が1年間つきます。</p>`,[['いってらっしゃい!']],'fes')}
+ if(b.t==='goal'){se('fan');confetti();await ask(`${im(u,'hap')}<h2>${N}、<br>目標達成!</h2><p>「${goalText(u)}」がかないました。</p><b>+25万円</b><p>${N}は、これからもここで働きます。</p>`,[['おめでとう!']],'fes')}
+ if(b.t==='settle'){se('fan');await ask(`${im({...u,id:u.id+'s',suit:1},'hap')}<h2>${N}、就職から6か月</h2><p>「${WORD[u.g.k]||'元気にやっています'}」</p><p>就労移行支援体制加算が、これから1年間つきます。</p>`,[['うれしい便り']],'fes')}
+ if(b.t==='back')await ask(`<div class="hd">${im(u)}<div><h2>${N}から相談</h2><p>新しい職場が合わず、いったん離れることになりました。もう一度ここで準備したいそうです。</p></div></div><p>「入所したい方」に加わりました。経験は力として残っています。</p>`,[['おかえりなさい']]);
+ if(b.t==='off')await ask(`<div class="hd">${im(u,'zz')}<div><h2>${N}がお休みに入ります</h2><p>疲れがたまっていました。${u.off}週ほど、体調を優先してもらいます。</p></div></div><p>時間をへらす、面談する、困りごとに合う設備をそろえると、防ぎやすくなります。</p>`,[['ゆっくり休んでください']]);
+ if(b.t==='move')await ask(`<div class="hd">${im(u,'bad')}<div><h2>${N}が別の事業所へ</h2><p>もっと合う場所を探すことになりました。引きつぎをていねいに行います。</p></div></div>`,[['わかりました']])}
+async function report(r){const rows=[['仕事の利益',r.inc],['メンバーの賃金',-r.wage],['基本報酬',r.ben],['就職の加算',r.add],['食事の加算',r.meal],['加点報酬',r.bonus],['職員の給料',-r.pay],['家賃・運営費',-r.rent],['買い物・支援金',r.other]].filter((x,i)=>i<3||Math.abs(x[1])>.04),mx=Math.max(...rows.map(x=>Math.abs(x[1])));se(r.net>=0?'coin':'ng');
+ await ask(`<h2>${r.y}年目 ${r.m}月のまとめ</h2><div class="mo">${rows.map(([n,v])=>`<span>${n}</span><u><i class="${v<0?'n':''}" style="width:${Math.abs(v)/mx*100}%"></i></u><b>${v>0?'+':''}${yen(v)}</b>`).join('')}</div><p style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline"><span>差し引き <b style="font:400 28px/1 var(--h);color:${r.net+r.other<0?'var(--c)':'var(--t)'}">${r.net+r.other>0?'+':''}${yen(r.net+r.other)}</b></span><span>資金 <b>${yen(r.money)}</b></span></p>${Math.abs(r.other)>.04?`<p><small>買い物や支援金をのぞいた、毎月の収支は ${r.net>0?'+':''}${yen(r.net)}です。</small></p>`:''}${r.g&&!r.g.fin?`<p><strong>めあて</strong> ${r.g.n} <span class="ch ${r.ok?'v':''}">${r.ok?'達成':'つぎの機会に'}</span></p>`:''}${r.mi===0&&S.q?`<p>武田さん「最初の月は、だれがやっても苦しい。給付金と仕事の利益で、これから取り返すぞ」</p>`:''}<p ${isOpen('sc')?'':'hidden'}><strong>スコア ${r.sc.sum}点</strong>${r.up?`　自己ベスト更新 +${r.up}点`:''}<br><small>${r.grace?'開所から3か月は80点あつかいです。本当のスコアは7月分から効きます。':`1人1日 ${r.un.u}単位で計算しました。`} 平均賃金は月${yen(r.avg)}(全国平均は約9.1万円)。</small></p>${r.inc<r.wage&&r.mi?'<p><small>仕事の利益が賃金に届きませんでした。本来、賃金は仕事の利益から払うきまりです。★の多い仕事と研修で黒字をめざしましょう。</small></p>':''}`,[['来月へ']]);
+ if(r.aid)await ask(`<h2>本部から緊急の支援</h2><p>資金が底をついたため、一度だけ100万円の支援が入りました。次はありません。仕事の受け方と支出を見直しましょう。</p>`,[['立て直します']]);
+ if(r.ask)await ask(`<h2>経営改善計画を求められました</h2><p>赤字が3か月続いたため、市役所から計画の提出を求められました。来月中に出さないと、スコアが50点下がります。</p>`,[['「スコア」から出します']]);
+ if(r.wageUp)await ask(`<h2>最低賃金が上がりました</h2><p>10月から時給${r.wageUp.toLocaleString()}円になります。仕事の単価も見直していきましょう。</p>`,[['わかりました']]);
+ if(r.goal)await cheer(r.goal);
+ if(r.m===3&&!r.over){if(S.q)await exam(r);await year(r)}
+ if(r.over){const back=SNAP[0];const a=await ask(`<h2>資金が3か月続けて赤字です</h2><p>このままでは続けられません。メンバーは近くの事業所に引きつぎました。</p>`,[...(back?[['少し前にもどってやり直す']]:[]),['はじめから']]);GD=-1;if(back&&a===0){S=JSON.parse(back);fixSave(S);SNAP=[back]}else{newGame();SNAP=[]}PPL={};LOG=[];place()}}
+async function year(r){const T=S.tot,av=T.wage/Math.max(1,T.um),C=[['就職した人 4人以上',T.job>=4],['6か月続いた人 1人以上',T.settle>=1],['3月のスコア 130点以上',r.sc.sum>=130],['平均賃金が全国より上',av>=AVGW],['資金 300万円以上',S.money>=300]],p=C.filter(x=>x[1]).length,nm=['これからの事業所','あたたかい事業所','たよれる事業所','まちの人気事業所','地域のお手本','日本一しあわせな作業所'][p];se('fan');confetti();await ask(`<h2>${r.y}年目がおわりました</h2><b>「${nm}」</b><div class="mo" style="width:100%;grid-template-columns:1fr auto;text-align:left"><span>就職した人</span><b>${T.job}人</b><span>6か月続いた人</span><b>${T.settle}人</b><span>目標を達成した人</span><b>${T.goal}人</b><span>納品した仕事</span><b>${T.jobs}件</b><span>平均賃金(全国 約9.1万円)</span><b>月${yen(av)}</b><span>最高スコア</span><b>${S.best}点</b></div><p style="text-align:left;width:100%"><strong>称号の条件 ${p}/5</strong><br>${C.map(([n,o])=>`<span class="ch ${o?'v':''}">${o?'○':'まだ'} ${n}</span>`).join('')}</p><p>このまま${r.y+1}年目もつづけられます。</p>`,[[`${r.y+1}年目へ`]],'fes')}
+async function event(){const e=S.ev;if(!e)return;const v=EV[e.k].v(e);S.ev=null;if(!v)return;se('tap');const o=v.u||v.s,i=await ask(`<div class="${o?'hd':''}">${o?im(o):''}<div><h2>${v.t}</h2><p>${v.b}</p></div></div>`,v.c.map(c=>[c[0],c[1]])),m=v.c[i][2]();LOG=[[0,m],...LOG].slice(0,4);save();render()}
+function confetti(){if(slow||window.TEST)return;const h=$('dg');setTimeout(()=>{for(let i=0;i<36;i++){const e=document.createElement('i');e.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-14px;width:10px;height:14px;background:${['#f2464b','#0b8579','#fff','#8f7bd6','#4aa8ff'][i%5]};pointer-events:none`;h.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.random()*80-40}px,${520+Math.random()*200}px) rotate(${Math.random()*900}deg)`}],{duration:1700+Math.random()*1500,easing:'cubic-bezier(.3,.2,.7,1)'}).onfinish=()=>e.remove()}},30)}
+/* ---------- 1週間 ---------- */
+async function week(){if(RUN)return;se('week');LOG=[];const w=S.w,r=runWeek();FX=r.pop.map(([id,s],i)=>({id,s,c:s[0]==='+'?'#0b8579':'#5b3fc4',t:-.25-(i%6)*.24}));RUN={};$('run').disabled=$('aut').disabled=$('mnu').disabled=$('gl').disabled=true;$('log').innerHTML='';const wk=$('wk');wk.hidden=false;const sp=window.TEST?1:430;
+ for(const d of'月火水木金'){wk.innerHTML=d+'<small>押すと早送り</small>';await new Promise(f=>setTimeout(f,RUN.skip?20:sp))}wk.hidden=true;RUN=null;FX=[];LOG=r.L.map(l=>l).slice(0,4);const good=r.L.some(l=>l[2]==='ok');if(good)se('coin');
+ const ups=S.users.filter(u=>u.up&&u.act.t==='ken').map(u=>u.nm);if(LOG.length<3&&ups.length)LOG.push([0,`${ups.slice(0,3).join('さん、')}さんが研修で力をつけました`]);
+ place();render();for(const b of r.big)await bigNews(b);if(r.rep){await report(r.rep);if(!r.rep.over){SNAP.push(JSON.stringify(S));if(SNAP.length>3)SNAP.shift()}}place();save();render();if(r.rep)await chapter();else if(!await episode())await event();if(S.ev)await event();await gchk();place();render()}
+/* ---------- 会話の画面 ---------- */
+const per=c=>typeof c==='object'?c:NPC[c]||CREW[c]&&(S.staff.find(s=>s.c===c)||{...CREW[c],id:'np'+c})||cu(c)||S.wait.find(u=>u.c===c)||(g=>g&&{...g.u,id:g.u.id+'s',suit:1})(gone(c))||{...CAST[c],id:'cs'+c};
+const bc={};function bust(o,f='ok'){const k=lookKey(o,f);if(bc[k])return bc[k];const a=document.createElement('canvas');a.width=400;a.height=400;const c=a.getContext('2d');c.translate(200,452);c.scale(7.2,7.2);man(c,{...o.lk,wc:0},{face:f,n:o.n,staff:!!o.k,suit:o.suit,t:2});return bc[k]=a.toDataURL()}
+let SN=null;const ep=$('ep');
+/* lines=[だれ,せりふ,顔] か {c:選ぶ言葉}。cap=章の見出し */
+function scene(lines,cap){return new Promise(done=>{SN={L:[...lines],i:-1,done,sl:['',''],turn:0,typ:0,cap};if($('sh').open)$('sh').close();ep.className=cap?'cap':'';ep.innerHTML=cap?`<div class="cd"><span>${cap.d}</span><b>${cap.n}</b><h2>${cap.t}</h2><button class="go" id="eX">つづける</button></div>`:'';if(!ep.open)ep.showModal();if(cap)se('week');else nextL()})}
+function nextL(){const q=SN;q.i++;const l=q.L[q.i];if(!l)return endL();
+ if(!$('eT')){ep.className='';ep.innerHTML='<div class="ca" aria-hidden="true"><img id="e0" alt="" hidden><img id="e1" alt="" hidden></div><div class="tx"><b id="eN"></b><p id="eT" aria-live="polite"></p><div id="eC"></div><div class="bn"><button id="eS">とばす</button><button class="go" id="eX">つぎへ</button></div></div>'}
+ if(l.c){$('eX').hidden=true;$('eC').innerHTML=l.c.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join('');$('eC').firstChild.focus({preventScroll:true});return}
+ $('eC').innerHTML='';$('eX').hidden=false;const[w,t,f]=l,o=w&&per(w);if(o){let s=q.sl.indexOf(w);if(s<0){s=q.sl[0]?1-q.turn:0;q.sl[s]=w}q.turn=s;const e=$('e'+s);e.src=bust(o,f);e.hidden=false;e.classList.remove('po');void e.offsetWidth;e.classList.add('po')}
+ for(const i of[0,1])$('e'+i).classList.toggle('dm',!o||i!==q.turn);$('eN').hidden=!o;$('eN').className='s'+q.turn;$('eN').innerHTML=o?o.nm+(o.ro?`<small>${o.ro}</small>`:o.k?`<small>${ST[o.k][0]}</small>`:''):'';$('eT').className=o?'':'na';type(t);$('eX').focus({preventScroll:true})}
+function type(t){clearInterval(SN.typ);const p=$('eT');if(slow||window.TEST){p.textContent=t;SN.typ=0;return}let n=0;const h=document.createElement('span');h.style.opacity=0;const v=document.createTextNode('');p.replaceChildren(v,h);h.textContent=t;SN.full=t;SN.typ=setInterval(()=>{n++;v.data=t.slice(0,n);h.textContent=t.slice(n);if(n>=t.length){clearInterval(SN.typ);SN.typ=0}},24)}
+function endL(){const d=SN.done;clearInterval(SN.typ);SN=null;ep.close();ep.innerHTML='';d()}
+ep.addEventListener('cancel',e=>e.preventDefault());ep.addEventListener('close',()=>{if(SN&&!ep.open)ep.showModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('dg').open||ep.open))e.preventDefault()},true);
+ep.addEventListener('click',e=>{if(!SN)return;const c=e.target.closest('[data-c]'),q=SN;if(c){const x=q.L[q.i].c[+c.dataset.c];x[1]();se('ok');q.L.splice(q.i+1,0,...x[2]);$('eC').innerHTML='';nextL();return}
+ if(e.target.closest('#eS')){for(let l;l=q.L[++q.i];)if(l.c)l.c[0][1]();endL();return}if(q.i>=0&&q.L[q.i].c)return;if(q.typ){clearInterval(q.typ);q.typ=0;$('eT').textContent=q.full;return}se('tap');nextL()});
+/* ---------- 物語をすすめる ---------- */
+async function chapter(){const q=S.q;if(!q)return;const i=S.mi;if(i<12&&!q.f['c'+i]){await scene(CH[i].s(),{d:`${yr()}年目 ${mon()}月`,n:`第${i+1}話`,t:CH[i].t});q.f['c'+i]=1;S.ev=null;diary(`第${i+1}話「${CH[i].t}」`);save();render()}await gchk()}
+async function episode(){const q=S.q,e=q&&EP.find(e=>!q.f[e.id]&&e.if());if(!e)return false;await scene(e.s());q.f[e.id]=1;S.ev=null;save();render();return true}
+async function exam(r){if(S.mi===12)await scene(ending(r),{d:'1年目 3月31日',n:'さいごの話',t:'審査'});else if(S.q.end<2)await scene(again(r),{d:`${r.y}年目 3月31日`,n:'もういちど',t:'審査'});diary(S.q.end>=2?'本部の審査に合格':'本部の審査は、来年に持ちこし')}
+async function gchk(){const g=goalCheck();if(g){await cheer(g);save();render()}}
+async function cheer(g){se('fan');confetti();await ask(`${im(per(g.d[0]),'hap')}<h2>めあて達成!</h2><p><strong>${g.n}</strong></p><p>${per(g.d[0]).nm}さん「${g.d[1]}」</p><b>応援金 +${AID}万円</b>`,[['やった!']],'fes')}
+const gnum=g=>{const v=g.v();return g.pc?`いま${n0(cl(v,0,999))}%`:g.m>1||g.fin?`${n0(v)}/${g.m}`:''};
+async function goalD(){const g=goalOf(),q=S.q,v=g.v(),y1=S.mi<12||q.end<2,T=[['スコア 120点',score().sum,120,score().sum+'点'],['就職 2人',S.tot.job,2,S.tot.job+'人'],['資金が赤字でない',S.money>=0?1:0,1,yen(S.money)]];
+ const i=await ask(`<h2>今月のめあて</h2><p class="gb">${g.n}</p>${g.fin?'':`<div class="br" style="grid-template-columns:minmax(0,1fr) auto"><u><i style="width:${q.gd?100:cl(v/g.m*100)}%"></i></u><span>${q.gd?'達成!':gnum(g)||'まだ'}</span></div><small>${g.e?'月末に決まります。いまは見込みです。':''}達成すると、応援金 ${AID}万円が入ります。</small>`}${y1?`<h3>3月の審査</h3><div class="mo ex">${T.map(([n,v,m,s])=>`<span>${n}</span><u><i class="${v>=m?'':'n'}" style="width:${cl(v/m*100,2)}%"></i></u><b>${s}</b>`).join('')}</div>`:''}<h3>これまでのこと</h3><ul class="dy">${q.log.slice(-14).reverse().map(([m,t])=>`<li><small>${Math.floor(m/12)+1}年目 ${(m+3)%12+1}月</small> ${t}</li>`).join('')||'<li>ここに思い出がたまります</li>'}</ul>`,q.gd?[['とじる']]:[['押す場所を見る'],['とじる']]);if(i===0&&!q.gd){q.f.skip=0;q.f['g'+S.mi]=0;GD=S.mi}}
+/* ---------- 案内 ---------- いまの状態から「次に押す場所」を決めて光らせる */
+let GD=-1,COk='';const co=$('co'),TN={na:'メンバー',jo:'仕事',sc:'スコア',fu:'ふやす'},SN2={eq:'設備',st:'職員',sy:'制度',tk:'取り組み'};
+const via=(t,sel,tx,sub)=>TAB!==t?['#t-'+t,`「${TN[t]}」を開きましょう`]:sub&&SUB!==sub?['#s-'+sub,`「${SN2[sub]}」を開きましょう`]:[sel,tx];
+function step(){const q=S&&S.q;if(!q||q.f.skip||RUN||SN||$('dg').open||document.body.classList.contains('ti')||q.f['z'+tn()])return null;const f=q.f,sh=$('sh').open,j=S.jobs[0],a=cu('a'),k=tn();
+ if(k===0){if(!j)return via('jo','#tb [data-a=take]','まずは仕事を1つ。納期が長くて、★の少ないものが安心です');
+  if(!f.au0){if(sh&&JID)return crew(j).length<2?['#sh .op button[aria-pressed=false]','◎や○の人が向いています。2人、選んでください']:['#cl','これで大丈夫。「決まり」を押します'];if(sh)return null;if(crew(j).length<2)return via('jo','#o'+j.id,'受けた仕事のカードを押して、入る人を決めます');return['#aut','のこりの人は、おまかせで。内職と、力をのばす研修に割りふってくれます']}
+  return sh?null:['#run','準備ができました。1週間、見守りましょう']}
+ if(k===1){const n=S.wait.find(u=>u.c==='n');if(n&&room()>0)return sh?null:via('na','#j'+n.id,'野口さんを迎えましょう');if(a&&!f.mt&&!a.off&&S.meet>0){if(sh)return UID===a.id?['#mt','話をきくと、調子と安心が上がります']:null;return via('na','#u'+a.id,'つぎは面談です。朝倉さんを押してみてください')}
+  if(sh)return f.mt===1?['#cl','目標と、必要な力もここで見られます。見たら、とじましょう','',1]:null;if(!f.au1)return['#aut','野口さんの分も、割りふりましょう'];return['#run','2週目です。行きましょう']}
+ if(sh)return null;if(S.plan===1&&S.act>0&&!f.pl)return via('sc','#dplan','赤字が続いたので、市役所から計画を求められています。ここから出します');
+ if(S.mi===0&&!S.jobs.length&&S.offers.length)return via('jo','#tb [data-a=take]:not([disabled])','手があきました。つぎの仕事を受けましょう');
+ if(S.mi===1&&!f.fu)return TAB==='fu'?(f.fu=1,null):['#t-fu','「ふやす」が開きました。設備や制度をそろえられます'];
+ if(S.mi===2&&!f.sc)return TAB==='sc'?['#tb .sc','この7つの合計が、スコアです。月末の点で、報酬が決まります','わかった']:['#t-sc','「スコア」が開きました。見てみましょう'];
+ const g=goalOf(),t=g.to;if(!t||q.gd||f['g'+S.mi]||!(GD===S.mi||S.mi===1||S.mi===2))return S.mi<4&&!S.jobs.length&&S.offers.length?via('jo','#tb [data-a=take]:not([disabled])','受けた仕事がありません。人数と納期を見て、受けましょう'):null;const sel=typeof t[2]==='function'?t[2]():t[2],r=via(t[0],sel,t[3],t[1]);if(r[0]===sel&&!document.querySelector(sel)){f['g'+S.mi]=1;return null}return r}
+const fin=()=>{if(S.q){S.q.f['g'+S.mi]=1;GD=-1}};
+function coach(){const s=step(),el=s&&document.querySelector(s[0]);document.body.classList.toggle('cg',!!el);if(!el){if(!co.hidden){co.hidden=true;COk=''}return}
+ const host=el.closest('dialog')||document.body;if(co.parentNode!==host)host.append(co);const key=s[0]+s[1],box=el.closest('#tb,.bd');let r=el.getBoundingClientRect();co.className=s[3]?'li':'';
+ if(key!==COk){COk=key;co.hidden=false;const m=per('m');co.querySelector('.bb').innerHTML=`${im(m)}<p>${s[1]}</p><button data-a="cox" data-v="${s[2]?1:''}">${s[2]||'あとで'}</button>`;if(box){const b=box.getBoundingClientRect();if(r.top<b.top||r.bottom>b.bottom){box.scrollTop+=r.top-b.top-Math.max(8,(b.height-r.height)/2);r=el.getBoundingClientRect()}}}
+ let t=r.top,b=r.bottom;if(box){const q=box.getBoundingClientRect();t=Math.max(t,q.top);b=Math.min(b,q.bottom);if(b-t<12){co.style.visibility='hidden';return}}co.style.visibility='';
+ const h=co.firstElementChild.style,bb=co.lastElementChild,bw=bb.offsetWidth,bh=bb.offsetHeight,x=cl((r.left+r.right)/2-bw/2,8,innerWidth-bw-8),dn=b+bh+22<innerHeight,up=t-bh-22>0;h.left=r.left-6+'px';h.top=t-6+'px';h.width=r.width+12+'px';h.height=b-t+12+'px';bb.style.left=x+'px';bb.style.top=(dn?b+16:up?t-bh-16:innerHeight-bh-12)+'px';bb.className='bb '+(dn?'d':'u');bb.style.setProperty('--ax',cl((r.left+r.right)/2-x-9,18,bw-36)+'px')}
+/* ---------- 操作 ---------- */
+const A={pol(v){S.po=+v;se('tap');LOG=[[0,`おまかせの方針は「${POL[v][0]}」。${POL[v][1]}`]];save();render()},rel(v){const s=S.staff.find(x=>x.id===+v);if(!s)return;ask(`<div class="hd">${im(s)}<div><h2>${s.nm}さんの異動</h2><p>本部のほかの事業所へ移ってもらいます。月${s.pay}万円の給料がかからなくなります。</p></div></div><p>${ST[s.k][0]}の働きと、みんなの安心が少し(-3)へります。</p>`,[['やめておく'],['異動をおねがいする']]).then(i=>{if(i===1&&release(s.id)){LOG=[[0,`${s.nm}さんを見送りました`]];place();save()}render()})},snd(){snd=!snd;$('snd').textContent='音 '+(snd?'オン':'オフ');se('ok')},run:week,auto(){const m0=S.meet;auto();if(S.q&&tn()<2)S.q.f['au'+tn()]=1;se('ok');const c=t=>here().filter(u=>u.act.t===t).length;LOG=[[0,`仕事${c('job')}人、内職${c('nai')}人、研修${c('ken')}人${c('rest')?`、ゆったり${c('rest')}人`:''}${m0>S.meet?`。面談も${m0-S.meet}回しました`:''}`,'ok']];place();render()},tab(v){se('tap');tab(v)},sub(v){SUB=v;se('tap');render()},u(v){se('tap');if(GD===S.mi)fin();openU(+v)},j(v){se('tap');openJ(+v)},
+ join(v){const u=join(+v);if(u){se('fan');LOG=[[u.id,`${u.nm}さんが仲間に加わりました`,'ok'],[u.id,`${u.nm}さん「${say1(u)}」`]];place(true);save();render()}},take(v){if(take(+v)){se('ok');fin();save();render()}},
+ buy(v){const m0=S.users.filter(met);if(buy(SUB,v)){se('coin');LOG=[[0,`${{eq:EQ,sy:SY,tk:TK}[SUB][v][0]}がそろいました`,'ok'],...newly(m0)];fin();place();save();render();gchk()}},hire(v){const m0=S.users.filter(met),s=hire(v);if(s){se('ok');LOG=[[0,`${ST[v][0]}の${s.nm}さんが入りました`,'ok'],...newly(m0)];fin();place();save();render();gchk()}},do(v){if(act(v)){se('ok');LOG=[[0,`「${DO[v][0]}」をすませました`,'ok']];fin();save();render();gchk()}},goal(){se('tap');goalD().then(render)},cox(v){const f=S.q.f;se('tap');if(v)f.sc=1;else if(S.plan===1&&!f.pl)f.pl=1;else if(tn()<4||!S.jobs.length)f['z'+tn()]=1;else if(S.mi===1&&!f.fu)f.fu=1;else if(S.mi===2&&!f.sc)f.sc=1;else fin();save()},
+ sj(v){U().act={t:'job',j:+v};aft()},sa(v){U().act={t:v};aft()},sk(v){U().act={t:'ken',s:+v};aft()},hr(v){U().h+=+v;aft()},meet(){if(meet(U())){if(S.q&&!S.q.f.mt)S.q.f.mt=1;se('ok');aft()}},cr(v){const u=S.users.find(x=>x.id===+v),on=u.act.t==='job'&&u.act.j===JID;u.act=on?{t:'nai'}:{t:'job',j:JID};aft()},
+ next(){const i=S.users.findIndex(u=>u.id===UID);UID=S.users[(i+1)%S.users.length].id;$('sh').querySelector('.bd').scrollTop=0;drawS()},close(){if(S.q&&S.q.f.mt===1)S.q.f.mt=2;$('sh').close()},res(v){const r=RES;RES=null;$('dg').close();r&&r(+v)},
+ async menu(){const i=await ask(`<h2>メニュー</h2><p>毎週、自動で保存しています(このブラウザの中だけ)。</p><h3>あそびかた</h3><p>1. 「仕事」で依頼を受ける<br>2. 「メンバー」で仕事・研修・就活を割りふる。おまかせでもOK<br>3. 週を4回すすめると月末のまとめ<br>4. 入ったお金で「ふやす」。困りごとに合う設備や制度があると、力を出せる</p><h3>ほんものの制度と、ゲームの設定</h3><p><small><b>制度のとおり</b>: スコアの項目と配点、基本報酬と就労移行支援体制加算の単位数(令和6年度改定、定員20人以下)、最低賃金の全国平均(令和7年度1,121円、令和8年度1,177円)、平均賃金(令和6年度 月91,451円)、賃金を仕事の利益から払う決まり。<br><b>ゲームの設定</b>: 毎月の評価(本物は年1回)、1単位10円、就職や目標達成のお祝い金、めあての応援金、本部の審査と支援金、就職までの早さ、加算がつくのは3人まで(本物は令和8年度から定員まで)、令和9年度からの最低賃金。登場する人と事業所は架空です。<br>困りごとの感じ方や、合う工夫は、人によってちがいます。</small></p><p>はじめから遊ぶと、いまの記録は消えます。</p>`,[['ゲームにもどる'],...(S.q?[[S.q.f.skip?'案内を出す':'案内を消す',S.q.f.skip?'':'全部の機能がすぐ開きます']]:[]),['はじめから遊ぶ']]);if(S.q&&i===1){S.q.f.skip=S.q.f.skip?0:1;save();render();return}if(i===(S.q?2:1)){const y=await ask('<h2>はじめから遊びますか?</h2><p>いまの記録は消えます。</p>',[['やめておく'],['消してはじめる']]);if(y===1)start(true)}},
+ new(){if(load()){ask('<h2>はじめから遊びますか?</h2><p>つづきの記録があります。はじめから遊ぶと消えます。</p>',[['つづきから遊ぶ'],['はじめから遊ぶ']]).then(i=>start(i===1))}else start(true)},con(){start(false)}};
+const newly=m0=>S.users.filter(u=>met(u)&&!m0.includes(u)).slice(0,2).map(u=>[u.id,`${u.nm}さん「${say1(u,true)}」`]);
+const U=()=>S.users.find(u=>u.id===UID),aft=()=>{if(AC||1)se('tap');place();save();drawS();render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v);else if(e.target===$('sh'))$('sh').close();else if(!b&&!co.hidden){const s=step(),x=s&&document.querySelector(s[0]);if(x&&x.contains(e.target))A.cox(s[2]?1:'')}}); // 説明だけの場所は、光っている所を押しても先へ進む
+cv.addEventListener('click',e=>{if(RUN){RUN.skip=1;return}if(document.body.classList.contains('ti'))return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-VX)/VS,y=(e.clientY-r.top-VY)/VS;let b=null,bd=26;for(const k in PPL){const p=PPL[k];if(!p.u)continue;const q=P(p.x,p.y),d=Math.hypot(q[0]-x,(q[1]-26-y)*.7);if(d<bd){bd=d;b=p}}if(b){se('tap');openU(b.u.id)}});
+function start(fresh){const d=!fresh&&load();if(d){S=d.S;SNAP=d.SNAP||[]}else{newGame();SNAP=[];LOG=[]}GD=-1;PPL={};document.body.classList.remove('ti');TAB=d?'na':'jo';place(true);save();render();$('tb').scrollTop=0;chapter().then(()=>S.ev&&event()).then(()=>{place();render()})}
+/* 表紙: にぎやかな見本の部屋 */
+function title(){newGame(2027,1);for(const k in EQ)S.eq[k]=1;S.wx='sun';for(let i=0;i<11;i++)S.users.push(mkUser([]));for(let i=0;i<4;i++)S.staff.push(mkStaff(Object.keys(ST)[i+2]));for(const k of['parts','cafe','pan','farm','web'])S.jobs.push({id:S.nid++,k,g:2,by:'',max:3,need:99,pay:1,done:0,due:9});S.users.forEach((u,i)=>{u.cond=82;u.act=i<13?{t:'job',j:S.jobs[i%5].id}:i<15?{t:'ken',s:1}:{t:'rest'}});place();for(const k in PPL){PPL[k].x=PPL[k].tx;PPL[k].y=PPL[k].ty}$('con').hidden=!load()}
+const boot=d=>{title();if(d&&d.on&&fixSave(d.S)){S=d.S;SNAP=d.SNAP||[];PPL={};document.body.classList.remove('ti');TAB='na';place();render()}};
+window.claude?.hot?.snapshot?.(()=>({S,SNAP,on:!document.body.classList.contains('ti')}));if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+addEventListener('resize',()=>{});document.fonts?.ready.then(()=>render());requestAnimationFrame(loop);
+</script></body></html>

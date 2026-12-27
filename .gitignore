@@ -1,0 +1,7 @@
+# 撮影は tests/gallery.js と gallery2.js で作り直せる
+screenshots/
+__pycache__/
+node_modules/
+.DS_Store
+# 書き出した動画。pv/make.sh で作り直せる
+pv/out/
