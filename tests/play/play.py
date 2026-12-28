@@ -14,7 +14,7 @@ with sync_playwright() as p:
                 if not c.evaluate("()=>$('dg').open||$('ep').open"):return
                 continue
             t=c.locator('#dg h2').first.inner_text().split('\n')[-1][-12:];seen[t]=seen.get(t,0)+1;hit('#r0');c.wait_for_timeout(40)
-    hit('#new');c.wait_for_timeout(200);chk('物語からはじまる',c.evaluate("()=>$('ep').open"));talk(c,hit);chk('はじめるで始まる',c.evaluate("()=>S.users.length===5&&!document.body.classList.contains('ti')"))
+    hit('#new');c.wait_for_timeout(80);hit('#r0');c.wait_for_timeout(200);chk('物語からはじまる',c.evaluate("()=>$('ep').open"));talk(c,hit);chk('はじめるで始まる',c.evaluate("()=>S.users.length===5&&!document.body.classList.contains('ti')"))
     hit('#mnu');hit('#r1');c.wait_for_timeout(150);chk('案内を消すと、全部の機能が開いて光らない',c.evaluate("()=>co.hidden&&!$('t-fu').disabled&&!$('t-sc').disabled"))
     hit('[data-a=take]');chk('仕事を受けられる',c.evaluate("()=>S.jobs.length===1"))
     hit('#tb [data-a=j]');hit('#sh [data-a=cr]');chk('仕事に人を入れられる',c.evaluate("()=>crew(S.jobs[0]).length===1"));hit('#cl')

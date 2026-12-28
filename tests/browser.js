@@ -14,7 +14,7 @@ async function settle(p, { onDg, onEp, pick = 0, max = 400 } = {}) {
     const st = await p.evaluate(() => ({ dg: document.getElementById('dg').open, ep: document.getElementById('ep').open, run: !!RUN, n: document.querySelectorAll('#dg [data-a=res]').length, h: document.getElementById('dg').innerText, c: document.querySelectorAll('#eC button').length }));
     if (!st.dg && !st.ep && !st.run) { if (++idle > 3) return true; await p.waitForTimeout(15); continue; } idle = 0;
     if (st.ep) { if (onEp) await onEp(p, st); if (st.c) await p.locator('#eC button').nth(Math.min(pick, st.c - 1)).click(); else if (await vis(p, '#eX')) await p.click('#eX').catch(() => {}); }
-    else if (st.dg) { if (st.h !== last && onDg) await onDg(p, st); last = st.h; await p.click('#r' + Math.min(pick, st.n - 1)).catch(() => {}); }
+    else if (st.dg) { if (st.h !== last && onDg) await onDg(p, st); last = st.h; const on = p.locator('#dg [data-a=res]:not([disabled])'), n = await on.count(); if (n) await on.nth(Math.min(pick, n - 1)).click({ timeout: 3000 }).catch(() => {}); else await p.waitForTimeout(20); }
     else await p.waitForTimeout(10);
   } return false;
 }

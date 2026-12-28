@@ -4,7 +4,7 @@
   "description": "A型作業所シミュレーター の検証一式",
   "scripts": {
     "build": "python3 build.py",
-    "test": "node --test tests/logic.test.js tests/multi.test.js && node --test tests/browser.test.js && node --test tests/browser2.test.js && node --test tests/view.test.js && node --test tests/save.test.js",
+    "test": "node --test tests/logic.test.js tests/multi.test.js && node --test tests/browser.test.js && node --test tests/browser2.test.js && node --test tests/browser3.test.js && node --test tests/view.test.js && node --test tests/save.test.js",
     "balance": "node tests/bots.js agata.html 60 12",
     "balance2": "node tests/bots2.js agata.html 12 48"
   }

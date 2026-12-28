@@ -4,7 +4,7 @@ from base import *
 w=int(sys.argv[1]) if len(sys.argv)>1 else 1280;h=int(sys.argv[2]) if len(sys.argv)>2 else 800;out=sys.argv[3] if len(sys.argv)>3 and sys.argv[3]!='-' else None;END=int(sys.argv[4]) if len(sys.argv)>4 else 163 # 月*10+週
 with sync_playwright() as p:
     b,c=page(p,w,h,touch=w<600);hit=(lambda s:c.locator(s).first.tap(timeout=4000)) if w<600 else (lambda s:c.locator(s).first.click(timeout=4000))
-    snap=lambda n:out and c.screenshot(path=f'{out}/g_{n}_{w}.png');hit('#new2');c.wait_for_timeout(200);snap('cap');hit('#eX');c.wait_for_timeout(300);snap('t1')
+    snap=lambda n:out and c.screenshot(path=f'{out}/g_{n}_{w}.png');hit('#new2');c.wait_for_timeout(80);hit('#r0');c.wait_for_timeout(200);snap('cap');hit('#eX');c.wait_for_timeout(300);snap('t1')
     L=[];talk(c,hit,L);n=0;last=None;same=0
     for i in range(260):
         c.wait_for_function("()=>!RUN",timeout=8000);c.wait_for_timeout(110)

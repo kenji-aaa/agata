@@ -17,7 +17,7 @@ const K={
  cafe:{n:'カフェの運営',a:2,b:3,g:[2,4],sp:'cf',eq:'cafe',by:['まちの人たち','コミュニティセンター']},
  farm:{n:'野菜づくり',a:3,b:0,g:[1,3],sp:'fm',eq:'farm',by:['レストラン','給食センター']}};
 /* ---------- 手ごたえの調整 ---------- 難しさはここの数字だけで変えられる。根拠は BALANCE_REPORT.md */
-const BL={price:[0,.107,.126,.143,.16],nai:.07,naiCap:130,naiOver:.4,brand:1.5,brandCap:120,own:1.2, // 作業量1あたり万円 / 内職は週 naiCap をこえると単価が naiOver 倍
+const BL={plan:5,price:[0,.107,.126,.143,.16],nai:.07,naiCap:130,naiOver:.4,brand:1.5,brandCap:120,own:1.2, // 作業量1あたり万円 / 内職は週 naiCap をこえると単価が naiOver 倍
  e0:.4,eKnee:50,eTail:190, // 成果: 力が eKnee をこえると伸びがゆるやか
  train:3.4,jobPay:30,res:.05,wgUp:1.03,run:1.2,rent:12,wall:12,big:3,stl:3,upStep:50,upMax:400, // 研修の伸び / 就職の支援金 / 1人あたり運営費 / 家賃 / 増築1回の家賃 / 11人目からの追加費 / 就職の加算がつく人数の上限 / 時給の上乗せ
  calmMet:60,calmNot:30,calmBack:.14,offAt:46,offDiv:80,moveAt:24,moveDiv:70,cBase:7.4,cBack:.13};
@@ -82,18 +82,20 @@ function newGame(seed,plain){S={v:1,evh:[],r:(seed??Date.now())>>>0,mi:0,w:1,mon
 /* 保存の点検。直せる値は直し、こわれた募集・希望者は外す。メンバーや職員がこわれていたら、その記録は使わない(月ごとの控えに戻る) */
 const isN=Number.isFinite,num=(o,k,d,a=-1e7,b=1e7)=>{if(!isN(o[k])||o[k]<a||o[k]>b)o[k]=d},obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const okU=u=>obj(u)&&isN(u.id)&&obj(u.lk)&&typeof u.nm==='string'&&Array.isArray(u.s)&&u.s.length===4&&u.s.every(isN)&&PL[u.p]&&ND[u.n]&&obj(u.g)&&!!(GO[u.g.k]||u.g.k==='time'||u.g.k==='pro'&&u.g.s>=0&&u.g.s<4||u.g.k==='staff'&&[0,1,2,3].includes(u.g.s)&&[0,1,2,3].includes(u.g.s2)&&u.g.s!==u.g.s2);
-function mend(v){if(!v.users.every(okU)||!v.staff.every(p=>obj(p)&&isN(p.id)&&ST[p.k]&&obj(p.lk)))return false;v.wait=v.wait.filter(okU);
+/* 所長の名前(S.who)。画面にそのまま出すので、記号を取り、8文字まで。せりふの「§」が名前になる(空なら「所長」だけ) */
+const noTt=s=>s.replace(/(所長(さん)?\s*)+$/,'').trim(),whoC=s=>noTt([...noTt(String(s??'').normalize('NFC').replace(/[<>&"'`\\§\p{C}]/gu,'').trim().replace(/\s+/g,' '))].slice(0,8).join('')),say=t=>typeof t==='string'?t.replaceAll('§',()=>S.who||''):t;
+function mend(v){if('who'in v)v.who=whoC(typeof v.who==='string'?v.who:'');if(!v.users.every(okU)||!v.staff.every(p=>obj(p)&&isN(p.id)&&ST[p.k]&&obj(p.lk)))return false;v.wait=v.wait.filter(okU);
  for(const u of[...v.users,...v.wait]){num(u,'cond',60,0,100);num(u,'calm',50,0,100);num(u,'h',4,1,8);num(u,'d',5,0,7);for(const k of['sk','st','run','off','done'])num(u,k,0);num(u,'since',0);if(!obj(u.seen))u.seen={};if(!obj(u.act)||typeof u.act.t!=='string')u.act={t:'nai'}}
  v.staff.forEach(p=>num(p,'pay',ST[p.k][1],0,999));const okJ=j=>obj(j)&&K[j.k]&&['id','g','max','need','pay','done'].every(k=>isN(j[k]))&&j.need>0;v.jobs=v.jobs.filter(j=>okJ(j)&&isN(j.due));v.offers=v.offers.filter(okJ);for(const u of v.users)if(!['nai','job','ken','shu','rest'].includes(u.act.t)||u.act.t==='job'&&!v.jobs.some(j=>j.id===u.act.j)||u.act.t==='ken'&&!(u.act.s>=0&&u.act.s<4))u.act={t:'nai'};if(v.boss!=null&&!(obj(v.boss)&&obj(v.boss.lk)&&BT[v.boss.tr]&&typeof v.boss.nm==='string'))return false;if(v.boss)num(v.boss,'pay',30,0,999);v.al=v.al.filter(a=>obj(a)&&okU(a.u)&&isN(a.mi));
- const z=acc0();for(const k in z)num(v.acc,k,0);num(v,'trust',30,0,100);num(v,'best',80,0,999);return true}
+ const z=acc0();for(const k in z)num(v.acc,k,0);num(v,'trust',30,0,100);num(v,'best',80,0,999);for(const k of['jd','reg','know','plan','meet','act','visit','weak','mi0'])num(v,k,0);if(v.ln!=null&&!isN(v.ln))v.ln=null;v.nw=Array.isArray(v.nw)?v.nw.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string'):[];return true}
 /* 裏で3週だけ動かしてみて、止まったり数字がこわれたりする記録は使わない */
 function trial(s){const o=S;try{S=JSON.parse(JSON.stringify(s));if(S.q){goalOf()?.v();sideOf()?.v();S.q.log.slice();S.q.f.fu}if(S.ev)try{EV[S.ev.k].v(S.ev)}catch(e){s.ev=null}for(let i=0;i<3;i++){S.ev=null;epNext()?.s();if(S.q&&S.mi>=48){FIN.map(e=>e.s());finS();epilog()}each(()=>{score();S.users.forEach(u=>[needs(u),goalText(u)]);manage(0)});foreBooks();runWeek();foreAll()}return isN(S.money)&&each(()=>isN(S.trust)&&S.users.every(u=>isN(u.cond)&&isN(u.calm)&&isN(u.h)&&u.s.every(isN))).every(Boolean)}catch(e){return false}finally{S=o}}
-function fixSave(s){if(!s||s.v!==1||!Number.isFinite(s.money)||!Number.isFinite(s.mi)||!(s.w>=1&&s.w<=4)||!['users','wait','staff','jobs','offers','al','hist','rec'].every(k=>Array.isArray(s[k]))||!['eq','sy','tk','acc','tot'].every(k=>s[k]&&typeof s[k]==='object'))return false;
+function fixSave(s){if(!s||s.v!==1||!Number.isFinite(s.money)||!Number.isFinite(s.mi)||!(s.w>=1&&s.w<=4)||!['users','wait','staff','jobs','offers','al','hist','rec'].every(k=>Array.isArray(s[k]))||!['eq','sy','tk','acc','tot'].every(k=>s[k]&&typeof s[k]==='object'))return false;if(obj(s.q)&&!Array.isArray(s.q.log))s.q.log=[];if(!isN(s.nid)||s.nid<1)s.nid=1+Math.max(0,...[s,...(Array.isArray(s.sites)?s.sites:[])].filter(obj).flatMap(v=>[v.boss,...['users','wait','staff','jobs','offers'].flatMap(k=>Array.isArray(v[k])?v[k]:[])]).map(x=>obj(x)&&isN(x.id)?x.id:0)); // こわれたままだと、番号さがしが終わらず固まる
  if(!s.users.every(u=>u&&u.lk&&u.act&&Array.isArray(u.s)&&PL[u.p]&&ND[u.n]))return false;s.m0??=s.money;s.up??=0;if(!POL[s.po])s.po=1;if(s.ev!=null&&!(obj(s.ev)&&EV[s.ev.k]))s.ev=null;s.sites??=[null];s.si??=0;if(!obj(s.op)||!LOC[s.op.k]||!obj(s.op.boss))s.op=null;num(s,'wage',1121,500,9999);num(s,'pr',0,-1e6,1e6);num(s,'pi',0,0,1e6);s.tw??={};if(!BUD[s.bd])s.bd=1;if(!Array.isArray(s.evh))s.evh=[];s.yp=YP[s.yp]?s.yp:null;s.yg=s.yp&&Number.isFinite(s.yg)?s.yg:null;if(!Array.isArray(s.yrs))s.yrs=[];if(!s.yb||!Number.isFinite(s.yb.mi)){const z=s.mi<12,T=s.tot;s.yb={mi:z?0:s.mi,job:z?0:T.job,settle:z?0:T.settle,back:0,goal:z?0:T.goal,wage:z?0:T.wage,um:z?0:T.um,jobs:z?0:T.jobs}}const one=v=>{v.loc??='sho';v.mi0??=0;v.boss??=null;v.jd??=0;v.nw??=[];v.ln??=null;v.tc??=-1;if(!Array.isArray(v.lb)||v.lb.length!==8||!v.lb.every(Number.isFinite))v.lb=null;v.lastEv??=null;v.users.forEach(u=>{if(u.done)u.dn??=s.mi})};
  if(!Array.isArray(s.sites)||s.sites[s.si]!==null||!s.sites.every((v,i)=>i===s.si||v&&LOC[v.loc]&&['users','wait','staff','jobs','offers','al','hist'].every(k=>Array.isArray(v[k]))&&['eq','sy','tk','acc'].every(k=>v[k]&&typeof v[k]==='object')))return false;if(!mend(s)||!s.sites.every(v=>!v||mend(v)))return false;one(s);s.sites.forEach(v=>v&&one(v));return trial(s)}
-const acc0=()=>({inc:0,wage:0,hours:0,pd:0,done:0,miss:0});
+const acc0=()=>({inc:0,wage:0,hours:0,pd:0,done:0,miss:0,lt:0,ln:0});
 /* 月のはじめ。2か所目からは同じことを事業所の数だけくり返す */
-function startMonth(first){if(S.q){S.q.gd=S.q.g3=0;S.q.m2=ch2Open()&&S.mi-(S.q.lm??S.mi)<3?S.q.c2-1:-1}const o=S.si;go(0);S.wx=null;each(()=>startSite(first));if(S.op)openSite();go(o)}
+function startMonth(first){if(S.q){S.q.gd=S.q.g3=0;S.q.m2=ch2Open()&&S.mi-(S.q.lm??S.mi)<(S.q.c2===1?1:3)?S.q.c2-1:-1}const o=S.si;go(0);S.wx=null;each(()=>startSite(first));if(S.op)openSite();go(o)}
 function startSite(first){S.acc=acc0();S.act=2+(bt('rule')?1:0);S.meet=meetMax();S.wx??=weather();
  if(!first){const n=1+(rnd()<.35)+(S.visit?1:0)+(S.tk.t7&&rnd()<.5?1:0)+(rnd()<(S.up||0)/400?1:0)+(S.tw.hiro&&rnd()<.5?1:0);S.visit=0;for(let i=0;i<n&&S.wait.length<4;i++)S.wait.push(mkUser(S.wait.map(u=>u.n)))}
  S.offers=[];const n=3+(S.users.length>7)+(S.users.length>12)+2*nk('eigyo');for(let i=0;i<n;i++)S.offers.push(mkJob(0,i<2));for(const k in K)if(own(k)&&S.eq[K[k].eq]&&!S.offers.some(o=>o.k===k))S.offers.push(mkJob(0,0,k));
@@ -143,7 +145,7 @@ function siteWeek(){const L=[],big=[],pop=[],A=S.acc,W=wph(),wet=S.wx!=='sun'&&S
  A.inc+=naiPay(naiSum);
  for(const j of[...S.jobs]){const end=()=>{S.jobs.splice(S.jobs.indexOf(j),1);S.users.forEach(u=>{if(u.act.j===j.id)u.act={t:'nai'}})};
   if(j.done>=j.need){A.inc+=j.pay+(j.done-j.need)*NAI*idx();A.done++;S.jd++;S.tot.jobs++;if(S.q&&j.g>=3)S.q.g3++;S.trust=cl(S.trust+(2+j.g*.7)*(1.1-S.trust/108));L.push([0,`「${K[j.k].n}」を納品。${yen(j.pay)}(月末に入金)`,'ok']);end()}
-  else if(tn()>=j.due){const p=j.pay*j.done/j.need*.6;A.inc+=p;S.trust=cl(S.trust-7);crew(j).forEach(u=>u.calm=cl(u.calm-4));L.push([0,`「${K[j.k].n}」が納期に間に合わず、${yen(p)}だけに`,'ng']);end()}}
+  else if(tn()>=j.due){const p=j.pay*j.done/j.need*.6;A.inc+=p;A.lt=(A.lt||0)+1;A.ln=(A.ln||0)+j.pay-p;S.trust=cl(S.trust-7);crew(j).forEach(u=>u.calm=cl(u.calm-4));L.push([0,`「${K[j.k].n}」が納期に間に合わず、${yen(p)}だけに`,'ng']);end()}}
  S.trust=cl(S.trust+nk('eigyo')*.6-.25+(S.tw.hiro?.3:0));S.weak=0;S.meet=meetMax();S.users.forEach(u=>u.mt=0);return{L,big,pop}}
 /* 全部の事業所の1週間。所長がいない事業所は、施設長(留守番)が先に割りふる */
 function runWeek(){const me=S.si,M=S.money;let bud=BUD[S.bd][1]-(S.bs||0);S.bs??=0;const R=each(i=>{if(i!==me){const a=S.money;manage(Math.max(0,bud));const u=a-S.money;bud-=u;S.bs+=u}return siteWeek()}),{L,big,pop}=R[me];let rep=null;
@@ -161,8 +163,13 @@ const wish=u=>!!u.c||(u.id*7+u.age+Math.floor(S.mi/12)*3)%10<6;
 const HOPE={job:['外の仕事も、見てみたいです','つぎは、ちがう会社で働いてみたいです'],pro:['ここで、新しいこともおぼえたいです','もう1つ、得意なことをふやしたいです'],stay:['いまの働き方が、気に入ってます','このまま、ここで続けたいです'],staff:['いつか、ここで職員になりたいです']},hopeQ=(u,h)=>HOPE[h][u.id%HOPE[h].length];
 const nextG=(u,k)=>{const b=u.s.indexOf(Math.max(...u.s));if(k==='job'){const f=Object.keys(GO).filter(k=>GO[k][1]===b);return f.length?{k:f[u.id%f.length]}:null}const w=proS(u).filter(i=>u.s[i]<70).sort((x,y)=>u.s[y]-u.s[x])[0];return w!=null?{k:'pro',s:w}:null},goalNm=(u,k)=>{const g=nextG(u,k);return g&&(g.k==='pro'?`${SK[g.s]}の名人になる`:GO[g.k][0])};
 const hope=(u,x)=>{if(!x&&!noStf(u)&&wish(u))return'staff';const r=(u.id*7+(u.dn??0)*3+u.age)%20,k=r<8?'job':r<15?'pro':'stay';return k!=='stay'&&!nextG(u,k)?'stay':k};
+/* いっしょに計画を立てる: 新しい目標に足りない力が少しのびる(研修1週ぶんほど)。所長の予定を1つつかう */
+const short=u=>(needs(u)||[[u.g.s,74]]).filter(([i,v])=>u.s[i]<v),planG=(u,k)=>{const m=newG(u,k);if(!u.done)for(const[i,v]of short(u))u.s[i]=Math.min(v,u.s[i]+BL.plan);return m};
+/* その目標にした時に、計画でのびる力と、その大きさ */
+const lackN=(u,k)=>{if(k==='stay')return[];const c={...u,s:[...u.s],act:{t:'nai'}};if(k==='staff')Object.assign(c,{g:staffG(c)});else c.g=nextG(c,k);return c.g?short(c).map(([i,v])=>[SK[i],Math.round(Math.min(BL.plan,v-c.s[i]))]).filter(x=>x[1]>0):[]};
 function newG(u,k){if(k==='stay'){u.dn=S.mi+6;return`${u.nm}さんは、いまの働き方をつづけます`}const n=goalNm(u,k);if(k==='staff')aimStaff(u);else{u.g=nextG(u,k);u.done=0;u.sk=0}return`${u.nm}さんの新しい目標は「${k==='staff'?'ここで職員になる':n}」です`}
-function aimStaff(u){const o=proS(u).sort((a,b)=>u.s[b]-u.s[a]);u.g={k:'staff',s:o[0],s2:o[1]};u.done=0;u.sk=0}
+const staffG=u=>{const o=proS(u).sort((a,b)=>u.s[b]-u.s[a]);return{k:'staff',s:o[0],s2:o[1]}};
+function aimStaff(u){u.g=staffG(u);u.done=0;u.sk=0}
 function toStaff(u){S.users.splice(S.users.indexOf(u),1);const k=u.g.s===2?'shien':'shido',s={id:S.nid++,k,nm:u.nm,lk:{...u.lk},pay:ST[k][1],mb:1,n:u.n};if(u.c)s.c=u.c;S.staff.push(s);if(k==='shien')S.meet+=2;S.money+=25;S.tot.goal++;S.tot.st=(S.tot.st||0)+1;S.users.forEach(o=>o.calm=cl(o.calm+4));return s}
 function goal(u,big){u.done=1;u.dn=S.mi;S.money+=25;S.tot.goal++;u.calm=cl(u.calm+20);big.push({t:'goal',u})}
 /* 単価は最低賃金の上昇に合わせて見直される。内職は量が増えると単価が下がる(まちの内職には限りがある) */
@@ -187,13 +194,13 @@ function closeSite(big,away){const A=S.acc,b0=big.length;S.hist.push(A.inc>=A.wa
  for(const a of S.al)if(a.st===0&&S.mi-a.mi>=6){const p=.42+a.u.calm/500+(nk('jc')?.2:0)+(S.tw.cen?.12:0)+(yp('skill')?.12:0);if(rnd()<p){a.st=1;a.until=S.mi+11;S.tot.settle++;big.push({t:'settle',u:a.u})}else{a.st=2;const u=a.u;S.tot.back=(S.tot.back||0)+1;u.sk=0;u.bk=S.mi;u.act={t:'nai'};u.cond=62;u.calm=60;u.off=0;S.wait.push(u);big.push({t:'back',u})}}
  if(away)big.slice(b0).forEach(b=>S.nw.push([b.t,b.u.nm]));
  const sc=score(false),B=books(A.inc,A.wage,A.pd,sc),{grace,un,ben,stl,add,meal,pay,up,bonus,net}=B;if(up)S.best=sc.sum;S.money+=net;S.ln=net;S.lb=[A.inc,A.wage,ben,add,meal,bonus,pay,rent()];
- let ask=0;if(S.plan===1){S.plan=2}if(!S.plan&&S.hist.length>=3&&S.hist.slice(-3).join('')==='---'){S.plan=1;ask=1}if(S.plan&&S.hist.slice(-1)[0]==='+')S.plan=0;
- if(S.al.length>12)S.al=S.al.filter((a,i)=>a.u.c||a.st===0||a.st===1&&a.until>=S.mi||i>=S.al.length-12);S.tot.wage+=A.wage;S.tot.um+=S.users.length;const nw=S.nw;S.nw=[];return{i:S.si,loc:S.loc,inc:A.inc,wage:A.wage,ben,add,meal,stl,pay,rent:rent(),bonus,up,net,sc,un,grace,done:A.done,n:S.users.length,ask,nw,full:S.wait.length&&room()<1?S.wait.length:0}}
+ let ask=0;const pk=S.plan&&S.plan<3&&S.hist.slice(-1)[0]==='+'?1:0;if(S.plan===1){S.plan=2}if(!S.plan&&S.hist.length>=3&&S.hist.slice(-3).join('')==='---'){S.plan=1;ask=1}if(S.plan&&S.hist.slice(-1)[0]==='+')S.plan=0;
+ if(S.al.length>12)S.al=S.al.filter((a,i)=>a.u.c||a.st===0||a.st===1&&a.until>=S.mi||i>=S.al.length-12);S.tot.wage+=A.wage;S.tot.um+=S.users.length;const nw=S.nw;S.nw=[];return{i:S.si,loc:S.loc,inc:A.inc,wage:A.wage,ben,add,meal,stl,pay,rent:rent(),bonus,up,net,sc,un,grace,done:A.done,lt:A.lt||0,lo:A.ln||0,n:S.users.length,ask,pk,nw,full:S.wait.length&&room()<1?S.wait.length:0}}
 /* 法人ぜんたいの月末。点数の細かい話は、所長がいる事業所のもの */
 /* 年度末の賞与(2.5)。会計の基準では、仕事のもうけは賃金として払い、のこせるのは積立(収入の10%まで)だけ。ゲームでは2年目から、積立を5%として、のこりを3月に分ける。資金が150万円を切るときは、その分だけ減らす */
 const bonusOf=()=>Math.floor(Math.max(0,Math.min((S.pr||0)-BL.res*(S.pi||0),S.money-150)));
 function payBonus(){const v=bonusOf(),n=allU().length;if(v<1||!n)return 0;S.money-=v;S.tot.wage+=v;S.yb.bn=(S.yb.bn||0)+v;const k=Math.min(6,v/n/14*6);allU().forEach(u=>u.calm=cl(u.calm+k));return v}
-function closeMonth(bigs){const m0=S.m0,mv=S.money,me=S.si,P=each(i=>closeSite(bigs[i],i!==me)),r={...P[S.si],mi:S.mi,m:mon(),y:yr(),other:mv-m0,hq:hq(),P};for(const k of['inc','wage','ben','add','meal','pay','rent','bonus','net','done'])r[k]=P.reduce((a,p)=>a+p[k],0);r.net-=r.hq;S.money-=r.hq;r.avg=r.wage/Math.max(1,allU().length);r.top=Math.max(...P.map(p=>p.sc.sum));
+function closeMonth(bigs){const m0=S.m0,mv=S.money,me=S.si,P=each(i=>closeSite(bigs[i],i!==me)),r={...P[S.si],mi:S.mi,m:mon(),y:yr(),other:mv-m0,hq:hq(),P};for(const k of['inc','wage','ben','add','meal','pay','rent','bonus','net','done','lt','lo'])r[k]=P.reduce((a,p)=>a+p[k],0);r.net-=r.hq;S.money-=r.hq;r.avg=r.wage/Math.max(1,allU().length);r.top=Math.max(...P.map(p=>p.sc.sum));
  S.pr=(S.pr||0)+r.inc-r.wage;S.pi=(S.pi||0)+r.inc;r.pb=0;if(r.m===3){if(S.mi>=12){r.pn=allU().length;r.pc=S.money-150<(S.pr||0)-BL.res*(S.pi||0);r.pb=payBonus()}S.pr=S.pi=0}
  r.aid=0;if(S.money<0&&!S.aid){S.aid=1;r.aid=100;S.money+=100}S.m0=S.money;S.red=S.money<0?S.red+(r.net>0?0:1):0; /* 資金が0を切っていても、その月の収支が黒字なら、立て直しの途中として数えない */r.money=S.money;r.over=S.red>=3;
  S.rec.push({s:Math.round(P.reduce((a,p)=>a+p.sc.sum,0)/P.length),m:Math.round(S.money),n:allU().length,p:Math.round(r.net*10)/10,c:Math.round(allU().reduce((a,u)=>a+u.calm,0)/Math.max(1,allU().length))});if(S.rec.length>36)S.rec.shift();r.yr=r.m===3&&!r.over?yearEnd(r):null;
@@ -241,7 +248,7 @@ const all=(f,v)=>S.users.forEach(u=>u[f]=cl(u[f]+v));
 /* 「◯◯の名人になる」に選べる力。疲れやすい人・車いすの人に、ゲームが「たいりょく」を割りあてない */
 const proS=u=>[0,1,2,3].filter(i=>i!==3||!['tsukare','kuruma'].includes(u.n));
 const EV={
- minaoshi:{ok:()=>0,v:e=>{const L=e.us.map(i=>S.users.find(u=>u.id===i)).filter(u=>u&&u.done);if(!L.length)return null;let st=0;const hs=L.map(u=>{const h=hope(u);return h==='staff'&&st++?hope(u,1):h});return{u:L[0],t:'支援計画の見直しの日',b:'目標をかなえて半年たった人に、これからのことを聞きました。',l:L.map((u,i)=>[u.nm+'さん',hopeQ(u,hs[i])]),c:[['それぞれの希望を、応援する','みんなの希望が、つぎの目標に。安心 +6',()=>L.map((u,i)=>{u.calm=cl(u.calm+6);newG(u,hs[i]);return`${u.nm}さんは「${u.done?'いまの働き方':u.g.k==='staff'?'ここで職員になる':goalText(u)}」`}).join('、')+'。それぞれの希望です'],['いまのままで、もう少し','安心 +4。1年後にまた話す',()=>{L.forEach(u=>{u.dn=S.mi+6;u.calm=cl(u.calm+4)});return'あせらず、また聞くことにしました'}]]}}},
+ minaoshi:{ok:()=>0,v:e=>{const L=e.us.map(i=>S.users.find(u=>u.id===i)).filter(u=>u&&u.done);if(!L.length)return null;let st=0;const hs=L.map(u=>{const h=hope(u);return h==='staff'&&st++?hope(u,1):h});return{u:L.length>1?null:L[0],t:'支援計画の見直しの日',b:'目標をかなえて半年の人に、これからを聞きました。',l:L.map((u,i)=>[u.nm+'さん',hopeQ(u,hs[i])]),c:[...[['本人たちにまかせて、応援する','みんなの希望が、つぎの目標に。安心 +8',8,newG],...(L.some((u,i)=>lackN(u,hs[i]).length)?[['いっしょに計画を立てる',`おなじ目標で、${[...new Set(L.flatMap((u,i)=>lackN(u,hs[i]).map(x=>x[0])))].join('・')} 最大+${BL.plan}、安心 +3。予定を1つつかう(のこり${S.act}回)`,3,planG]]:[])].map(([a,b,q,f])=>[a,b,()=>{if(f===planG)S.act=Math.max(0,S.act-1);return L.map((u,i)=>{u.calm=cl(u.calm+q);f(u,hs[i]);return`${u.nm}さんは「${u.done?'いまの働き方':u.g.k==='staff'?'ここで職員になる':goalText(u)}」`}).join('、')+'。それぞれの希望です'}]),['いまのままで、もう少し','安心 +4。1年後にまた話す',()=>{L.forEach(u=>{u.dn=S.mi+6;u.calm=cl(u.calm+4)});return'あせらず、また聞くことにしました'}]]}}},
  kouan:{ok:()=>here().length>4,mk:()=>({u:pick(here()).id,x:ri(0,2)}),v:e=>{const u=who(e),x=[['材料の箱、ドアの横に置いたら、歩く回数が半分になると思うんです','歩く回数が、ほんとうに半分になりました','ドアが開かなくなったので戻しました'],['道具に、名前じゃなくて色のシールを貼りませんか','さがす時間が、ほとんどなくなりました','色の名前で言い合いになったので、番号に変えました'],['朝礼、立ってやるのをやめませんか。座ったままで','座ってみたら、話す人がふえました','眠くなる人が続出したので、週に1回だけにしました']][e.x??0];return u&&{u,t:'メンバーからの提案',b:`${u.nm}さん「${x[0]}」`,c:[['さっそく、やってみる','うまくいけば、みんなの調子 +4。どちらでも本人の安心 +6',()=>{u.calm=cl(u.calm+6);if(rnd()<.7){all('cond',4);return x[1]}return x[2]+'。「言ってみてよかったです」'}],['みんなの意見も聞いてから','みんなの安心 +2',()=>{all('calm',2);return'ほかの案も、3つ出ました'}]]}}},
  kazoku:{ok:()=>here().length,mk:()=>({u:pick(here()).id}),v:e=>{const u=who(e);return u&&{u,t:'家族からの電話',b:`${u.nm}さんのご家族から「そちらで、ちゃんとやれていますか」と電話がありました。`,c:[['本人に聞いてから、かけ直す',u.nm+'さんの安心 +7',()=>{u.calm=cl(u.calm+7);return`「自分で話します」と、${u.nm}さんが電話をかけました`}],['元気ですよ、とだけ伝える','本人がどう思うかは、わからない',()=>rnd()<.5?(u.calm=cl(u.calm+2),'「聞かれたら、そう言っておいてください」とのことでした'):(u.calm=cl(u.calm-6),'「わたしのことは、わたしに聞いてください」。……そのとおりです')]]}}},
  zangyo:{ok:()=>S.jobs.some(j=>j.done<j.need*.8&&crew(j).length),mk:()=>({j:pick(S.jobs.filter(j=>j.done<j.need*.8&&crew(j).length)).id}),v:e=>{const j=S.jobs.find(x=>x.id===e.j);return j&&{t:'きりのいいところまで',b:`「${K[j.k].n}」の組が、「今日だけ、あと1時間やりたい」と言っています。`,c:[['時間どおりに、終わりにする','入っている人の調子 +4',()=>{crew(j).forEach(u=>u.cond=cl(u.cond+4));return'「つづきは明日の楽しみですね」'}],['1時間だけ。手当も出す','3万円。作業量が15%進む。入っている人の調子 -4',()=>{S.money-=3;j.done=Math.min(j.need-1,j.done+j.need*.15);crew(j).forEach(u=>u.cond=cl(u.cond-4));return'きりのいいところまで、進みました'}]]}}},
@@ -266,7 +273,7 @@ const EV={
  tokkyu:{ok:()=>S.jobs.length<jobMax(),mk:()=>{const o=mkJob(1);o.wk=2;o.max=5;o.need=Math.round(o.need*.5/5)*5+20;o.pay=Math.round(o.need*PRICE[o.g]*idx()*ypPay()*13.5)/10;return{o}},v:e=>({t:'特急の仕事',b:`${e.o.by}から「2週間で${K[e.o.k].n}をお願いできませんか」。作業量${e.o.need}で${yen(e.o.pay)}と、割りのいい話です。`,c:[['引き受ける','納期は来週まで',()=>{const j=e.o;j.due=tn()+1;S.jobs.push(j);return'仕事の一覧に加えました'}],['今回はお断りする','変化なし',()=>'無理のない範囲で受けましょう']]})},
  tanjobi:{ok:()=>here().length,mk:()=>({u:pick(here()).id}),v:e=>{const u=who(e);return u&&{u,t:`${u.nm}さんの誕生日`,b:'今日は特別な日です。どうお祝いしますか?',c:[['ケーキでお祝い','1万円。みんなの安心 +4',()=>{S.money-=1;all('calm',4);return'おめでとうございます!'}],['寄せ書きをおくる',u.nm+'さんの安心 +10、みんなの調子 +3',()=>{u.calm=cl(u.calm+10);all('cond',3);return'宝物にしますと言ってくれました'}]]}}},
  kaze:{ok:()=>[12,1,2].includes(mon()),v:()=>({t:'感染症が流行中',b:'近くの学校が学級閉鎖になりました。',c:[['消毒と早めの帰宅','今週の成果 -20%',()=>{S.weak=1;return'元気に乗り切れそうです'}],['いつもどおり進める','半分の確率で、みんなの調子 -10',()=>rnd()<.5?(all('cond',-10),'何人か体調をくずしました'):'だれもかからずにすみました']]})},
- tsugi:{ok:()=>0,v:e=>{const u=who(e);if(!u||!u.done)return null;const h=hope(u),o=['job','pro'].filter(k=>k!==h&&goalNm(u,k));return{u,t:'つぎの目標を話し合う',b:'目標を達成して半年。これからのことを聞きました。',l:[[u.nm+'さん',hopeQ(u,h)+(noStf(u)==='制度'&&wish(u)?'……いつか、ここで職員にも':'')],...(noStf(u)==='制度'&&wish(u)?[['','「職員への登用制度」があると、職員をめざせます']]:[])],c:[['その希望を、応援する',h==='staff'?'実習と面接のあと、月25万円の職員に。安心 +6':h==='stay'?'いまの働き方をつづける。安心 +10':`目標「${goalNm(u,h)}」。安心 +6`,()=>{u.calm=cl(u.calm+(h==='stay'?10:6));return newG(u,h)}],...o.map(k=>[k==='job'?'外の仕事を、すすめてみる':'新しい力をつけることを、すすめてみる',`目標「${goalNm(u,k)}」。半分くらいは、ことわられる`,()=>rnd()<.5?`「それも、いいですね」。${newG(u,k)}`:`「ありがとうございます。でも、自分で決めたいです」。${newG(u,h)}`])]}}},
+ tsugi:{ok:()=>0,v:e=>{const u=who(e);if(!u||!u.done)return null;const h=hope(u),o=['job','pro'].filter(k=>k!==h&&goalNm(u,k)).slice(0,1);return{u,t:'つぎの目標を話し合う',b:'目標を達成して半年。これからのことを聞きました。',l:[[u.nm+'さん',hopeQ(u,h)+(noStf(u)==='制度'&&wish(u)?'……いつか、ここで職員にも':'')],...(noStf(u)==='制度'&&wish(u)?[['','「職員への登用制度」があると、職員をめざせます']]:[])],c:[[h==='stay'?'その希望を、応援する':'本人にまかせて、応援する',h==='staff'?'実習と面接のあと、職員に。安心 +8':h==='stay'?'いまの働き方をつづける。安心 +10':`目標「${goalNm(u,h)}」。安心 +8`,()=>{u.calm=cl(u.calm+(h==='stay'?10:8));return newG(u,h)}],...(q=>q.length?[['いっしょに計画を立てる',`おなじ目標で、${q.map(([n,v])=>`${n} +${v}`).join('、')}、安心 +3。予定を1つつかう(のこり${S.act}回)`,()=>{S.act=Math.max(0,S.act-1);u.calm=cl(u.calm+3);return planG(u,h)}]]:[])(lackN(u,h)),...o.map(k=>[k==='job'?'外の仕事を、すすめてみる':'新しい力をつけることを、すすめてみる',`目標「${goalNm(u,k)}」。半々で、ことわられて本人の希望に`,()=>rnd()<.5?`「それも、いいですね」。${newG(u,k)}`:`「ありがとうございます。でも、自分で決めたいです」。${newG(u,h)}`])]}}},
  gassho:{ok:()=>S.sites.length>1,v:()=>({t:'合同のお昼ごはん',b:'施設長たちから「事業所みんなで、一度いっしょに食べませんか」と相談がありました。',c:[['みんなで食べる','事業所ごとに4万円。全員の安心 +5、調子 +4',()=>{S.money-=4*S.sites.length;allU().forEach(u=>{u.calm=cl(u.calm+5);u.cond=cl(u.cond+4)});return'名前と顔が、やっとつながりました'}],['写真と手紙を交換する','全員の安心 +2',()=>{allU().forEach(u=>u.calm=cl(u.calm+2));return'かべに、むこうの作業所の写真がふえました'}]]})},
  sotsugyo:{ok:()=>S.al.some(a=>a.st<2),mk:()=>({a:pick(S.al.filter(a=>a.st<2)).u.id}),v:e=>{const a=S.al.find(x=>x.u.id===e.a);return a&&{u:a.u,t:'卒業生が遊びに来た',b:`就職した${a.u.nm}さんが、休みの日に顔を出してくれました。`,c:[['仕事の話をしてもらう','みんなの安心 +4、コミュ +1',()=>{all('calm',4);S.users.forEach(u=>u.s[2]=cl(u.s[2]+1));return'みんな真剣に聞いていました'}]]}}}};
 const who=e=>S.users.find(x=>x.id===e.u);
@@ -297,7 +304,9 @@ const roomAt=i=>{const v=sv(i),c=v.eq.room2?20:v.eq.room1?15:10;return Math.min(
 const stay=u=>u.g.k==='staff'?3:u.calm<35?1:S.mi-(u.bk??u.since)<2?2:0;
 function moveU(id,to){const i=S.users.findIndex(u=>u.id===id);if(i<0||to===S.si||!S.sites[to]||roomAt(to)<1)return false;const u=S.users.splice(i,1)[0];u.act={t:'nai'};u.sk=Math.min(u.sk,60);u.calm=cl(u.calm-3);S.sites[to].users.push(u);if(S.q)S.q.mv=(S.q.mv||0)+1;return u}
 function moveS(id,to){const s=S.staff.find(x=>x.id===id);if(!s||s.c||s.mb||to===S.si||!S.sites[to]||S.staff.length<2)return false;S.staff.splice(S.staff.indexOf(s),1);S.sites[to].staff.push(s);S.meet=Math.min(S.meet,meetMax());return s}
-function build(k){if(!TWN[k]||S.tw[k]||S.money<TWN[k][1])return false;S.money-=TWN[k][1];S.tw[k]=1;return true}
+/* まちにつくるものは、作業所が2か所になった時か、3年目から。1か所を大事に育てる人の、お金の使い道にもなる */
+const twOk=()=>S.sites.length>1||S.mi>=24,twD=k=>S.sites.length>1?TWN[k][2]:TWN[k][2].replace('全事業所で、','');
+function build(k){if(!TWN[k]||!twOk()||S.tw[k]||S.money<TWN[k][1])return false;S.money-=TWN[k][1];S.tw[k]=1;return true}
 /* 留守番: 所長がいない事業所を、施設長が回す。増築と採用はしない(所長が決める) */
 function manage(bud){if(S.plan===1&&S.act>0)act('plan');while(S.wait.length&&room()>0)join(S.wait[0].id);
  if(S.w===1)S.users.forEach(u=>{if(u.cond>72&&u.calm>50&&u.h<6)u.h++;else if(u.cond<48&&u.h>4)u.h--});
@@ -345,7 +354,7 @@ const CH=[
  ['k','前の所長は先月で辞めた。赤字つづきでな。はっきり言う。来年の3月までに立て直せなければ、そこは閉める。'],
  ['k','見るのは3つ。スコア、就職した人数、それから資金だ。では、よろしく。'],
  ['','電話が切れると、ドアがそっと開きました。'],
- ['m','新しい所長さんですね。生活支援員の南です。……いまの電話、聞こえちゃいました。'],
+ ['m',(S.who?'§所長、ですね。':'新しい所長さんですね。')+'生活支援員の南です。……いまの電話、聞こえちゃいました。'],
  ['t','職業指導員の武田だ。悪いけど、まだ信用はしてない。所長、もう四人目なんでね。'],
  {c:[['よろしくお願いします',()=>{},[['t','……まあ、あいさつはできるみたいだな。']]],['3月までに、立て直しましょう',()=>{},[['t','口だけじゃないといいけどな。'],['m','ふふ。わたしは期待してます。','hap']]]]},
  ['m','まずは、みんなに会ってください。'],
@@ -361,7 +370,7 @@ const CH=[
  ['m','困りごとの札です。その人が悪いんじゃなくて、まわりとかみ合っていないところ、なんです。'],
  ['t','合うものが1つあるだけで、もともとの腕が、ちゃんと出てくる。おれは何度も見てきた。'],
  ['m','「ふやす」を開けておきました。まずは、だれか1人のために。']]},
-{t:'市役所の人',g:G1('制度を2つそろえる',2,()=>cnt(S.sy),['fu','sy',helpS,'だれかの助けになるものから、そろえましょう'],['h','規程、読みました。……ちゃんと、働く人の顔がうかぶ規程でした']),s:()=>[
+{t:'市役所の人',g:G1('制度を2つそろえる',2,()=>cnt(S.sy),['fu','sy',helpS,'どれからでも大丈夫です。「助けになる」の札があれば、それが目じるしです'],['h','規程、読みました。……ちゃんと、働く人の顔がうかぶ規程でした']),s:()=>[
  ['h','障害福祉課の早瀬です。スコアのご説明にうかがいました。'],
  ['h','A型の事業所は、200点満点で評価されます。働く時間、仕事の黒字、制度、地域とのつながり。7月分から、その点数で報酬が変わります。'],
  ['t','つまり通信簿か。'],['h','通信簿と言われると、わたしも胃が痛いです。','bad'],
@@ -375,13 +384,13 @@ const CH=[
  ['t','所長。みんなの賃金は、仕事の利益から払うきまりだ。報酬から回すもんじゃない。'],
  ['t','いきなり全部とは言わない。今月は、賃金の75%だ。★の多い仕事に、向いてる人を組ませよう。']]},
 {t:'作戦7番',g:G1('地域マルシェに出る',1,()=>S.reg>0?1:0,['sc',0,'#dchi','ここから申しこみます'],['r','夕方にはぜんぶ売り切れだ。来年は、まん中の場所を空けておく']),s:()=>[
- ...(cu('i')?[['i','所長! 作戦7番! マルシェに、おれたちの店を出す!','hap'],['m','1番から6番は?'],['i','却下されたっす。'],['r','場所なら空いてるぞ。毎年、はしっこがな。']]:[['r','マルシェをやるんだが、はしっこの場所が空いてる。出てみないか。']]),
+ ...(cu('i')?[['i','§所長! 作戦7番! マルシェに、おれたちの店を出す!','hap'],['m','1番から6番は?'],['i','却下されたっす。'],['r','場所なら空いてるぞ。毎年、はしっこがな。']]:[['r','マルシェをやるんだが、はしっこの場所が空いてる。出てみないか。']]),
  ...w3('y',['y','はしっこ、日かげで涼しいですよ!','hap']),
  ['m','地域に出て、終わったら報告を公開する。スコアの「地域連携」で10点になります。「スコア」のページの、所長の予定から申しこめます。'],
  ...(cu('i')?[['i','店の名前は、おれが考えてもいいっすか。……いや、みんなで考えたいっす。']]:[])]},
 {t:'出ていく練習',g:G1('就職する人を、1人送り出す',1,()=>S.tot.job,['na',0,()=>'#u'+(near()||{}).id,'就職にいちばん近い人です。足りない力を研修でのばしましょう'],['m','さみしいですね。……でも、これがいちばん、うれしいさみしさです']),s:()=>[
  ['m','ここは、ずっといていい場所です。でも、出ていける場所でもあるんです。'],
- ...(cu('a')?[['a','所長。……就活、って。わたしが言ってもいい言葉ですか。'],{c:[['もちろん。いっしょに準備しましょう',()=>up('a','calm',8),[['a','……はい。あの、履歴書の空いてるところ、なんて書けば。'],['m','それも、いっしょに考えましょうね。']]],['いつ言ってくれるかと思ってました',()=>up('a','calm',8),[['a','えっ。……ばれてたんですか。','hap']]]]}]:gone('a')?[['','朝倉さんから、はがきが届きました。『3週目です。いまのところ、一度もおくれていません。ちょっと、じまんです』']]:[]),
+ ...(cu('a')?[['a','§所長。……就活、って。わたしが言ってもいい言葉ですか。'],{c:[['もちろん。いっしょに準備しましょう',()=>up('a','calm',8),[['a','……はい。あの、履歴書の空いてるところ、なんて書けば。'],['m','それも、いっしょに考えましょうね。']]],['いつ言ってくれるかと思ってました',()=>up('a','calm',8),[['a','えっ。……ばれてたんですか。','hap']]]]}]:gone('a')?[['','朝倉さんから、はがきが届きました。『3週目です。いまのところ、一度もおくれていません。ちょっと、じまんです』']]:[]),
  ['t','就活に出るには、目標の仕事に必要な力と、「安心」が50いる。足りない力は研修だ。'],
  ['m','だれが近いかは、メンバーのシートの、たての線を見てください。']]},
 {t:'立ったままの1時間',g:G1('スコア80点にとどく',80,()=>S.q.me?S.q.me.sc:score().sum,['sc',0,()=>'#tb .sc','棒の短いところが、のばせるところです'],['k','80点。……そうか。いや、近くまで来たので電話しただけだ'],{e:1}),s:()=>[
@@ -392,8 +401,8 @@ const CH=[
  ['m','まずは80点。働く時間を少しのばすのも手ですが、元気な人だけにしてくださいね。']]},
 {t:'白石さんのノート',g:G1('取り組みを2つそろえる',2,()=>cnt(S.tk),['fu','tk','#tb [data-a=buy]:not([disabled])','所長の予定を1回つかって、そろえます'],['m','わたしたちも、まだまだ変われるんですね']),s:()=>[
  ...(cu('s')?[['','白石さんが、ノートを差し出しました。いつもより、ずっと長い文です。'],['s','『前の学校では、しゃべらないと、いないことになりました。ここでは、書いたら返事がきます』'],
- {c:[['となりに返事を書く',()=>up('s','calm',12),[['','少し迷って、「読ませてくれて、ありがとう」と書きました。'],['s','『所長の字、読みにくいです』'],['','白石さんは、笑っていました。']]],['声で「ありがとう」と伝える',()=>up('s','calm',12),[['s','……は、い。'],['','はじめて聞く、白石さんの声でした。']]]]}]:[['m','みんなの話を聞くたびに、思うんです。わたしたちの聞き方で、出てくる言葉が変わるって。']]),
- ['m','所長。わたしたち職員も、もっと勉強しませんか。研修とか、ほかの事業所の見学とか。'],
+ {c:[['となりに返事を書く',()=>up('s','calm',12),[['','少し迷って、「読ませてくれて、ありがとう」と書きました。'],['s','『§所長の字、読みにくいです』'],['','白石さんは、笑っていました。']]],['声で「ありがとう」と伝える',()=>up('s','calm',12),[['s','……は、い。'],['','はじめて聞く、白石さんの声でした。']]]]}]:[['m','みんなの話を聞くたびに、思うんです。わたしたちの聞き方で、出てくる言葉が変わるって。']]),
+ ['m','§所長。わたしたち職員も、もっと勉強しませんか。研修とか、ほかの事業所の見学とか。'],
  ['t','「取り組み」ってやつだな。3つで5点、5つで15点。今月は、まず2つだな。……点の話だけじゃないけどな。']]},
 {t:'名前の入った箱',g:G1('★3つ以上の仕事を納品する',1,()=>S.q.g3||0,['jo',0,'#tb [data-a=take]:not([disabled])','丸山さんの箱は★3つ。力のある人をそろえて受けましょう'],['r','年末の客がな、箱を捨てられないって言うんだ。商売あがったりだよ']),s:()=>[
  ['r','正月用の箱をたのみたい。それで、だ。作った人の名前を入れてくれんか。'],
@@ -404,7 +413,7 @@ const CH=[
  ['','そのとき、武田さんの電話が鳴りだしました。1通、また1通。'],
  ...w3('s',['s','『家から入力、できます』']),...w3('n',['n','こっちもいけます! 声、大きすぎませんか! 電話でも!','hap']),
  ...(cu('i')?[['i','作戦名、なし。みんな勝手にやってるだけっす。']]:[['','だれも、休むとは言っていませんでした。']]),
- ['t','……頼んでもいないのに、だ。'],['m','所長、泣いてます?'],
+ ['t','……頼んでもいないのに、だ。'],['m','§所長、泣いてます?'],
  {c:[['雪がまぶしくて',()=>all('calm',4),[['m','そうですね。まぶしいですね。','hap']]],['泣いてます',()=>all('calm',4),[['t','……おれは、花粉だ。'],['m','1月ですけどね。','hap']]]]},
  ['m','寒い月は体調をくずしやすいです。今月は、元気でいることをめあてにしましょう。']]},
 {t:'取り消し',g:G1('スコア120点にとどく',120,()=>S.q.me?S.q.me.sc:score().sum,['sc',0,()=>'#tb .sc','棒の短いところが、のばせるところです'],['t','120点。……あとは、いつもどおりの3月を見せるだけだ'],{e:1}),s:()=>[
@@ -447,7 +456,7 @@ const CH2=[
  {c:[['油、さしますか',()=>{up('b','calm',14);S.trust=cl(S.trust+2)},cu('b')?[['b','だめです。かたいのが、いいんです。','hap'],['t','……だとさ。']]:[['p','そのままで。……みんな、かたいのに慣れてるんです。']]],['そのままにしておきましょう',()=>{up('b','calm',14);S.trust=cl(S.trust+2)},cu('b')?[['b','はい。かたいままで、お願いします。','hap']]:[['p','はい。かたいままが、いいそうです。']]]]},
  ['m','変わらないものが1つあると、ほかが変わっても、来られるんですね。']]},
 {t:'所長は、ひとり',ok:()=>1,g:G1('2つの事業所を、どちらも月の収支プラスに',2,okS,['ma',0,'#tb [data-a=bud]','留守のあいだの予算は、ここで決められます。収支がマイナスのほうを、見に行きましょう'],['t','まかせるってのは、放っておくのとはちがう。……わかってきたじゃないか'],{e:1}),s:()=>[
- ['','火曜の朝。電話が2つ、同時に鳴りました。'],['m','所長、こっちは納期の相談です!'],['p','所長、こちらは面談のお願いです!'],...w3('i',['i','作戦11番。所長を2人にする。……材料が、足りないっす。']),
+ ['','火曜の朝。電話が2つ、同時に鳴りました。'],['m','§所長、こっちは納期の相談です!'],['p','所長、こちらは面談のお願いです!'],...w3('i',['i','作戦11番。所長を2人にする。……材料が、足りないっす。']),
  ['','3つ目の電話が鳴りました。'],['k','わたしだ。……取りこみ中か。かけなおす。'],
  ['t','所長。1人で2つは無理だ。おれが前の工場で、いちばんへただったのも、それだ。まかせるってやつ。'],
  {c:[['まかせるの、こわくないですか',()=>{},[['t','こわい。だから、先に決めておく。使っていい金と、なにを優先するか。決めたら、口を出さない。']]],['コツは、ありますか',()=>{},[['t','先に決めておくことだ。使っていい金と、なにを優先するか。あとは、口を出さない。……これが、むずかしい。']]]]},
@@ -471,7 +480,7 @@ const CH2=[
 {t:'いつもの時間',ok:()=>1,g:null,s:()=>[
  ['','なんでもない朝。南さんが、いつもの時間に鍵を開けました。'],['','同じ時間に、べつの場所でも、鍵の開く音がしています。'],['p','おはようございます。今日は、3番の机がいちばん乗りです。'],...w3('b',['b','おはようございます。引き出し、今日もかたいです。','hap']),
  ['k','川むこうの、閉所の書類だ。……「移転」に、書きなおした。'],['','部長は、もう1枚、封筒を出しました。'],['k','閉めるのに使うはずだった金だ。もう、いらん。つぎの場所に使え。'],
- ['r','商店街の地図を刷りなおすぞ。のせる店がふえたからな!','hap'],...(gone('a')?[['a','所長、おつかれさまです。……後輩ができたんです。朝が弱い子で。目覚まし、貸してあげました。','hap']]:cu('a')?[['a','所長。今日、見学の人の案内、わたしがやってもいいですか。10時から、ですけど。','hap']]:[]),
+ ['r','商店街の地図を刷りなおすぞ。のせる店がふえたからな!','hap'],...(gone('a')?[['a','§所長、おつかれさまです。……後輩ができたんです。朝が弱い子で。目覚まし、貸してあげました。','hap']]:cu('a')?[['a','所長。今日、見学の人の案内、わたしがやってもいいですか。10時から、ですけど。','hap']]:[]),
  ['m','行き場のない人、もういませんね。……って、言いたいんですけど。'],['','電話が鳴りました。見学の申しこみです。'],['m','はい。……はい。いす、ありますよ。','hap']]}];
 const GIFT=100; // 第2部のおわりに、本部から(万円)
 const AID=10; // めあて達成の応援金(万円)
@@ -500,7 +509,7 @@ const EP=[
 {id:'i2',if:()=>cu('i')&&mc('i'),s:()=>[['','相談員さんと話すようになってから、五十嵐さんの手帳に、天気予報みたいな印がならびはじめました。'],['i','今週は晴れ、来週はたぶん、くもりっす。だから作戦会議は再来週で。'],['m','くもりの日の予定が書いてあるの、いいですね。'],['i','くもりでも、来ていいんすよね。ここ。','hap']]},
 {id:'s1',if:()=>S.mi>=1&&S.w>=2&&cu('s')&&!mc('s'),s:()=>[['','電話が鳴るたび、白石さんの手が止まります。'],['s','『音が、ぜんぶ同じ大きさで聞こえます。人の声も、時計も』'],['t','……時計なんて、鳴ってるのも気づかなかった。'],['m','静かなブースがあれば、ずいぶん楽になるはずです。']]},
 {id:'y1',if:()=>S.mi>=1&&S.w>=3&&cu('y')&&!mb('y')&&!mc('y'),s:()=>[['','昼休み。三宅さんだけが、まだ動いています。'],['y','これも片づけちゃいますね! だいじょうぶです、元気だけが取り柄なので!','hap'],['m','三宅さんの「だいじょうぶ」は、3回つづいたら気をつけてください。'],['','今日は、もう5回目でした。'],{c:[['いっしょに休みませんか',()=>up('y','cond',12),[['y','……じゃあ、5分だけ。所長がさみしそうなので。']]],['三宅さん、助かってます',()=>up('y','calm',9),[['y','ほんとですか! ……あれ。なんか、目が。']]]]}]},
-{id:'i1',if:()=>S.mi>=2&&S.w>=2&&cu('i')&&!mc('i'),s:()=>[['i','所長、作戦1番から聞いてください! 1番、空に字を書く!','hap'],['','40分後。'],['i','……あれ。なんか、急に電池切れたっす。','bad'],['','それから3日、五十嵐さんは電話に出ませんでした。'],['m','来ましたよ。玄関で、10分くらい立ってました。'],{c:[['作戦5番のつづき、聞かせてください',()=>up('i','calm',11),[['i','……5番まで、おぼえててくれたんすか。','hap']]],['来てくれて、よかった',()=>up('i','calm',8),[['i','……っす。']]]]}]},
+{id:'i1',if:()=>S.mi>=2&&S.w>=2&&cu('i')&&!mc('i'),s:()=>[['i','§所長、作戦1番から聞いてください! 1番、空に字を書く!','hap'],['','40分後。'],['i','……あれ。なんか、急に電池切れたっす。','bad'],['','それから3日、五十嵐さんは電話に出ませんでした。'],['m','来ましたよ。玄関で、10分くらい立ってました。'],{c:[['作戦5番のつづき、聞かせてください',()=>up('i','calm',11),[['i','……5番まで、おぼえててくれたんすか。','hap']]],['来てくれて、よかった',()=>up('i','calm',8),[['i','……っす。']]]]}]},
 {id:'n1',if:()=>S.mi>=2&&S.w>=3&&cu('n')&&!mc('n'),s:()=>[['','朝礼のあと、野口さんだけが、ちがう部屋へ歩いていきました。'],['n','え、今日こっちじゃないんですか! あはは、また聞きまちがえた!','hap'],['','笑い声が、少しだけ、大きすぎました。'],['m','聞き返すのって、3回目からつらいんです。伝え方のほうを、変えたいですね。']]},
 {id:'b2',if:()=>cu('b')&&mc('b'),s:()=>[['','見える化ボードの前。桐谷さんが、明日の札を指でなぞっています。'],['b','明日、納品が早まるんですね。書いてあれば、平気です。'],['b','……平気って、久しぶりに言いました。','hap']]},
 {id:'d2',if:()=>cu('d')&&mc('d'),s:()=>[['','となりに1人いるだけで、小松さんの手は、ふるえませんでした。'],['d','いらっしゃいませ。……言えた。練習、3回しかしてないのに。','hap']]},
@@ -509,29 +518,29 @@ const EP=[
 {id:'d1',if:()=>S.w>=3&&cu('d')&&!mc('d'),s:()=>[['','新しい仕事の初日。小松さんは、入口のマットの上から、動けませんでした。'],['d','おはようございます! ……あの、これだけは、家で60回やりました。'],{c:[['いいあいさつでした',()=>up('d','calm',10),[['d','……61回目が、いちばん、ちゃんと言えました。','hap']]],['今日は、マットの上で働きましょうか',()=>up('d','calm',10),[['d','……えっ。いいんですか。じゃあ、来た人にあいさつします。61回目から。','hap']]]]}]},
 {id:'e1',if:()=>S.w>=2&&cu('e')&&!mc('e'),s:()=>[['','木曜日。宇野さんの名札が、今週もうら返しになっています。'],['e','病院は、1時間なんです。でも休みは1日からしか取れなくて。のこりの時間、家で天井の板を数えてます。'],['e','84枚です。先週も、84枚でした。']]},
 {id:'t1',if:()=>S.mi>=3&&S.w>=3,s:()=>[['','かたづけの時間。武田さんが、電球をひとつ外していました。'],['t','ここの明かり、ちょっと強いだろ。'],['t','前の工場でな。「遅い」って言って、若いのを1人、辞めさせたことがある。'],['t','あとで知ったんだ。あいつ、照明がまぶしかっただけだって。……それだけのことを、おれは聞かなかった。'],{c:[['いま、聞いてるじゃないですか',()=>S.trust=cl(S.trust+3),[['t','……電球、そっち持っててくれ。']]],['その人に、会えるといいですね',()=>S.trust=cl(S.trust+3),[['t','ああ。……ここに来たら、いちばん暗い席を用意してやるさ。']]]]}]},
-{id:'m1',if:()=>S.mi>=7&&S.w>=2,s:()=>[['','いちばん最後に鍵を閉めるのは、いつも南さんです。'],['m','所長が3人かわるあいだ、毎日わたしが閉めてました。'],['m','でも、閉めるだけの人には、なりたくなくて。朝もわたしが、開けることにしたんです。'],['m','……なので所長。3月が来ても、4月の朝も、開けますよ。わたし。','hap']]}];
+{id:'m1',if:()=>S.mi>=7&&S.w>=2,s:()=>[['','いちばん最後に鍵を閉めるのは、いつも南さんです。'],['m','所長が3人かわるあいだ、毎日わたしが閉めてました。'],['m','でも、閉めるだけの人には、なりたくなくて。朝もわたしが、開けることにしたんです。'],['m','……なので、§所長。3月が来ても、4月の朝も、開けますよ。わたし。','hap']]}];
 /* 3年目からの「つづきの話」。n=題。前の話から7週以上あけて、条件が合ったものから1つずつ。
    だれかが就職していても、残っていても出るように、いる人・いない人で分ける。なにかを克服した話にはしない */
 const Z=(id,n,c,s)=>({id,n,if:()=>S.mi>=24&&tn()-(S.q.et??-9)>=7&&c(),s}),told=n=>(S.q.c2||0)>=n;
 EP.push(
-Z('z1','2冊目の出勤簿',()=>1,()=>[['m','所長。出勤簿が、いっぱいになりました。'],['m','これ、1冊で200ページあるんです。前の3人の所長のときは、最後まで使いきれなくて。'],['t','2冊目か。……買ったことがないな。'],['m','表紙に、なんて書きましょう。'],{c:[['作業所の名前だけで',()=>hug(3),[['m','はい。……所長の名前じゃなくて、いいんですね。'],['t','いいんだよ。人が替わっても、つづくってことだ。']]],['みんなに、書いてもらいましょう',()=>hug(3),[['','表紙は、名前でいっぱいになりました。1人だけ、にわとりの絵でした。'],['m','中身より、表紙のほうが読みごたえありますね。','hap']]]]}]),
+Z('z1','2冊目の出勤簿',()=>1,()=>[['m','§所長。出勤簿が、いっぱいになりました。'],['m','これ、1冊で200ページあるんです。前の3人の所長のときは、最後まで使いきれなくて。'],['t','2冊目か。……買ったことがないな。'],['m','表紙に、なんて書きましょう。'],{c:[['作業所の名前だけで',()=>hug(3),[['m','はい。……所長の名前じゃなくて、いいんですね。'],['t','いいんだよ。人が替わっても、つづくってことだ。']]],['みんなに、書いてもらいましょう',()=>hug(3),[['','表紙は、名前でいっぱいになりました。1人だけ、にわとりの絵でした。'],['m','中身より、表紙のほうが読みごたえありますね。','hap']]]]}]),
 Z('z2','月曜の10時',()=>cu('a')||gone('a'),()=>gone('a')?[['','平日の昼。朝倉さんが、入口に立っていました。'],['a','今日は休みです。ちゃんと、休みの日です。……ただ、最近、朝の会議が入るようになって。'],['a','目覚まし、4個にもどっちゃいました。','bad'],['m','会社の人に、もう言いました?'],['a','……言ったら、がっかりされる気がして。'],{c:[['職場の人と、3人で話しませんか',()=>S.trust=cl(S.trust+4),[['','つぎの週。朝の会議は、午後になりました。ほかにも2人、朝がつらい人がいたそうです。'],['a','言ってみたら、15分で終わりました。3か月なやんだのに。','hap']]],['まず、お昼を食べていってください',()=>S.trust=cl(S.trust+3),[['a','……ここの味噌汁、こんなに具が多かったですっけ。'],['','帰るとき、朝倉さんは「自分で言ってみます」と言いました。電話番号だけ、もう一度たしかめて。']]]]}]:[['','月曜の10時。見学の人が3人、入口で待っていました。'],['a','おはようございます。案内係の朝倉です。……見学は、わざと10時からにしてます。'],['','いちばん後ろの人が、小さく息をつきました。'],['a','朝、つらいですよね。ここ、10時でも「おはよう」なんです。','hap']]),
-Z('z3','名指しの注文',()=>cu('o'),()=>[['r','所長、注文だ。箱を50。……いや、ちがう。「大森さんの箱」を50だ。'],['o','名指しか。'],['r','先方が、角を指でさわってな。「この人に頼みたい」と、こうだ。'],['','大森さんは、しばらく注文書を見ていました。'],['o','30年やって、名前で来たのは、2回目だ。'],{c:[['箱の底に、名前を入れましょう',()=>{up('o','calm',12);S.trust=cl(S.trust+2)},[['o','小さくでいい。……小さく、はっきりだ。','hap']]],['数と日にちは、大森さんが決めてください',()=>{up('o','calm',12);S.trust=cl(S.trust+2)},[['o','40。それと、3日よけいにもらう。'],['r','かまわん。先方も「待つ」と言っとる。']]]]}]),
+Z('z3','名指しの注文',()=>cu('o'),()=>[['r','§所長、注文だ。箱を50。……いや、ちがう。「大森さんの箱」を50だ。'],['o','名指しか。'],['r','先方が、角を指でさわってな。「この人に頼みたい」と、こうだ。'],['','大森さんは、しばらく注文書を見ていました。'],['o','30年やって、名前で来たのは、2回目だ。'],{c:[['箱の底に、名前を入れましょう',()=>{up('o','calm',12);S.trust=cl(S.trust+2)},[['o','小さくでいい。……小さく、はっきりだ。','hap']]],['数と日にちは、大森さんが決めてください',()=>{up('o','calm',12);S.trust=cl(S.trust+2)},[['o','40。それと、3日よけいにもらう。'],['r','かまわん。先方も「待つ」と言っとる。']]]]}]),
 Z('z4','18ページの本',()=>cu('s')||gone('s'),()=>[...(gone('s')?[['','郵便がとどきました。差出人は、白石さんです。'],['','中には、手づくりの本が1冊。『はじめて来る人へ』と書いてあります。']]:[['','白石さんが、机に本を1冊置いて、すぐ戻っていきました。'],['','表紙には『はじめて来る人へ』と書いてあります。']]),['m','「1日目は、だれとも話さなくて大丈夫です」。……2ページ目が、これです。'],['m','「お昼は、いすが足りないように見えますが、足ります」。'],['t','「武田さんの声は大きいですが、怒ってはいません」……おい。'],['m','ふふ。いちばん大事なページじゃないですか。','hap'],['','つぎの日から、本は入口の棚に置かれました。武田さんの声は、少し小さくなりました。']]),
-Z('z5','休みます、の電話',()=>cu('y')||gone('y'),()=>gone('y')?[['','三宅さんから電話です。'],['y','所長、聞いてください! わたし今日、会社に「休みます」って言えたんです! 熱が出る前に!','hap'],['y','そしたら「お大事に」って。それだけでした。……それだけなんですね、ふつうは。'],['m','三宅さん。それで、いまはちゃんと寝てます?'],['y','……いま、寝ます!']]:[['','朝の電話を、南さんが取りました。'],['y','三宅です。……今日、休みます。つかれる前なんですけど。いいですか。'],['m','もちろん、いいですよ。……三宅さん。それ、はじめてですね。'],['y','はい。たおれてからじゃない休み、はじめてです。'],['','電話を切ったあと、南さんはカレンダーのその日に、小さな丸をつけました。']]),
-Z('z6','留守のあいだの作戦',()=>cu('i')||gone('i'),()=>gone('i')?[['i','所長! 仕事の帰りに寄ったっす! 作戦ノート、まだあります?'],['','ノートは、窓ぎわに置いたままでした。五十嵐さんが開くと、知らない字がならんでいました。'],['i','作戦31番、「くもりの日専用のいす」……。これ、だれが書いたんすか。'],['m','五十嵐さんが就職したあとに、来た人です。会ったこと、ないですよね。'],['i','……つづき、書いてっていいっすか。','hap']]:[['','五十嵐さんが、2週間ぶりに来ました。'],['i','……すんません。くもりが、長引いたっす。'],['','机の上に、作戦ノートがありました。休む前より、3ページふえています。'],['i','これ……だれが書いたんすか。'],['m','みんなです。「いないあいだも、進めておくから」って。'],['i','32番、「戻ってきた人に、理由を聞かない」。……採用っす。','hap']]),
+Z('z5','休みます、の電話',()=>cu('y')||gone('y'),()=>gone('y')?[['','三宅さんから電話です。'],['y','§所長、聞いてください! わたし今日、会社に「休みます」って言えたんです! 熱が出る前に!','hap'],['y','そしたら「お大事に」って。それだけでした。……それだけなんですね、ふつうは。'],['m','三宅さん。それで、いまはちゃんと寝てます?'],['y','……いま、寝ます!']]:[['','朝の電話を、南さんが取りました。'],['y','三宅です。……今日、休みます。つかれる前なんですけど。いいですか。'],['m','もちろん、いいですよ。……三宅さん。それ、はじめてですね。'],['y','はい。たおれてからじゃない休み、はじめてです。'],['','電話を切ったあと、南さんはカレンダーのその日に、小さな丸をつけました。']]),
+Z('z6','留守のあいだの作戦',()=>cu('i')||gone('i'),()=>gone('i')?[['i','§所長! 仕事の帰りに寄ったっす! 作戦ノート、まだあります?'],['','ノートは、窓ぎわに置いたままでした。五十嵐さんが開くと、知らない字がならんでいました。'],['i','作戦31番、「くもりの日専用のいす」……。これ、だれが書いたんすか。'],['m','五十嵐さんが就職したあとに、来た人です。会ったこと、ないですよね。'],['i','……つづき、書いてっていいっすか。','hap']]:[['','五十嵐さんが、2週間ぶりに来ました。'],['i','……すんません。くもりが、長引いたっす。'],['','机の上に、作戦ノートがありました。休む前より、3ページふえています。'],['i','これ……だれが書いたんすか。'],['m','みんなです。「いないあいだも、進めておくから」って。'],['i','32番、「戻ってきた人に、理由を聞かない」。……採用っす。','hap']]),
 Z('z7','モニターの使い道',()=>(cu('n')||gone('n'))&&S.trust>30&&each(()=>S.eq.cap).some(Boolean),()=>[['r','所長。例のあれ、もう1台ないか。しゃべると字が出る、あれだ。'],['m','野口さんのモニターですか?'],['r','商店街の集まりで借りただろう。そうしたら、じいさん連中が放さんのだ。「議題がわかる」と言ってな。'],['t','……いままで、わかってなかったのか。'],['r','わしもだ。'],...(cu('n')?[['n','でしょ! あれ、耳が聞こえる人にも、いいんですよ!','hap'],['','モニターには「みみがきこえるひとにも いいんですよ」と出ていました。']]:[['m','野口さんに電話したら、「でしょ!」って。……受話器から、はなれてても聞こえました。','hap']])]),
-Z('z8','3番だけ、そのまま',()=>cu('b')&&told(3),()=>[['p','所長。机が古くなってきたので、入れかえを考えています。'],['b','3番も、ですか。'],['','桐谷さんは、もう引き出しに手をかけていました。'],{c:[['3番は、そのままにします',()=>up('b','calm',14),[['b','……はい。ありがとうございます。みんなのは、新しくしてください。'],['p','ばらばらの部屋になりますけど、いいですか。'],['b','予定表に書いておいてくれたら、平気です。','hap']]],['桐谷さんは、どうしたいですか',()=>up('b','calm',14),[['b','そのままが、いいです。ほかの人は、ほかの人に聞いてください。'],['p','……そうですね。ひとりずつ、聞きます。'],['','聞いてみると、替えたい人が7人、そのままがいい人が5人でした。']]]]}]),
+Z('z8','3番だけ、そのまま',()=>cu('b')&&told(3),()=>[['p','§所長。机が古くなってきたので、入れかえを考えています。'],['b','3番も、ですか。'],['','桐谷さんは、もう引き出しに手をかけていました。'],{c:[['3番は、そのままにします',()=>up('b','calm',14),[['b','……はい。ありがとうございます。みんなのは、新しくしてください。'],['p','ばらばらの部屋になりますけど、いいですか。'],['b','予定表に書いておいてくれたら、平気です。','hap']]],['桐谷さんは、どうしたいですか',()=>up('b','calm',14),[['b','そのままが、いいです。ほかの人は、ほかの人に聞いてください。'],['p','……そうですね。ひとりずつ、聞きます。'],['','聞いてみると、替えたい人が7人、そのままがいい人が5人でした。']]]]}]),
 Z('z9','マットの上',()=>cu('d')&&S.mi-cu('d').since>=7,()=>[['','今日からの新しい人が、入口のマットの上で止まっています。'],['','だれかが声をかけようとしたとき、小松さんが、となりに立ちました。'],['d','……ここ、いい場所ですよね。わたしも、半年いました。'],['','2人は、しばらくマットの上にいました。'],['d','あっちのいすは、もう少しやわらかいです。……急がなくて、いいです。'],['m','お昼には、2人とも、いすに座っていましたよ。','hap']]),
 Z('z10','天井の板',()=>cu('e'),()=>[['e','所長。うちの天井の板、83枚でした。'],['t','数えたのか。'],['e','はい。前は84枚あったので、1枚たりません。……とちゅうで、寝たみたいです。'],['','宇野さんは、通院の日の午後に、よく眠るようになりました。'],['e','数えなおすのは、やめておきます。83枚で、いいです。','hap']]),
-Z('z11','武田さんのフレックス',()=>S.mi>=28,()=>[['','かたづけのあと。武田さんが、めずらしく書類を持ってきました。'],['t','所長。……腰がな。医者に、毎日立つなと言われた。'],['t','やめどきかと思ったんだが。聞きたいことがある。あの、時間を人に合わせるってやつは……おれにも、使えるのか。'],{c:[['もちろんです。職員の分も、作ってあります',()=>{hug(2);S.trust=cl(S.trust+2)},[['t','……そうか。じゃあ、水曜と金曜は、昼からにする。']]],['武田さんは、どう働きたいですか',()=>{hug(2);S.trust=cl(S.trust+2)},[['t','どう、ときたか。……座ってやれる検品なら、毎日でもいい。'],['m','では、いすを用意しますね。どれがいいか、選んでください。']]]]},['','つぎの日。武田さんのいすには、だれかが作った座布団が置いてありました。'],['t','……だれだ。ぴったりじゃないか。']]),
-Z('z12','だれが鍵を開けたか',()=>S.mi>=29,()=>[['','朝の8時半。南さんから電話です。'],['m','所長、すみません。熱が出て。……鍵、わたしが持ったままなんです。','bad'],['','いそいで行くと、入口はもう開いていて、お湯もわいていました。'],...(cu('y')?[['y','おはようございます! 鍵の番号、ボードに書いてありますよ? 南さんが、自分で貼ったんです。','hap']]:cu('o')?[['o','鍵の番号なら、ボードにあるぞ。南さんが、自分で貼ったんだ。']]:[['t','鍵の番号なら、ボードにあるぞ。南が自分で貼ったんだ。去年な。']]),['','3日後。南さんは、9時ちょうどに来ました。'],['m','だれかが開けてくれてる朝って、こんな感じなんですね。……明日も、9時に来ていいですか。','hap']]),
+Z('z11','武田さんのフレックス',()=>S.mi>=28,()=>[['','かたづけのあと。武田さんが、めずらしく書類を持ってきました。'],['t','§所長。……腰がな。医者に、毎日立つなと言われた。'],['t','やめどきかと思ったんだが。聞きたいことがある。あの、時間を人に合わせるってやつは……おれにも、使えるのか。'],{c:[['もちろんです。職員の分も、作ってあります',()=>{hug(2);S.trust=cl(S.trust+2)},[['t','……そうか。じゃあ、水曜と金曜は、昼からにする。']]],['武田さんは、どう働きたいですか',()=>{hug(2);S.trust=cl(S.trust+2)},[['t','どう、ときたか。……座ってやれる検品なら、毎日でもいい。'],['m','では、いすを用意しますね。どれがいいか、選んでください。']]]]},['','つぎの日。武田さんのいすには、だれかが作った座布団が置いてありました。'],['t','……だれだ。ぴったりじゃないか。']]),
+Z('z12','だれが鍵を開けたか',()=>S.mi>=29,()=>[['','朝の8時半。南さんから電話です。'],['m','§所長、すみません。熱が出て。……鍵、わたしが持ったままなんです。','bad'],['','いそいで行くと、入口はもう開いていて、お湯もわいていました。'],...(cu('y')?[['y','おはようございます! 鍵の番号、ボードに書いてありますよ? 南さんが、自分で貼ったんです。','hap']]:cu('o')?[['o','鍵の番号なら、ボードにあるぞ。南さんが、自分で貼ったんだ。']]:[['t','鍵の番号なら、ボードにあるぞ。南が自分で貼ったんだ。去年な。']]),['','3日後。南さんは、9時ちょうどに来ました。'],['m','だれかが開けてくれてる朝って、こんな感じなんですね。……明日も、9時に来ていいですか。','hap']]),
 Z('z13','31人のうちの',()=>told(7),()=>[['k','近くまで来ただけだ。'],['m','今日の出張先は?'],['k','……ここだ。'],['','黒川部長は、手帳を出しました。31人の名前がならんでいます。'],['k','連絡がついたのは、12人。5人は働いていた。4人は、いまは働く気はないと言った。それもいい。'],['k','2人は、怒っていた。……当然だ。'],['t','のこりの1人は。'],['k','「見学だけなら」と。'],{c:[['いつでも、どうぞと伝えてください',()=>S.trust=cl(S.trust+4),[['k','来週の火曜だ。……わたしは、来ないほうがいいだろう。'],['m','その人に、聞いてみたらどうですか。']]],['部長も、つづけてください',()=>S.trust=cl(S.trust+4),[['k','あと19人だ。……時間はかかる。'],['m','いす、あけて待ってますね。']]]]}]),
 Z('z14','自由に書く欄',()=>1,()=>[['h','こんにちは、市役所の早瀬です。今日は、しらべる日じゃなくて、おねがいです。'],['h','事業所のまとめを作っているんですが、数字ばっかりで。……いちばん下に、1行だけ、自由に書ける欄があるんです。'],{c:[['「朝が、こわくなくなった人がいます」',()=>S.trust=cl(S.trust+3),[['h','……これ、そのまま書きますね。直さずに。']]],['「休みますと、言えるようになった人がいます」',()=>S.trust=cl(S.trust+3),[['h','……いいですね。わたしも、言えるようになりたいです。']]],['「まだ、書けないことのほうが多いです」',()=>S.trust=cl(S.trust+3),[['h','……それ、いちばん正直かもしれません。書きます。']]]]},['','ひと月後。早瀬さんが、会議の紙を見せてくれました。議題の1つ目に、「自由に書く欄をふやす」とありました。']]),
 Z('z15','店番さがし',()=>S.mi>=30&&S.trust>45,()=>[['r','所長。……店を、たたもうかと思ってな。'],['m','えっ。会長のお店を?'],['r','立ちっぱなしがきつい。店番がいれば、つづけたいんだが。朝から晩までなんて、いまどきだれも来ん。'],['t','なんで、朝から晩までなんだ。'],['r','なんでって……ずっと、そうだったからだ。'],{c:[['1日2時間を、4人でどうですか',()=>S.trust=cl(S.trust+5),[['r','4人。……その手があったか。']]],['まず、いちばん混む時間を教えてください',()=>S.trust=cl(S.trust+5),[['r','昼の2時間だな。……ほかは、ひまだ。わしひとりで足りる。']]]]},['','会長の店には、新しい張り紙が出ました。「店番の時間、相談できます」']]),
 Z('z16','2杯目のお茶',()=>told(6),()=>[['','照明の点検の日。有馬さんが、つまみを1つずつ回していきます。'],['x','ここのつまみ、よく使われてますね。印が、すりへってる。'],['t','みんな、自分の明るさがちがうからな。……毎朝、変わるやつもいる。'],['','点検は、1時間で終わりました。'],['x','お茶、もう1杯もらってもいいですか。'],['t','……ああ。'],['','2人とも、あまり話しませんでした。むかしの話も、出ませんでした。'],['','それだけの日でした。']]),
 Z('z17','雨の日の決まり',()=>[6,7,9].includes(mon()),()=>[['','朝から、ひどい雨です。電話が、つぎつぎに鳴ります。'],['m','いまので、6人目です。みなさん「すみません」って言うんですよ。雨なのに。'],['t','雨はだれのせいでもないだろう。'],{c:[['雨の日は、電話なしでおくれていいことに',()=>hug(4),[['m','「雨の日は、着いた時間がはじまりの時間」。……貼っておきますね。'],['','つぎの雨の日。電話は鳴りませんでした。10時の人も、昼の人も、家で休んだ人もいました。']]],['雨の日用の仕事を、つくっておきましょう',()=>hug(4),[['t','いそがない仕事を、雨の箱に入れておくか。'],['','箱には「あめ」と書いてあります。晴れの日も、ときどき使われています。']]]]}]),
-Z('z18','入口の写真',()=>S.mi>=40&&EP.filter(e=>e.n&&S.q.f[e.id]).length>=7,()=>[['m','所長、入口の写真、撮りなおしませんか。最初の、6人で撮ったやつ。'],['t','入りきるのか。いま、何人だ。'],['m',`いま働いている人が、${allU().length}人。「行ってきます」って言った人が、${S.tot.job}人。`],['','呼んだら、来られる人が、みんな来ました。来られない人は、窓に名前を貼りました。'],...(cu('s')?[['s','『まぶしいので、後ろのほうで。……でも、入ります』']]:[]),['t','おい、だれか、おれの前に立ってくれ。顔がかたい。'],['','写真のまん中には、いすが1つ、あいています。'],['m','つぎに来る人の分です。','hap']]));
+Z('z18','入口の写真',()=>S.mi>=40&&EP.filter(e=>e.n&&S.q.f[e.id]).length>=7,()=>[['m','§所長、入口の写真、撮りなおしませんか。最初の、6人で撮ったやつ。'],['t','入りきるのか。いま、何人だ。'],['m',`いま働いている人が、${allU().length}人。「行ってきます」って言った人が、${S.tot.job}人。`],['','呼んだら、来られる人が、みんな来ました。来られない人は、窓に名前を貼りました。'],...(cu('s')?[['s','『まぶしいので、後ろのほうで。……でも、入ります』']]:[]),['t','おい、だれか、おれの前に立ってくれ。顔がかたい。'],['','写真のまん中には、いすが1つ、あいています。'],['m','つぎに来る人の分です。','hap']]));
 const epNext=()=>S.q&&EP.find(e=>!S.q.f[e.id]&&e.if())||null;
 function epDone(e){S.q.f[e.id]=1;noEv();if(e.n){S.q.et=tn();diary(`「${e.n}」`)}}
 /* 物語のない人のひとこと: 入所のとき / 困りごとが助けられたとき */
@@ -555,7 +564,7 @@ const FIN=[
  {c:[['考えさせてください',()=>{},[['k','そうしてくれ。……いそがせる電話は、もうやめたんだ。']]],['まず、みんなに話します',()=>hug(2),[['k','ああ。それがいい。……わたしは、昔、それをしなかった。']]]]},
  ['','電話のあと、武田さんが、お茶を2つ持ってきました。'],['t','聞こえてたぞ。この部屋は、最初の日から、電話がつつぬけだ。']]},
 {id:'f2',t:'五人目の話',ok:()=>S.mi-(S.q.f.f1||999)>=5,s:()=>[
- ['','みんなが帰ったあと。南さんが、いすを1つ、所長の机の前に持ってきました。'],['m','所長。となり町の、お話ですけど。'],
+ ['','みんなが帰ったあと。南さんが、いすを1つ、所長の机の前に持ってきました。'],['m','§所長。となり町の、お話ですけど。'],
  ['m','もし、行くなら。……ここの五人目は、わたしがやりたいです。'],['t','南が?'],
  ['m','書類は苦手です。大きい声も、出ません。それでも、いいですか。'],
  {c:[['苦手なところは、みんなで分けましょう',()=>hug(3),[['m','はい。……そのやり方なら、ずっと見てきましたから。','hap']]],['どんな所長に、なりたいですか',()=>hug(3),[['m','いすの数を、まちがえない所長です。','hap'],['t','なんだ、そりゃ。……いや。いいな、それ。']]]]},
@@ -575,7 +584,7 @@ const finS=()=>{const n=S.q.f.mo||0,q=S.q;return[
   ...(gone('s')?[['','白石さんから、メモがとどいています。'],['s','『着いたら、いちばん静かな席をさがしてください。だれかが、そこを待っています』']]:cu('s')?[['s','『音のしないところで、手をふります。見えるところに、います』']]:[]),
   ...(cu('i')||gone('i')?[['i','作戦ノート、1冊持ってってください! となり町用に、1ページめは、あけといたっす。','hap']]:[]),
   ...(cu('o')?[['','大森さんが、いすを1つ、押してきました。'],['o','持っていけ。高さは変えられるようにした。……だれが座るか、わからんからな。']]:[['','丸山会長が、いすを1つ、かついできました。'],['r','持っていけ。ここのみんなで、作ったんだと。高さが変わるぞ。だれが座っても、いいようにな。']]),
-  ['','いすの裏に、小さく、みんなの名前がありました。'],['m','所長。五人目、引きうけます。……当分って、けっこう長かったですね。','hap'],
+  ['','いすの裏に、小さく、みんなの名前がありました。'],['m','§所長。五人目、引きうけます。……当分って、けっこう長かったですね。','hap'],
   ['','みんなが、入口にならびました。いつもは、所長が立っている場所です。'],['m','せーの。'],['','「行ってらっしゃい!」'],
   {c:[['行ってきます',()=>{},[]]]}]],
  ['もう1年、ここにいます',()=>q.f.go=0,[['t','そうか。……じゃあ、来月もたのむ。'],['m','お茶、いれますね。今日は、いいほうのお茶です。','hap'],['k','わかった。となり町には、それまで、わたしが通う。……帰りに、ここへ寄る。'],...(n?[]:[['m','近くまで来たついで、ですね。','hap']])]]]}]};
@@ -605,7 +614,7 @@ function ending(r){const v=[r.sc.sum>=120,S.tot.job>=2,S.money>=0],n=v.filter(Bo
  ...(n===3?[['k','……3つとも、そろっている。合格だ。'],['','部長は、かばんから封筒を出しかけて、またしまいました。'],['k','閉所の書類だ。もう、いらん。']]:n===2?[['k','ひとつ、足りない。'],['','だれも、なにも言いませんでした。'],['k','……だが、1年前は、ひとつもなかった。残りは来年の宿題とする。閉所は、とりやめだ。']]:[['k','約束の条件には、届いていない。'],...(cu('s')?[['','そのとき、いちばん後ろで、いすの鳴る音がしました。'],['s','あの。……つづけたい、です。'],['','みんなが、ふり返りました。']]:[['m','部長。もう少しだけ、時間をください。'],['','みんなが、うしろに立っていました。']]),['k','……あと1年だ。1年、待つ。']]),
  ...(gone('a')?[['a','間に合った! ……今日、休みをとって来ました。はじめての有給です。','hap']]:[]),
  ...(cu('o')?[['r','祝いの菓子だ。箱は、ここのだぞ。'],['','箱の底に、小さく「大森」とありました。']]:[['r','祝いの菓子だ。箱は、もちろん、ここのだぞ。']]),
- ['t','四人目。……いや、所長。'],['m','五人目は、当分いりませんね。','hap'],['','4月の朝。いつもの時間に、南さんが鍵を開けました。']]}
+ ['t','四人目。……いや、§所長。'],['m','五人目は、当分いりませんね。','hap'],['','4月の朝。いつもの時間に、南さんが鍵を開けました。']]}
 /* 2年目からはじめる: 1年目を自動で進め、審査に合格した記録を作る */
 function newGame2(seed=Date.now()){for(let n=0;n<60;n++){newGame(seed+n*7919);for(let k=0;k<48;k++){for(const c of['a','o','s','y','i'])if(cu(c)&&S.mi>4&&S.mi<9)up(c,'calm',1);manage(S.mi?60:0);if(S.mi>1&&S.w===1&&S.users.length>=cap()&&S.money>260)buy('eq','room1');if(S.sites.length<2&&sup()*10<=S.users.length&&S.wait.length&&S.money>200)hire('shien');if(k<47)runWeek();S.ev=null}
   const r=runWeek().rep;S.ev=null;if(!r||r.sc.sum<120||S.tot.job<2||S.money<0||S.users.length<9||['a','o','s','y','i','n'].filter(cu).length<3)continue;

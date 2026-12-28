@@ -3,7 +3,7 @@ import sys
 from base import *
 out=sys.argv[1] if len(sys.argv)>1 else None
 with sync_playwright() as p:
-    b,c=page(p,1280,800,test=False);c.click('#new');c.wait_for_timeout(400);c.click('#eX');c.wait_for_timeout(300);c.screenshot(path=out+'/type_1280.png') if out else 0;talk(c,c.click);c.wait_for_timeout(400);c.click('[data-a=take]');c.click('#aut')
+    b,c=page(p,1280,800,test=False);c.click('#new');c.wait_for_timeout(80);c.click('#r0');c.wait_for_timeout(400);c.click('#eX');c.wait_for_timeout(300);c.screenshot(path=out+'/type_1280.png') if out else 0;talk(c,c.click);c.wait_for_timeout(400);c.click('[data-a=take]');c.click('#aut')
     for i in range(5):
         c.click('#run');c.wait_for_timeout(1500)
         if out and i==0:c.screenshot(path=out+'/run_1280.png')

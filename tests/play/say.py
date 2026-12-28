@@ -9,7 +9,7 @@ S=[('m',"scene([['t','職業指導員の武田だ。悪いけど、まだ信用�
 ('n',"scene([['h','障害福祉課の早瀬です。スコアのご説明にうかがいました。'],['','白石さんは、笑っていました。']])",1),
 ('goal',"goalD()",0),('cheer',"cheer(CH[0].g)",0)]
 with sync_playwright() as p:
-    b,c=page(p,w,h);c.click('#new');c.wait_for_timeout(150);c.click('#eX');c.click('#eS');c.wait_for_timeout(100)
+    b,c=page(p,w,h);c.click('#new');c.wait_for_timeout(80);c.click('#r0');c.wait_for_timeout(150);c.click('#eX');c.click('#eS');c.wait_for_timeout(100)
     for n,s,k in S:
         c.evaluate("s=>{$('dg').close();eval(s)}",s);c.wait_for_timeout(80)
         for _ in range(k):c.click('#eX')

@@ -16,7 +16,7 @@ with sync_playwright() as p:
             t=c.locator('#dg h2').first.inner_text().split('\n')[-1][-14:];seen[t]=seen.get(t,0)+1
             if J("()=>$('dg').scrollWidth>$('dg').clientWidth+1||[...document.querySelectorAll('#dg .bd,#dg .ft')].some(e=>e.scrollWidth>e.clientWidth+1)"):print('横にはみ出し',t);ok.append(False)
             hit('#r0');c.wait_for_timeout(25)
-    hit('#new2');c.wait_for_timeout(200);chk('2年目4月、審査に合格した状態',J("()=>S.mi===12&&S.q.end===3&&S.users.length>=9&&S.money>=320"));dialogs();chk('第13話のあと、めあてが出る',J("()=>S.q.c2===1&&goalOf().n.includes('2つ目')"))
+    hit('#new2');c.wait_for_timeout(80);hit('#r0');c.wait_for_timeout(200);chk('2年目4月、審査に合格した状態',J("()=>S.mi===12&&S.q.end===3&&S.users.length>=9&&S.money>=320"));dialogs();chk('第13話のあと、めあてが出る',J("()=>S.q.c2===1&&goalOf().n.includes('2つ目')"))
     hit('#mnu');hit('#r1');c.wait_for_timeout(100)
     hit('#t-ma');c.wait_for_timeout(200);chk('案内を消しても、まちが開く',J("()=>isMap()"))
     if w>=600:
