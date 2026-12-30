@@ -76,3 +76,6 @@ test('物語が、その作業所の今のようすと合う: フレックス・
   const desk = () => text(G.CH2[7].s()).join(); if (!G.cu('b')) Object.assign(S.users[0], { c: 'b' }); assert.match(desk(), /3番の机がいちばん乗り/); G.each(() => { G.S.users = G.S.users.filter(u => u.c !== 'b'); G.S.staff = G.S.staff.filter(s => s.c !== 'b'); }); assert.equal(!!G.cu('b'), false); assert.doesNotMatch(desk(), /3番の机/);
   assert.match(text(G.CH[10].s()).join(), /取り消しとく/); assert.doesNotMatch(text(G.finS()).join(), /あれは、取り消す/); // 取り消したのは1年目
   assert.doesNotMatch(G.html, /みんなに賞与|賞与の日/); });
+test('「だれが鍵を開けたか」: 合鍵の番号は人が知っている(鍵のかかった中のボードに書いてあることにしない)', () => { const G = load(); y5(G, 21); const z = () => G.EP.find(e => e.id === 'z12').s(), out = c => G.each(() => { G.S.users = G.S.users.filter(u => u.c !== c); G.S.staff = G.S.staff.filter(s => s.c !== c); }), who = [];
+  const see = () => { const L = z(); who.push(L[3][0]); assert.match(L[3][1], /^(おはようございます! )?合鍵の箱の番号.*知って/); assert.doesNotMatch(L.map(l => l[1]).join(), /ボード|貼った/); };
+  out('y'); out('o'); see(); Object.assign(G.S.users[0], { c: 'o' }); see(); Object.assign(G.S.users[1], { c: 'y' }); see(); assert.deepEqual(who, ['t', 'o', 'y']); });

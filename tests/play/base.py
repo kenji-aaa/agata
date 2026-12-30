@@ -12,6 +12,7 @@ def page(p,w,h,test=True,touch=False,scale=1):
     c.on('pageerror',lambda e:ERR.append(str(e)));c.on('console',lambda m:ERR.append(m.text) if m.type=='error' else None)
     c.route('**/*',lambda r:font(r) if 'fonts.g' in r.request.url else r.continue_())
     if test:c.add_init_script('window.TEST=1')
+    c.add_init_script("try{localStorage.setItem('agata-y1','1')}catch(e){}") # 「2年目から」を出しておく
     c.goto(HTML);c.wait_for_timeout(1200);return b,c
 def talk(c,hit,log=None,pick=0):
     # 会話の画面を最後まで読む

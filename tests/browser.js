@@ -1,9 +1,10 @@
 // 実ブラウザで遊ぶための道具
 const { chromium } = require('playwright'), path = require('path');
-async function open(file, { vp = { width: 1280, height: 800 }, sp = false, test = true, init, scale = 1 } = {}) {
+async function open(file, { vp = { width: 1280, height: 800 }, sp = false, test = true, init, scale = 1, y1 = true } = {}) {
   const b = await chromium.launch(), c = await b.newContext({ viewport: vp, hasTouch: sp, isMobile: sp, deviceScaleFactor: scale }), p = await c.newPage(), er = [];
   p.on('pageerror', e => er.push('pageerror: ' + e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && er.push('console: ' + m.text()));
   if (test) await p.addInitScript(() => { window.TEST = 1; }); if (init) await p.addInitScript(init);
+  if (y1) await p.addInitScript(() => { try { localStorage.setItem('agata-y1', '1'); } catch (e) {} }); // 「2年目から」を出しておく(1年目に合格した人の状態)。y1:false で、はじめて遊ぶ人
   await p.goto('file://' + path.resolve(file)); await p.waitForTimeout(500); return { b, c, p, er };
 }
 const vis = (p, s) => p.locator(s).first().isVisible().catch(() => false);
